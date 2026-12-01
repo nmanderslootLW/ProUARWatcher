@@ -31,6 +31,10 @@ Read first: `ar-watcher-prompt.md` (the brief), then `DESIGN.md` (decisions, for
 
 - 2026-11-26: design prepared (`DESIGN.md`), project files and an internal knowledge draft written. No code, no git
   repository yet. Build starts after Tuesday 2026-12-01.
+- 2026-12-01: collector 0.1.2 verified on lab client ManCL695-01, installed and upgraded through a ProfileUnity
+  Application Launcher (config "ARWatcher-test", filter user lk-arw1, exe on `\\manpu695-01\config\ARWatcher`): all
+  fields filled, 0 dropped, ACL check via SID. Next: a day of collection, then the recommender (needs the Console
+  reference export).
 - Waiting for Nico: see `DESIGN.md` section 14 and `lab/runbook.html` (local checklist page, gitignored because it names lab hosts).
 
 ## Next steps
