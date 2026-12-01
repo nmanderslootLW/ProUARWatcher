@@ -7,6 +7,8 @@ package main
 import (
 	"bufio"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"flag"
 	"fmt"
@@ -183,29 +185,74 @@ func cmdInstall(args []string) error {
 	}
 	dir := filepath.Join(os.Getenv("ProgramFiles"), "ARWatcher")
 	target := filepath.Join(dir, "arwatcher.exe")
-	m, err := mgr.Connect()
-	if err != nil {
-		return err
-	}
-	defer m.Disconnect()
-	if s, err := m.OpenService(serviceName); err == nil {
-		s.Close()
-		return errors.New("the service is already installed; run uninstall first")
-	}
-	if err := os.MkdirAll(dir, 0o755); err != nil {
-		return err
-	}
-	if !strings.EqualFold(filepath.Clean(self), filepath.Clean(target)) {
-		if err := copyFile(self, target); err != nil {
-			return err
-		}
-	}
 	for _, d := range []string{baseDir(), o.Out} {
 		if err := os.MkdirAll(d, 0o750); err != nil {
 			return err
 		}
 		if err := protect(d); err != nil {
 			return fmt.Errorf("setting rights on %s: %w", d, err)
+		}
+	}
+	ilog, closeLog := installLog()
+	defer closeLog()
+	ilog.Printf("%s install from %s as %s", version.String(), self, runAs())
+	err = install(self, dir, target, *o, ilog)
+	if err != nil {
+		ilog.Print("failed: ", err)
+	}
+	return err
+}
+
+// install is idempotent, so a ProfileUnity Application Launcher may run it at every logon: same exe already running
+// -> nothing to do; another exe -> stop, replace, start (the service keeps its arguments); no service -> install.
+func install(self, dir, target string, o collector.Options, ilog *log.Logger) error {
+	m, err := mgr.Connect()
+	if err != nil {
+		return err
+	}
+	defer m.Disconnect()
+	if err := os.MkdirAll(dir, 0o755); err != nil {
+		return err
+	}
+	samePath := strings.EqualFold(filepath.Clean(self), filepath.Clean(target))
+	if s, err := m.OpenService(serviceName); err == nil {
+		defer s.Close()
+		newHash, _ := fileHash(self)
+		oldHash, _ := fileHash(target)
+		if samePath || (newHash != "" && newHash == oldHash) {
+			st, _ := s.Query()
+			if st.State != svc.Running {
+				if err := s.Start(); err != nil {
+					return fmt.Errorf("installed, up to date, but not started: %w", err)
+				}
+				ilog.Print("up to date; service was not running, started")
+				fmt.Println(version.String(), "is installed and up to date; service started")
+				return nil
+			}
+			ilog.Print("up to date, service running: nothing to do")
+			fmt.Println(version.String(), "is installed, up to date and running")
+			return nil
+		}
+		if st, err := s.Control(svc.Stop); err == nil {
+			for i := 0; i < 40 && st.State != svc.Stopped; i++ {
+				time.Sleep(500 * time.Millisecond)
+				st, _ = s.Query()
+			}
+		}
+		if err := copyFile(self, target); err != nil {
+			s.Start() // keep collecting with the old exe
+			return fmt.Errorf("upgrade: copying the new exe: %w", err)
+		}
+		if err := s.Start(); err != nil {
+			return fmt.Errorf("upgraded but not started: %w (see %s)", err, filepath.Join(baseDir(), "arwatcher.log"))
+		}
+		ilog.Printf("upgraded %s (sha256 %s -> %s)", target, short(oldHash), short(newHash))
+		fmt.Printf("%s upgraded in %s\n", version.String(), dir)
+		return nil
+	}
+	if !samePath {
+		if err := copyFile(self, target); err != nil {
+			return err
 		}
 	}
 	s, err := m.CreateService(serviceName, target, mgr.Config{
@@ -220,8 +267,51 @@ func cmdInstall(args []string) error {
 	if err := s.Start(); err != nil {
 		return fmt.Errorf("service installed but not started: %w (see %s)", err, filepath.Join(baseDir(), "arwatcher.log"))
 	}
+	ilog.Printf("installed in %s, collecting to %s", dir, o.Out)
 	fmt.Printf("%s installed in %s, collecting to %s\n", version.String(), dir, o.Out)
 	return nil
+}
+
+// installLog appends to install.log in the protected base folder.
+func installLog() (*log.Logger, func()) {
+	f, err := os.OpenFile(filepath.Join(baseDir(), "install.log"), os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0o640)
+	if err != nil {
+		return log.New(io.Discard, "", 0), func() {}
+	}
+	return log.New(f, "", log.LstdFlags|log.LUTC), func() { f.Close() }
+}
+
+// runAs names the account this process runs as (to learn how a ProfileUnity launcher elevates).
+func runAs() string {
+	u, err := windows.GetCurrentProcessToken().GetTokenUser()
+	if err != nil {
+		return "unknown"
+	}
+	acc, dom, _, err := u.User.Sid.LookupAccount("")
+	if err != nil {
+		return u.User.Sid.String()
+	}
+	return dom + `\` + acc
+}
+
+func fileHash(p string) (string, error) {
+	f, err := os.Open(p)
+	if err != nil {
+		return "", err
+	}
+	defer f.Close()
+	h := sha256.New()
+	if _, err := io.Copy(h, f); err != nil {
+		return "", err
+	}
+	return hex.EncodeToString(h.Sum(nil)), nil
+}
+
+func short(h string) string {
+	if len(h) > 12 {
+		return h[:12]
+	}
+	return h
 }
 
 func protect(dir string) error {

@@ -5,6 +5,11 @@ single source of truth.
 
 ## [Unreleased]
 
+### Changed
+- 2026-12-01: `install` is idempotent so a ProfileUnity Application Launcher can run it at every logon: same exe
+  running -> nothing to do; another exe -> stop, replace, start; every run logged with the account it ran as in
+  `C:ProgramDataARWatcherinstall.log`. Version 0.1.1.
+
 ### Added
 - 2026-12-01: collector (first build, not yet run on a lab client): `install`, `uninstall`, `status`,
   `collect --console`, `version`. Own ETW consumer for Microsoft-Windows-Kernel-Process (no CGO) with the user SID per
