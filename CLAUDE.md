@@ -1,0 +1,38 @@
+# AR Watcher — entry point
+
+Internal Liquidware tool (Go, single exe `arwatcher.exe`): records program starts on Windows clients during a learning
+period and recommends ProfileUnity Application Restrictions rules as a Console-importable configuration.
+
+Read first: `ar-watcher-prompt.md` (the brief), then `DESIGN.md` (decisions, formats, open questions).
+
+## Rules
+
+- Chat with Nico in **Dutch**; code, comments, docs and CHANGELOG in **English**.
+- **Sparks standards** apply from day one (Nico, 2026-11-26: "hanteer de sparks standaarden"):
+  `docs/standards/SE-Project-Review-Checklist_v5.md`, licence `legal/Spark_License.pdf`, CycloneDX 1.6 SBOM, Grype
+  with a fresh database (record build date + schema), version visible to the user.
+- **Internal knowledge** (lab results not cleared by product management) lives only in `rules-knowledge.json`
+  (gitignored), each entry `internal: true` with its SessionLab source. Never in code, comments, tests, docs, commit
+  messages or the report's general text. When unsure: treat as internal and ask Nico.
+- **SessionLab (`C:\ProUARLabKit`) and LiquidwareSparks repos are read only**: copy code out, never change them, no
+  writing git commands or builds there. ARCreator (`LiquidwareSparks/ProUAppRestrictionsCreator`) may be shallow-cloned
+  into a scratch folder to read.
+- **Lab and test machines only**; never run the collector on Nico's laptop. Tests use temp folders, never a real
+  profile path (Controlled folder access).
+- No customer names anywhere; examples use Contoso and Northwind. A Console export Nico hands over is reduced to
+  Contoso names before it goes into `testdata/`, and is never referred to by its file or configuration name.
+- Never store passwords, tokens or command lines (SHA-256 of the command line only).
+- No severity assessment of anything found.
+- **Never invent a Console field name**: take them from the reference export; stop and ask when one is missing.
+- Git: local only; ask Nico before adding any remote; never public.
+- Claims about ProfileUnity behaviour carry a label: VERIFIED / DOCS / ASSUMED / UNKNOWN.
+
+## Status
+
+- 2026-11-26: design prepared (`DESIGN.md`), project files and an internal knowledge draft written. No code, no git
+  repository yet. Build starts after Tuesday 2026-12-01.
+- Waiting for Nico: see `DESIGN.md` section 14 and `lab/runbook.html` (local checklist page, gitignored because it names lab hosts).
+
+## Next steps
+
+Follow `DESIGN.md` section 15.

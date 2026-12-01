@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "knowledgeVersion": "2026-11-26.1-example",
+  "comment": "Shipped example. Only what the AR Watcher brief states and behaviour cleared for use. The internal version (rules-knowledge.json) is gitignored.",
+  "entries": [
+    {
+      "id": "enum.match", "label": "VERIFIED", "internal": false,
+      "source": "Brief; ProfileUnity 6.9.5.9783 Console export",
+      "statement": "Match type 0 Contains, 1 Equals, 2 Hash, 3 Starts With, 4 Ends With, 5 Signed; action 0 Allow, 1 Deny.",
+      "effect": { "kind": "note", "appliesTo": "export", "text": "Enum values used in the Console export." }
+    },
+    {
+      "id": "mode.first-rule", "label": "VERIFIED", "internal": false,
+      "source": "Brief; ProfileUnity 6.9.5.9783",
+      "statement": "The first rule that applies to a user sets the mode: an Allow first gives deny all, except.",
+      "effect": { "kind": "note", "appliesTo": "order", "text": "The rule list starts with an Allow so users get deny all, except. Disabled rules and rules whose filter is not true do not set the mode." }
+    },
+    {
+      "id": "never-allow.userwritable", "label": "DOCS", "internal": false, "source": "Brief, recommendation rule 4",
+      "statement": "Never propose an Allow for a user-writable folder as such.",
+      "effect": { "kind": "neverAllowClass", "class": "userwritable" }
+    },
+    { "id": "never-allow.profile", "label": "DOCS", "internal": false, "source": "Brief, recommendation rule 4",
+      "statement": "Never propose an Allow for the profile as such.", "effect": { "kind": "neverAllowClass", "class": "profile" } },
+    { "id": "never-allow.temp", "label": "DOCS", "internal": false, "source": "Brief, recommendation rule 4",
+      "statement": "Never propose an Allow for a temp folder as such.", "effect": { "kind": "neverAllowClass", "class": "temp" } },
+    { "id": "never-allow.programdata", "label": "DOCS", "internal": false, "source": "Brief, recommendation rule 4",
+      "statement": "Never propose an Allow for ProgramData as such.", "effect": { "kind": "neverAllowClass", "class": "programdata" } },
+    {
+      "id": "path.mapped-drive", "label": "DOCS", "internal": false, "source": "Brief, recommendation rule 5",
+      "statement": "Network rules are written on the UNC path, never on a mapped drive letter.",
+      "effect": { "kind": "pathResolution", "mappedDrive": "unc" }
+    },
+    { "id": "deny.windows-temp", "label": "DOCS", "internal": false, "source": "Brief, recommendation rule 6",
+      "statement": "Deny Starts With C:\\Windows\\Temp\\ (user-writable).",
+      "effect": { "kind": "denyRule", "match": 3, "value": "C:\\Windows\\Temp\\", "reason": "user-writable folder under Windows" } },
+    { "id": "deny.windows-tasks", "label": "DOCS", "internal": false, "source": "Brief, recommendation rule 6",
+      "statement": "Deny Starts With C:\\Windows\\Tasks\\ (user-writable).",
+      "effect": { "kind": "denyRule", "match": 3, "value": "C:\\Windows\\Tasks\\", "reason": "user-writable folder under Windows" } },
+    { "id": "deny.system32-tasks", "label": "DOCS", "internal": false, "source": "Brief, recommendation rule 6",
+      "statement": "Deny Starts With C:\\Windows\\System32\\Tasks\\ (user-writable).",
+      "effect": { "kind": "denyRule", "match": 3, "value": "C:\\Windows\\System32\\Tasks\\", "reason": "user-writable folder under Windows" } },
+    { "id": "deny.syswow64-tasks", "label": "DOCS", "internal": false, "source": "Brief, recommendation rule 6",
+      "statement": "Deny Starts With C:\\Windows\\SysWOW64\\Tasks\\ (user-writable).",
+      "effect": { "kind": "denyRule", "match": 3, "value": "C:\\Windows\\SysWOW64\\Tasks\\", "reason": "user-writable folder under Windows" } },
+    { "id": "deny.machinekeys", "label": "DOCS", "internal": false, "source": "Brief, recommendation rule 6",
+      "statement": "Deny Starts With C:\\Windows\\System32\\Microsoft\\Crypto\\RSA\\MachineKeys\\ (user-writable).",
+      "effect": { "kind": "denyRule", "match": 3, "value": "C:\\Windows\\System32\\Microsoft\\Crypto\\RSA\\MachineKeys\\", "reason": "user-writable folder under Windows" } },
+    {
+      "id": "value.syntax", "label": "VERIFIED", "internal": false, "source": "ProfileUnity 6.9.5.9783, cleared for use",
+      "statement": "Variables in values are expanded; / is normalised; * also spans folders and may lead the value; ? is not a wildcard; a quoted value never matches; Equals on a folder never matches.",
+      "effect": { "kind": "pathResolution", "variablesExpanded": true, "wildcard": { "star": "spansFolders", "question": "literal" }, "quotedNeverMatches": true }
+    }
+  ]
+}

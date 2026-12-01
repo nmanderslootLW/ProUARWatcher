@@ -1,0 +1,22 @@
+# Internal lab knowledge (Internal - Liquidware only, not cleared by product management)
+rules-knowledge.json
+
+# Build output
+/bin/
+/dist/
+/releases/
+*.syso
+versioninfo.json
+
+# Collected data and outputs: user names and paths from clients
+*.jsonl
+/out/
+recommendation.json
+report.html
+Configuration-ARWatcher-*.json
+
+# Console exports handed over (only the reduced Contoso copy in testdata/ is committed)
+/exports/
+
+# Local runbook page (names lab hosts)
+/lab/
