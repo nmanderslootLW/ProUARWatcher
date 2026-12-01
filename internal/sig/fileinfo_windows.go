@@ -85,18 +85,25 @@ func ReadVersion(path string) Version {
 	}
 	var tp unsafe.Pointer
 	var tl uint32
-	lang := "040904b0"
+	// The translation table first, then the code pages other readers fall back to (FileVersionInfo does the same):
+	// some packaged apps carry strings under a language their table does not list.
+	var langs []string
 	if windows.VerQueryValue(unsafe.Pointer(&buf[0]), `\VarFileInfo\Translation`, unsafe.Pointer(&tp), &tl) == nil && tl >= 4 {
 		t := (*[2]uint16)(tp)
-		lang = fmt.Sprintf("%04x%04x", t[0], t[1])
+		langs = append(langs, fmt.Sprintf("%04x%04x", t[0], t[1]))
 	}
+	langs = append(langs, "040904b0", "040904e4", "04090000", "000004b0", "000004e4")
 	get := func(name string) string {
-		var p unsafe.Pointer
-		var n uint32
-		if windows.VerQueryValue(unsafe.Pointer(&buf[0]), `\StringFileInfo\`+lang+`\`+name, unsafe.Pointer(&p), &n) != nil || n == 0 {
-			return ""
+		for _, lang := range langs {
+			var p unsafe.Pointer
+			var n uint32
+			if windows.VerQueryValue(unsafe.Pointer(&buf[0]), `\StringFileInfo\`+lang+`\`+name, unsafe.Pointer(&p), &n) == nil && n > 0 {
+				if s := windows.UTF16ToString(unsafe.Slice((*uint16)(p), n)); s != "" {
+					return s
+				}
+			}
 		}
-		return windows.UTF16ToString(unsafe.Slice((*uint16)(p), n))
+		return ""
 	}
 	v.Company, v.Product, v.FileVersion, v.OriginalName = get("CompanyName"), get("ProductName"), get("FileVersion"), get("OriginalFilename")
 	return v

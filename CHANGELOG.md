@@ -8,7 +8,10 @@ single source of truth.
 ### Changed
 - 2026-12-01: `install` is idempotent so a ProfileUnity Application Launcher can run it at every logon: same exe
   running -> nothing to do; another exe -> stop, replace, start; every run logged with the account it ran as in
-  `C:ProgramDataARWatcherinstall.log`. Version 0.1.1.
+  `C:\ProgramData\ARWatcher\install.log`. Version 0.1.1.
+- 2026-12-01, 0.1.2: version info falls back to the usual code pages when the translation table does not match
+  (packaged apps such as Notepad gave an empty `ver`); the ACL token fallback never uses an elevated token (it would
+  make every folder look writable).
 
 ### Added
 - 2026-12-01: collector (first build, not yet run on a lab client): `install`, `uninstall`, `status`,

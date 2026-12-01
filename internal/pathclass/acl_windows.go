@@ -116,6 +116,11 @@ func (w *Writable) Prime(sid string, pid uint32) (string, error) {
 			return "", fmt.Errorf("%v; process token: %w", serr, err)
 		}
 		defer tok.Close()
+		if tok.IsElevated() {
+			// An elevated token has Administrators enabled and would make every folder look writable. Not cached:
+			// the next non-elevated process of this user primes the context.
+			return "", fmt.Errorf("%v; process token is elevated, not used", serr)
+		}
 		r, _, err := procAuthzInitializeContextFromToken.Call(0, uintptr(tok), w.rm, 0, 0, 0, uintptr(unsafe.Pointer(&ctx)))
 		if r == 0 {
 			return "", fmt.Errorf("%v; AuthzInitializeContextFromToken: %w", serr, err)
