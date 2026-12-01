@@ -35,6 +35,10 @@ Read first: `ar-watcher-prompt.md` (the brief), then `DESIGN.md` (decisions, for
   Application Launcher (config "ARWatcher-test", filter user lk-arw1, exe on `\\manpu695-01\config\ARWatcher`): all
   fields filled, 0 dropped, ACL check via SID. Next: a day of collection, then the recommender (needs the Console
   reference export).
+- SessionLab runs on the same lab (Console `manpu695-01`, client `ManCL695-01`, share `\\manpu695-01\config`): a
+  SessionLab run on that client ends up in AR Watcher's recording (its probes and stubs), and its deployed test
+  configurations share the deployment folder with "ARWatcher-test". SessionLab can later validate a recommendation as
+  a test plan (brief, step 3).
 - Waiting for Nico: see `DESIGN.md` section 14 and `lab/runbook.html` (local checklist page, gitignored because it names lab hosts).
 
 ## Next steps
