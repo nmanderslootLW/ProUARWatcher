@@ -6,6 +6,10 @@ single source of truth.
 ## [Unreleased]
 
 ### Changed
+- 2026-12-02, 0.1.3: `--results <share>` mirrors the JSON-lines files, `arwatcher.log`, `install.log` and a
+  `status.json` (version, running, counters, last start) to `<share>\<computer>\` every 10 minutes and at stop, so the
+  collection can be followed without logging on to the client. The service writes as the computer account. `install`
+  updates the service arguments when they change (for example when `--results` is added to the launcher).
 - 2026-12-01: `install` is idempotent so a ProfileUnity Application Launcher can run it at every logon: same exe
   running -> nothing to do; another exe -> stop, replace, start; every run logged with the account it ran as in
   `C:\ProgramData\ARWatcher\install.log`. Version 0.1.1.

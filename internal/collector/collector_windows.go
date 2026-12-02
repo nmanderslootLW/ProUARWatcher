@@ -92,6 +92,8 @@ type Options struct {
 	MaxMB   int
 	Keep    int
 	Workers int
+	Results string // share folder; files are mirrored to <Results>\<host> every 10 minutes ("" = off)
+	Base    string // folder of arwatcher.log and install.log
 }
 
 type fileFacts struct {
@@ -151,6 +153,34 @@ func Run(ctx context.Context, o Options, logger *log.Logger) error {
 	var cacheMu sync.Mutex
 	cache := map[string]*fileFacts{}
 	var nStarts, nDropped, nUnenriched atomic.Uint64
+	var lastStart atomic.Value
+	status := func(running bool) Status {
+		ls, _ := lastStart.Load().(string)
+		return Status{Host: host, Started: started, Running: running, Starts: nStarts.Load(), Dropped: sess.Dropped.Load(),
+			Unenriched: nUnenriched.Load(), LastStart: ls}
+	}
+	var rs *resultsSync
+	syncDone := make(chan struct{})
+	if o.Results != "" {
+		rs = newResultsSync(o.Results, host, o.Out, o.Base, logger)
+		logger.Printf("mirroring to %s every 10 minutes", rs.dir)
+		go func() {
+			defer close(syncDone)
+			t := time.NewTicker(10 * time.Minute)
+			defer t.Stop()
+			rs.run(status(true))
+			for {
+				select {
+				case <-ctx.Done():
+					return
+				case <-t.C:
+					rs.run(status(true))
+				}
+			}
+		}()
+	} else {
+		close(syncDone)
+	}
 
 	jobs := make(chan *Start, 4096)
 	var wg sync.WaitGroup
@@ -176,6 +206,11 @@ func Run(ctx context.Context, o Options, logger *log.Logger) error {
 			close(jobs)
 			wg.Wait()
 			logger.Printf("stopped: %d starts, %d dropped by ETW buffer, %d not enriched", nStarts.Load(), sess.Dropped.Load(), nUnenriched.Load())
+			if rs != nil {
+				<-syncDone
+				w.Close()
+				rs.run(status(false))
+			}
 			return nil
 		case <-tick.C:
 			logger.Printf("running: %d starts, %d dropped by ETW buffer, %d not enriched", nStarts.Load(), sess.Dropped.Load(), nUnenriched.Load())
@@ -215,6 +250,7 @@ func Run(ctx context.Context, o Options, logger *log.Logger) error {
 				}
 			}
 			nStarts.Add(1)
+			lastStart.Store(s.Time)
 			select {
 			case jobs <- s:
 			default:

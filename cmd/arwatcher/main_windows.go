@@ -90,8 +90,10 @@ func collectFlags(name string, args []string) (*flag.FlagSet, *collector.Options
 	fs.StringVar(&o.Out, "out", defaultOut(), "folder for the JSON-lines files")
 	fs.IntVar(&o.MaxMB, "max-mb", 50, "size per file in MB before rotation")
 	fs.IntVar(&o.Keep, "keep", 8, "number of files kept")
+	fs.StringVar(&o.Results, "results", "", "share folder to mirror the files to, per computer (optional)")
 	console := fs.Bool("console", false, "run in the foreground")
 	fs.Parse(args)
+	o.Base = baseDir()
 	return fs, o, console
 }
 
@@ -220,6 +222,14 @@ func install(self, dir, target string, o collector.Options, ilog *log.Logger) er
 		newHash, _ := fileHash(self)
 		oldHash, _ := fileHash(target)
 		if samePath || (newHash != "" && newHash == oldHash) {
+			if changed, err := updateArgs(s, target, o); err != nil {
+				return fmt.Errorf("updating the service arguments: %w", err)
+			} else if changed {
+				ilog.Printf("arguments changed to: %s", strings.Join(serviceArgs(o), " "))
+				restart(s)
+				fmt.Println(version.String(), "is installed; arguments updated and service restarted")
+				return nil
+			}
 			st, _ := s.Query()
 			if st.State != svc.Running {
 				if err := s.Start(); err != nil {
@@ -238,6 +248,9 @@ func install(self, dir, target string, o collector.Options, ilog *log.Logger) er
 				time.Sleep(500 * time.Millisecond)
 				st, _ = s.Query()
 			}
+		}
+		if _, err := updateArgs(s, target, o); err != nil {
+			ilog.Print("updating the service arguments: ", err)
 		}
 		if err := copyFile(self, target); err != nil {
 			s.Start() // keep collecting with the old exe
@@ -259,7 +272,7 @@ func install(self, dir, target string, o collector.Options, ilog *log.Logger) er
 		DisplayName: "AR Watcher (Internal - Liquidware only)",
 		Description: "Records program starts for an Application Restrictions learning period. Internal - Liquidware only.",
 		StartType:   mgr.StartAutomatic,
-	}, "collect", "--out", o.Out, "--max-mb", fmt.Sprint(o.MaxMB), "--keep", fmt.Sprint(o.Keep))
+	}, serviceArgs(o)...)
 	if err != nil {
 		return err
 	}
@@ -270,6 +283,41 @@ func install(self, dir, target string, o collector.Options, ilog *log.Logger) er
 	ilog.Printf("installed in %s, collecting to %s", dir, o.Out)
 	fmt.Printf("%s installed in %s, collecting to %s\n", version.String(), dir, o.Out)
 	return nil
+}
+
+func serviceArgs(o collector.Options) []string {
+	a := []string{"collect", "--out", o.Out, "--max-mb", fmt.Sprint(o.MaxMB), "--keep", fmt.Sprint(o.Keep)}
+	if o.Results != "" {
+		a = append(a, "--results", o.Results)
+	}
+	return a
+}
+
+// updateArgs sets the service command line to the wanted arguments; it reports whether it changed.
+func updateArgs(s *mgr.Service, target string, o collector.Options) (bool, error) {
+	cfg, err := s.Config()
+	if err != nil {
+		return false, err
+	}
+	want := windows.EscapeArg(target)
+	for _, a := range serviceArgs(o) {
+		want += " " + windows.EscapeArg(a)
+	}
+	if strings.EqualFold(cfg.BinaryPathName, want) {
+		return false, nil
+	}
+	cfg.BinaryPathName = want
+	return true, s.UpdateConfig(cfg)
+}
+
+func restart(s *mgr.Service) {
+	if st, err := s.Control(svc.Stop); err == nil {
+		for i := 0; i < 40 && st.State != svc.Stopped; i++ {
+			time.Sleep(500 * time.Millisecond)
+			st, _ = s.Query()
+		}
+	}
+	s.Start()
 }
 
 // installLog appends to install.log in the protected base folder.
