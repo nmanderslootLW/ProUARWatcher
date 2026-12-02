@@ -34,7 +34,7 @@ func usage() {
 	fmt.Fprintf(os.Stderr, `%s
 
 Usage:
-  arwatcher install   [--out DIR] [--max-mb N] [--keep N]   install and start the collector service (elevated)
+  arwatcher install   [--out DIR] [--max-total-mb N] [--results SHARE]   install and start the collector service (elevated)
   arwatcher uninstall                                       stop and remove the service; collected data is kept
   arwatcher status                                          service state and collected files
   arwatcher collect   --console [--out DIR]                 collect in the foreground until Ctrl+C (elevated)
@@ -45,7 +45,7 @@ Usage:
 func main() {
 	if len(os.Args) < 2 {
 		if isSvc, _ := svc.IsWindowsService(); isSvc {
-			runService(collector.Options{Out: defaultOut(), MaxMB: 50, Keep: 8})
+			runService(collector.Options{Out: defaultOut(), MaxMB: 50, MaxTotalMB: 2048})
 			return
 		}
 		usage()
@@ -89,7 +89,8 @@ func collectFlags(name string, args []string) (*flag.FlagSet, *collector.Options
 	o := &collector.Options{}
 	fs.StringVar(&o.Out, "out", defaultOut(), "folder for the JSON-lines files")
 	fs.IntVar(&o.MaxMB, "max-mb", 50, "size per file in MB before rotation")
-	fs.IntVar(&o.Keep, "keep", 8, "number of files kept")
+	fs.IntVar(&o.MaxTotalMB, "max-total-mb", 2048, "size of all files together in MB; the oldest are deleted beyond it")
+	fs.Int("keep", 0, "ignored (0.1.0-0.1.3 capped the number of files)")
 	fs.StringVar(&o.Results, "results", "", "share folder to mirror the files to, per computer (optional)")
 	console := fs.Bool("console", false, "run in the foreground")
 	fs.Parse(args)
@@ -286,7 +287,7 @@ func install(self, dir, target string, o collector.Options, ilog *log.Logger) er
 }
 
 func serviceArgs(o collector.Options) []string {
-	a := []string{"collect", "--out", o.Out, "--max-mb", fmt.Sprint(o.MaxMB), "--keep", fmt.Sprint(o.Keep)}
+	a := []string{"collect", "--out", o.Out, "--max-mb", fmt.Sprint(o.MaxMB), "--max-total-mb", fmt.Sprint(o.MaxTotalMB)}
 	if o.Results != "" {
 		a = append(a, "--results", o.Results)
 	}

@@ -88,12 +88,12 @@ type Note struct {
 
 // Options of a collector run.
 type Options struct {
-	Out     string
-	MaxMB   int
-	Keep    int
-	Workers int
-	Results string // share folder; files are mirrored to <Results>\<host> every 10 minutes ("" = off)
-	Base    string // folder of arwatcher.log and install.log
+	Out        string
+	MaxMB      int
+	MaxTotalMB int
+	Workers    int
+	Results    string // share folder; files are mirrored to <Results>\<host> every 10 minutes ("" = off)
+	Base       string // folder of arwatcher.log and install.log
 }
 
 type fileFacts struct {
@@ -114,7 +114,7 @@ func Run(ctx context.Context, o Options, logger *log.Logger) error {
 	}
 	host, _ := os.Hostname()
 	started := time.Now().UTC().Format(time.RFC3339)
-	w := &store.Writer{Dir: o.Out, Host: host, MaxSize: int64(o.MaxMB) << 20, Keep: o.Keep}
+	w := &store.Writer{Dir: o.Out, Host: host, MaxSize: int64(o.MaxMB) << 20, MaxTotal: int64(o.MaxTotalMB) << 20}
 	note := func(msg string) {
 		logger.Print(msg)
 		w.Write(Note{T: "note", Time: time.Now().UTC().Format(time.RFC3339Nano), Msg: msg})

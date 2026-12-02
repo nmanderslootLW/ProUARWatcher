@@ -5,6 +5,12 @@ single source of truth.
 
 ## [Unreleased]
 
+### Fixed
+- 2026-12-02, 0.1.4: the data folder is capped by total size (`--max-total-mb`, default 2048) instead of by number of
+  files. Every service start opens a new file, so on a client that restarted often the cap of 8 files deleted the
+  collection of the day before within hours. `--keep` is still accepted and ignored, so older service arguments keep
+  working until `install` replaces them.
+
 ### Changed
 - 2026-12-02, 0.1.3: `--results <share>` mirrors the JSON-lines files, `arwatcher.log`, `install.log` and a
   `status.json` (version, running, counters, last start) to `<share>\<computer>\` every 10 minutes and at stop, so the

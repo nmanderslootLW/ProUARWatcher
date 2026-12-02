@@ -26,7 +26,7 @@ the ProfileUnity Management Console can import.
 ## 2. Command line
 
 ```
-arwatcher.exe install   [--out C:\ProgramData\ARWatcher] [--max-mb 50] [--keep 8]   (elevated)
+arwatcher.exe install   [--out C:\ProgramData\ARWatcher] [--max-mb 50] [--max-total-mb 2048] [--results SHARE]   (elevated)
 arwatcher.exe uninstall                                                             (elevated; keeps the data)
 arwatcher.exe status                                                                (service state, files, counts)
 arwatcher.exe collect   [--console]                     (the service entry point; --console = foreground for a test)
@@ -93,8 +93,9 @@ Consequences:
 ### 4.2 Record format (JSON lines, UTF-8 without BOM, one object per line)
 
 File `arw-<HOST>-<yyyymmddThhmmssZ>.jsonl` in `C:\ProgramData\ARWatcher\data\` (ACL: SYSTEM + Administrators only).
-Rotation at `--max-mb` (default 50), keep `--keep` files (default 8); the oldest is deleted only when the cap is hit and
-that is logged.
+Rotation at `--max-mb` (default 50) and at every service start; all files together are capped at `--max-total-mb`
+(default 2048), the oldest is deleted only when that cap is hit and that is logged. (Until 0.1.3 the cap was 8 files:
+in the lab, frequent restarts made small files and the cap deleted the learning period within hours.)
 
 ```jsonc
 {"t":"header","schema":1,"tool":"AR Watcher","version":"0.1.0","host":"CONTOSO-CL01","os":"10.0.26100",

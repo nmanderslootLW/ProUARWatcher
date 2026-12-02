@@ -1,5 +1,5 @@
 // Package store writes the collector's JSON lines (UTF-8, one object per line) with rotation by size and a cap on
-// the number of files, each file starting with a header record.
+// the total size of all files, each file starting with a header record.
 package store
 
 import (
@@ -14,12 +14,12 @@ import (
 
 // Writer appends records to arw-<host>-<UTC stamp>.jsonl in Dir.
 type Writer struct {
-	Dir     string
-	Host    string
-	MaxSize int64 // bytes per file
-	Keep    int   // files kept; the oldest is deleted when a rotation exceeds it
-	Header  func() any
-	Note    func(string)
+	Dir      string
+	Host     string
+	MaxSize  int64 // bytes per file
+	MaxTotal int64 // bytes for all files together; the oldest files are deleted at rotation when exceeded (0: no cap)
+	Header   func() any
+	Note     func(string)
 
 	mu   sync.Mutex
 	f    *os.File
@@ -72,14 +72,27 @@ func (w *Writer) rotate() error {
 }
 
 func (w *Writer) prune() {
-	files, _ := filepath.Glob(filepath.Join(w.Dir, "arw-"+w.Host+"-*.jsonl"))
-	if w.Keep <= 0 || len(files) <= w.Keep {
+	if w.MaxTotal <= 0 {
 		return
 	}
+	files, _ := filepath.Glob(filepath.Join(w.Dir, "arw-"+w.Host+"-*.jsonl"))
 	sort.Strings(files) // the UTC stamp in the name sorts by time
-	for _, f := range files[:len(files)-w.Keep] {
-		if os.Remove(f) == nil && w.Note != nil {
-			w.Note("file cap reached, deleted " + filepath.Base(f))
+	sizes := make([]int64, len(files))
+	var total int64
+	for i, f := range files {
+		if fi, err := os.Stat(f); err == nil {
+			sizes[i] = fi.Size()
+			total += sizes[i]
+		}
+	}
+	// A count cap lost data: every service restart starts a new, small file. Only size counts; the newest file (the
+	// one just opened) is never deleted.
+	for i := 0; i < len(files)-1 && total > w.MaxTotal; i++ {
+		if os.Remove(files[i]) == nil {
+			total -= sizes[i]
+			if w.Note != nil {
+				w.Note("size cap reached, deleted " + filepath.Base(files[i]))
+			}
 		}
 	}
 }
