@@ -36,7 +36,9 @@ Read first: `ar-watcher-prompt.md` (the brief), then `DESIGN.md` (decisions, for
   fields filled, 0 dropped, ACL check via SID.
 - 2026-12-03: 0.1.4 running on ManCL695-01 (size cap instead of file cap, which had deleted 12-01's recording) and
   mirrored to `\\manpu695-01\config\ARWatcher\results\ManCL695-01\` (status.json, logs, JSON lines): read it there.
-  Collection restarted; next is the recommender, with Console fields from SessionLab's generated configurations.
+  Collection restarted.
+- 2026-12-03: `recommend` proof of concept (0.2.0): report, recommendation.json and Console configuration from the lab
+  recording; the configuration imports on the lab Console (VERIFIED). Not yet deployed to a test user.
 - SessionLab runs on the same lab (Console `manpu695-01`, client `ManCL695-01`, share `\\manpu695-01\config`): a
   SessionLab run on that client ends up in AR Watcher's recording (its probes and stubs), and its deployed test
   configurations share the deployment folder with "ARWatcher-test". SessionLab can later validate a recommendation as

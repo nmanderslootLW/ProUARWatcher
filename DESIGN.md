@@ -225,6 +225,8 @@ holding one configuration named `ARWatcher-<Name>` with only `ApplicationRestric
   action `0` Allow, `1` Deny.
 - Every description starts with `ARW:` + the short reason. Ids: new random 24-hex ids per item and configuration
   (format to copy from the reference export).
+- Import VERIFIED 2026-12-03: `Configuration-ARWatcher-Lab01.json` from 0.2.0 (17 rules, no configuration filter)
+  imported on the lab Console `manpu695-01` (Nico). Deploying it is not yet tested.
 - A Console import adds a configuration and never replaces one (VERIFIED in SessionLab, 2026-11-16): the README says
   to delete an older `ARWatcher-` copy first.
 - Written with ordered JSON (ojson) so the file diffs cleanly against the reference export.
