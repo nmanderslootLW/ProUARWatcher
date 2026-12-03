@@ -358,7 +358,8 @@ has them VERIFIED on 6.9.5.9783 (cleared for use). Worth passing to its maintain
 3. **Test clients**: may AR Watcher use the SessionLab client `MANCL695-01` / Console `manpu695-01`, or own VMs?
    Collecting on a client that runs SessionLab plans would record the lab's probes.
 4. **Overlap** with ProUAppRestrictionsCreator / AppRestrictionRulebuilder (section 13): build AR Watcher as its
-   own tool, and/or add the `arcreator.csv` output?
+   own tool, and/or add the `arcreator.csv` output? Since 2026-12-03 also: does AR Watcher take on tuning after AR is
+   on (section 17), leaving ARCreator for clients without a collector?
 5. **Git**: may a local repository be created in `C:\ProUARWatcher` (no remote)?
 6. **Internal knowledge**: a draft `rules-knowledge.json` has been prepared from SessionLab (gitignored); Nico to
    review which entries may be used.
@@ -372,6 +373,7 @@ has them VERIFIED on 6.9.5.9783 (cleared for use). Worth passing to its maintain
 5. One day of collection on one lab client; report to Nico.
 6. Import the configuration in the lab Console on a test user; check everyday work; optionally a SessionLab plan.
 7. README (install, collect, recommend, import) and CHANGELOG kept current throughout.
+8. Phase 3, tuning on AR events (section 17): first the two lab questions, then the *Blocked by AR* tab.
 
 ## 16. Viewer (2026-12-03)
 
@@ -416,3 +418,52 @@ of `view` and remembers the last ones (no folder picker yet); adding a rule from
 (PrimeNG's popup menu did not render its items in the zoneless app); an Allow added from a program goes after the
 last Allow, so the list keeps starting with an Allow. Not yet: window icon and file properties (release build), the
 adherence lint run over the frontend, SBOM and Grype for the npm and Wails dependencies.
+
+## 17. Tuning once AR is on (draft 2026-12-03, not built)
+
+Nico: once Application Restrictions is active, what it blocks is logged in the event log; that is where ARCreator
+seemed to come in. Proposal below; the choice between the two tools is open decision 4 (section 14).
+
+**Life cycle.**
+
+| phase | AR on the client | input | AR Watcher |
+|---|---|---|---|
+| 1. learn | off (or a set that does not block) | process starts | collector + `recommend` / viewer (built) |
+| 2. enforce | the chosen set, on test users first | — | Console import (VERIFIED in the lab) |
+| 3. tune | on | AR events 5002/5003 + process starts | viewer with the active set loaded (this section) |
+
+Event IDs (VERIFIED, 6.9.5.9783, source "Liquidware Application Restriction"): 5002 blocked in allow-list mode
+("deny all, except"), 5003 blocked in deny-list mode, 5004 policy loaded. The collector already reads them and
+mirrors them to the results share; the report lists them. Nothing more is collected for phase 3.
+
+**Why in AR Watcher.** A 5002/5003 event alone gives little more than the user and the path. The choice of rule
+(Signed, Starts With, Hash, Equals) depends on the signer, the hash and whether the user can write to the folder:
+the collector records those for every start it sees. The viewer already computes per program what a rule set does,
+so a blocked program and the rule that would allow it are one step apart, with the same warnings (Allow on a place
+users can write to, a whole system folder). ARCreator works from ProfileUnity's logs, drive scans and shortcut
+exports (section 13.1) and does not see the start itself; it stays the tool where no collector may be installed.
+To avoid a third rule generator, AR Watcher could also write `arcreator.csv` (section 13.1).
+
+**What the admin does (phase 3).**
+
+1. Opens the recording since AR went on, with the active rule set: a saved `arwatcher-ruleset-<name>.json`, or the
+   AR module of a Console configuration export (read with the field names of section 7, reduced to Contoso names if
+   it goes into `testdata/`).
+2. A tab *Blocked by AR*: every program with 5002/5003 events, users, count, first and last time, the start record
+   when there is one, and what the loaded set would do to it now (a check that the loaded set is the one the client
+   had: 5004 time against the configuration's date).
+3. Per blocked program: add a rule from the same suggestions as today, or mark it *keep blocked* (stored in the rule
+   set file, so it does not come back on the next recording).
+4. Export as today: the changed set as Console configuration, with the added rules marked as added in phase 3.
+
+**Lab questions (SessionLab, before building).**
+
+1. When AR blocks a program, does the Kernel-Process provider still report a process start for it (so the collector
+   has hash, signer and ACL), or is the process never created? UNKNOWN. If not, the viewer has to read hash and signer
+   from the file afterwards (only when it is still there and readable from the admin machine) or leave the rule to a
+   path match.
+2. Do the 5002/5003 event data carry anything beyond user and path, such as the rule that decided or the match type?
+   UNKNOWN (the collector keeps the event data as is, so one recording on the lab client answers it).
+
+Both can be answered on ManCL695-01: the ARWatcher-test configuration with a small "deny all, except" set on lk-arw1,
+one program started that the set does not allow, then the mirrored JSON lines read on the share.
