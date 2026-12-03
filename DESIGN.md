@@ -23,6 +23,10 @@ the ProfileUnity Management Console can import.
 | `version` / `--version` (Sparks §6) | automatic roll-out to clients, central collection share |
 | | live tail / dashboard of the collector |
 
+**Viewer (Nico, 2026-12-03):** the report is the basis of a viewer in which the admin chooses and composes the Allow
+and Deny rules, in Go like the other tools, under the Sparks standards. Waiting for the Sparks standards Nico supplies
+before the viewer is designed and built.
+
 ## 2. Command line
 
 ```
