@@ -38,6 +38,8 @@ Usage:
   arwatcher uninstall                                       stop and remove the service; collected data is kept
   arwatcher status                                          service state and collected files
   arwatcher collect   --console [--out DIR]                 collect in the foreground until Ctrl+C (elevated)
+  arwatcher recommend <files or folders...> --name NAME [--out DIR] [--knowledge FILE] [--exclude PREFIX]
+                                                            propose AR rules from collected files (no elevation)
   arwatcher version
 `, version.String())
 }
@@ -64,6 +66,8 @@ func main() {
 		err = cmdUninstall()
 	case "status":
 		err = cmdStatus()
+	case "recommend":
+		err = cmdRecommend(args)
 	default:
 		usage()
 		os.Exit(2)

@@ -149,6 +149,14 @@ Path class `userwritable` in the brief = any start with `userWritable: true` out
 
 ## 6. Recommender
 
+Built 2026-12-03 as a proof of concept (0.2.0), with these choices: programs are grouped per path (UNC when known);
+a program whose file could not be read goes to review; fixed rules (knowledge Allow and Deny rules, the client's
+built-in rules) are matched first and the one with the highest precedence decides (match ranking from the knowledge
+file, then the longer value, then Deny); a signed program in a user-writable place gets no rule but a suggested Signed
+rule in the review list, an unsigned one a suggested Hash rule. The Starts With folder is the product folder under
+Program Files (one level deeper under WindowsApps and Common Files), else the program's own folder; never a drive root,
+Program Files or Windows as a whole. Not built yet: `--redact`, the separate list of elevated starts.
+
 Input: one or more `.jsonl` files or folders. Merge, dedupe per (host, pid, seq), ignore SYSTEM / service sessions
 (session 0) by default (`--include-session0` to keep them), group by (signer CN, folder, hash).
 
@@ -206,7 +214,8 @@ holding one configuration named `ARWatcher-<Name>` with only `ApplicationRestric
   generated configurations** (Nico, 2026-12-03: the logic is in the Visualizer and SessionLab; no separate Console
   export needed). Source: `C:\ProUARLabKit\backend\internal\generator\testdata\golden\Configuration-LabKit-*.json`,
   configuration export envelopes on 6.9.5.9783 that were imported into the Console and deployed in lab runs (VERIFIED).
-  Copied once, read only, reduced to Contoso names, as `testdata/console-reference.json` and the golden-file base.
+  Copied once, read only, reduced to Contoso names (all modules empty, no filters), as
+  `internal/export/reference.json` (embedded in the exe) and `testdata/console-reference.json`.
   No field name is invented; a missing field stops the build of the export with an error.
 - AR item: `Action, Match, Value, HideApplication, ProgramsAndFeaturesName, Filter, FilterId, Description, Disabled,
   Sequence` (SessionLab generator; the Visualizer datamodel audit documents the same set). `Sequence` is 1-based and

@@ -5,6 +5,19 @@ single source of truth.
 
 ## [Unreleased]
 
+### Added
+- 2026-12-03, 0.2.0: `recommend <files or folders...> --name NAME [--out DIR] [--knowledge FILE] [--exclude PREFIX]`
+  (proof of concept). Reads the collector's files (also a results share with one folder per computer), leaves out
+  system and service starts and AR Watcher itself, and writes `recommendation.json`, `report.html` and
+  `Configuration-ARWatcher-<NAME>.json`. Rules follow the order of preference in DESIGN.md section 6: Signed on a
+  trusted signer, Starts With on a folder users cannot write to (the product folder under Program Files), the fixed
+  Allow and Deny rules from the knowledge file; programs in places users can write to go to a review list with a rule
+  that could be added for that one program. When several fixed rules match, the match ranking from the knowledge file
+  decides. Knowledge loading refuses unknown effect kinds and carries the internal marking into every rule.
+  The Console configuration is built on a reference envelope taken from SessionLab's generated configurations
+  (`internal/export/reference.json`), with no configuration filter. Ordered JSON copied from SessionLab. Not built
+  yet: `--redact`, the elevated-session list, the Visualizer-style rule overlap view.
+
 ### Fixed
 - 2026-12-02, 0.1.4: the data folder is capped by total size (`--max-total-mb`, default 2048) instead of by number of
   files. Every service start opens a new file, so on a client that restarted often the cap of 8 files deleted the
