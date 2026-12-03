@@ -1,0 +1,164 @@
+<p-toast position="bottom-right" />
+<header class="bar">
+  <img class="logo" src="assets/brand/logo-primary-light.svg" alt="Liquidware" />
+  <span class="title">AR Watcher</span>
+  @if (state(); as s) {
+    <p-tag [value]="'v' + s.version" severity="secondary" />
+    <span class="role">Rule viewer · {{ s.name }}</span>
+  }
+  <p-tag value="Internal - Liquidware only" severity="warn" />
+  <span class="spacer"></span>
+  <p-button [icon]="theme.dark() ? 'pi pi-sun' : 'pi pi-moon'" [text]="true" [rounded]="true" severity="contrast"
+    styleClass="bar-button" [ariaLabel]="theme.dark() ? 'Light theme' : 'Dark theme'" (onClick)="theme.toggle()" />
+</header>
+
+@if (error() && !state()) {
+  <p-message severity="error" styleClass="page-msg">{{ error() }}</p-message>
+}
+
+@if (state(); as s) {
+  <section class="summary">
+    <div class="metric"><span class="label">Mode</span><b>{{ modeText() }}</b></div>
+    <div class="metric"><span class="label">Rules on</span><b>{{ onCount() }}</b><span class="muted">of {{ s.rules.length }}</span></div>
+    <div class="metric good"><span class="label">Allowed</span><b>{{ s.evaluation.counts.allowed }}</b><span class="muted">programs · {{ s.evaluation.counts.allowedStarts }} starts</span></div>
+    <div class="metric fair"><span class="label">Blocked (no rule)</span><b>{{ s.evaluation.counts.blocked }}</b><span class="muted">programs · {{ s.evaluation.counts.blockedStarts }} starts</span></div>
+    <div class="metric poor"><span class="label">Denied</span><b>{{ s.evaluation.counts.denied }}</b><span class="muted">programs · {{ s.evaluation.counts.deniedStarts }} starts</span></div>
+    <div class="actions">
+      <p-button label="Export" icon="pi pi-download" (onClick)="run('export')" [disabled]="busy()"
+        pTooltip="Writes recommendation.json, report.html and the Console configuration with the rules that are on" tooltipPosition="bottom" />
+      <p-button label="Save set" icon="pi pi-save" severity="secondary" (onClick)="run('save')" [disabled]="busy()" />
+      <p-button label="Open saved" icon="pi pi-folder-open" severity="secondary" (onClick)="run('load')" [disabled]="busy()" />
+      <p-button label="Start again" icon="pi pi-replay" severity="secondary" [text]="true" (onClick)="run('reset')" [disabled]="busy()"
+        pTooltip="Back to the proposal; unsaved changes are lost" tooltipPosition="bottom" />
+    </div>
+  </section>
+
+  <p-tabs [(value)]="tab" class="tabs">
+    <p-tablist>
+      <p-tab value="rules">Rules ({{ rules().length }})</p-tab>
+      <p-tab value="programs">Programs ({{ s.evaluation.programs.length }})</p-tab>
+      <p-tab value="recording">Recording</p-tab>
+    </p-tablist>
+    <p-tabpanels>
+      <p-tabpanel value="rules">
+        <p class="hint">
+          The first rule that is on sets the mode: an Allow first gives <i>deny all, except</i>. When several rules match
+          a program, the most specific one decides (match type, then the longer value, then Deny). Drag rows to reorder.
+        </p>
+        <p-table [value]="rules()" (onRowReorder)="reorder()" dataKey="id" styleClass="p-datatable-sm" [tableStyle]="{ 'min-width': '60rem' }">
+          <ng-template #header>
+            <tr>
+              <th class="narrow"></th><th class="narrow">#</th><th class="narrow">On</th><th>Action</th><th>Match</th>
+              <th class="value-col">Value</th><th>Decides for</th><th>Why</th><th class="narrow"></th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-r let-i="rowIndex">
+            <tr [pReorderableRow]="i" [id]="'rule-' + i" [class.off]="!r.on">
+              <td><span class="pi pi-bars handle" pReorderableRowHandle></span></td>
+              <td>{{ i + 1 }}</td>
+              <td><p-toggleswitch [(ngModel)]="r.on" (ngModelChange)="changed()" [ariaLabel]="'Rule ' + (i + 1) + ' on'" /></td>
+              <td><p-select [options]="actions" optionLabel="label" optionValue="value" [(ngModel)]="r.action" (ngModelChange)="changed()" appendTo="body" size="small" /></td>
+              <td><p-select [options]="matches" optionLabel="label" optionValue="value" [(ngModel)]="r.match" (ngModelChange)="changed()" appendTo="body" size="small" /></td>
+              <td><input pInputText pSize="small" class="value" [(ngModel)]="r.value" (ngModelChange)="changed(600)"
+                [class.ng-invalid]="!r.value.trim()" [attr.aria-label]="'Value of rule ' + (i + 1)" placeholder="value" /></td>
+              <td>
+                @if (s.evaluation.rules[i]; as st) {
+                  @if (st.decides.programs.length) {
+                    <span>{{ st.decides.programs.length }} programs · {{ st.decides.starts }} starts</span>
+                  } @else if (r.on) {
+                    <span class="muted">nothing in the recording</span>
+                  }
+                  @for (w of st.warnings; track w) {
+                    <div class="warn"><span class="pi pi-exclamation-triangle"></span> {{ w }}</div>
+                  }
+                }
+              </td>
+              <td class="why">
+                {{ r.reason }}
+                @if (r.internal) { <p-tag value="Internal" severity="warn" /> }
+                @if (r.origin !== 'proposal') { <p-tag [value]="r.origin" severity="secondary" /> }
+              </td>
+              <td class="row-actions">
+                <p-button icon="pi pi-arrow-up" [text]="true" size="small" (onClick)="move(i, -1)" ariaLabel="Up" [disabled]="i === 0" />
+                <p-button icon="pi pi-arrow-down" [text]="true" size="small" (onClick)="move(i, 1)" ariaLabel="Down" [disabled]="i === rules().length - 1" />
+                <p-button icon="pi pi-trash" [text]="true" size="small" severity="danger" (onClick)="remove(i)" ariaLabel="Delete" />
+              </td>
+            </tr>
+          </ng-template>
+        </p-table>
+        <p-button label="Add rule" icon="pi pi-plus" [text]="true" (onClick)="addEmpty()" styleClass="add" />
+      </p-tabpanel>
+
+      <p-tabpanel value="programs">
+        <div class="toolbar">
+          <p-selectbutton [options]="filters" optionLabel="label" optionValue="value" [(ngModel)]="filter" [allowEmpty]="false" size="small" />
+          <input pInputText pSize="small" class="search" [(ngModel)]="search" placeholder="Search program, signer or user" aria-label="Search" />
+        </div>
+        <p-table [value]="programs()" [paginator]="true" [rows]="50" sortField="starts" [sortOrder]="-1" styleClass="p-datatable-sm"
+          [tableStyle]="{ 'min-width': '60rem' }">
+          <ng-template #header>
+            <tr>
+              <th pSortableColumn="image">Program <p-sorticon field="image" /></th>
+              <th pSortableColumn="class">Place <p-sorticon field="class" /></th>
+              <th pSortableColumn="signer">Signer <p-sorticon field="signer" /></th>
+              <th pSortableColumn="starts">Starts <p-sorticon field="starts" /></th>
+              <th>Users</th>
+              <th pSortableColumn="result">With these rules <p-sorticon field="result" /></th>
+              <th class="narrow">Rule</th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-o>
+            <tr>
+              <td class="mono">{{ o.image }}</td>
+              <td>{{ o.class }} @if (o.userWritable) { <p-tag value="user-writable" severity="warn" /> }</td>
+              <td>
+                {{ o.signer }}
+                @if (o.signer && !o.trusted) { <span class="muted">(not trusted)</span> }
+                @if (o.signerKind === 'catalog') { <span class="muted">(catalog)</span> }
+                @if (o.unreadable) { <span class="muted">file could not be read</span> }
+              </td>
+              <td>{{ o.starts }}</td>
+              <td>{{ o.users.slice(0, 2).join(', ') }}@if (o.users.length > 2) { +{{ o.users.length - 2 }} }</td>
+              <td>
+                <p-tag [value]="o.result" [severity]="resultSeverity(o.result)" />
+                @if (o.by >= 0) {
+                  <a class="link" (click)="showRule(o.by)" (keydown.enter)="showRule(o.by)" tabindex="0">{{ decided(o) }}</a>
+                } @else {
+                  <span class="muted"> {{ decided(o) }}</span>
+                }
+              </td>
+              <td><p-select [options]="ruleOptions().get(o.image) ?? []" optionLabel="label" optionValue="value" placeholder="Add rule" [ngModel]="null"
+                (ngModelChange)="pick(o, $event)" appendTo="body" size="small" [ariaLabel]="'Add a rule for ' + o.image" styleClass="add-rule" /></td>
+            </tr>
+          </ng-template>
+          <ng-template #emptymessage><tr><td colspan="7" class="muted">No programs match.</td></tr></ng-template>
+        </p-table>
+      </p-tabpanel>
+
+      <p-tabpanel value="recording">
+        <dl class="facts">
+          <dt>Recorded</dt><dd>{{ day(s.recording.period[0]) }} to {{ day(s.recording.period[1]) }} UTC</dd>
+          <dt>User starts counted</dt><dd>{{ s.recording.startsCounted }}</dd>
+          <dt>Left out</dt>
+          <dd>{{ s.recording.startsSkipped.systemOrService }} by the system or services, {{ s.recording.startsSkipped.arWatcher }} by AR Watcher,
+            {{ s.recording.startsSkipped.excluded }} excluded by path, {{ s.recording.startsSkipped.duplicate }} duplicates</dd>
+          <dt>Knowledge</dt><dd>{{ s.knowledge.version }} ({{ s.knowledge.counts }})@if (s.knowledge.unreviewed) {; {{ s.knowledge.unreviewed }} internal entries not yet reviewed }</dd>
+          <dt>Output folder</dt><dd class="mono">{{ s.out }}</dd>
+        </dl>
+        <p-table [value]="s.recording.inputs" styleClass="p-datatable-sm">
+          <ng-template #header><tr><th>File</th><th>Computer</th><th>Collector</th><th>From</th><th>To</th><th>Starts</th></tr></ng-template>
+          <ng-template #body let-i><tr><td class="mono">{{ i.file }}</td><td>{{ i.host }}</td><td>{{ i.collector }}</td><td>{{ day(i.from) }}</td><td>{{ day(i.to) }}</td><td>{{ i.starts }}</td></tr></ng-template>
+        </p-table>
+        <h3>Application Restrictions events</h3>
+        @if (s.recording.arEvents.length) {
+          <p-table [value]="s.recording.arEvents" styleClass="p-datatable-sm">
+            <ng-template #header><tr><th>Time (UTC)</th><th>Computer</th><th>Event</th><th>Data</th></tr></ng-template>
+            <ng-template #body let-e><tr><td>{{ day(e.time) }}</td><td>{{ e.host }}</td><td>{{ e.id }}</td><td class="mono">{{ e.data.join(' · ') }}</td></tr></ng-template>
+          </p-table>
+        } @else {
+          <p class="muted">None seen (events 5002, 5003, 5004).</p>
+        }
+      </p-tabpanel>
+    </p-tabpanels>
+  </p-tabs>
+}

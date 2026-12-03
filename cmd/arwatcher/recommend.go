@@ -34,6 +34,7 @@ type analysis struct {
 	k         *knowledge.Set
 	excl      multi
 	session0  bool
+	noOpen    bool // view: print the start link instead of opening the browser
 }
 
 func parseAnalysis(cmd string, args []string) (*analysis, error) {
@@ -44,6 +45,9 @@ func parseAnalysis(cmd string, args []string) (*analysis, error) {
 	kpath := fs.String("knowledge", "", "rules-knowledge.json (default: rules-knowledge.json, else rules-knowledge.example.json, next to the exe or here)")
 	fs.Var(&a.excl, "exclude", "path prefix to leave out, for example a test tool's folder (repeatable)")
 	fs.BoolVar(&a.session0, "include-session0", false, "keep starts by the system and services")
+	if cmd == "view" {
+		fs.BoolVar(&a.noOpen, "no-open", false, "print the start link instead of opening the browser")
+	}
 	rest := args // flags may come after the inputs
 	for len(rest) > 0 {
 		fs.Parse(rest)

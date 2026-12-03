@@ -1,0 +1,166 @@
+/* Spark design system tokens only (spark-ui/lint/adherence.oxlintrc.json: no raw hex, no raw px). */
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: var(--header-height);
+  padding: 0 1rem;
+  background: var(--header-bg);
+  color: var(--p-surface-0);
+  border-bottom: 1px solid var(--frame-border-color);
+}
+.logo {
+  height: 1.5rem;
+}
+.title {
+  font-size: var(--header-font-size);
+  font-weight: var(--weight-semibold);
+}
+.role {
+  color: var(--p-surface-300);
+  font-size: var(--text-sm);
+}
+.spacer {
+  flex: 1;
+}
+:host ::ng-deep .bar-button.p-button,
+:host ::ng-deep .bar-button.p-button:not(:disabled):hover,
+:host ::ng-deep .bar-button.p-button:not(:disabled):active {
+  color: var(--p-surface-0);
+  background: color-mix(in srgb, var(--p-surface-0), transparent 85%);
+  border-color: transparent;
+}
+:host ::ng-deep .bar-button.p-button:not(:hover):not(:active) {
+  background: transparent;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: var(--gap-grid);
+  padding: 1rem 1rem 0;
+}
+.metric {
+  display: flex;
+  flex-direction: column;
+  min-width: 9rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--frame-border-color);
+  border-left-width: 0.25rem;
+  border-radius: var(--radius-md);
+  background: var(--p-content-background);
+}
+.metric b {
+  font-size: var(--text-xl);
+  font-weight: var(--weight-semibold);
+}
+.metric .label {
+  font-size: var(--text-sm);
+  color: var(--p-text-muted-color);
+}
+.metric.good {
+  border-left-color: var(--good-color);
+}
+.metric.fair {
+  border-left-color: var(--fair-color);
+}
+.metric.poor {
+  border-left-color: var(--poor-color);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+}
+
+.tabs {
+  display: block;
+  padding: 0 1rem 2rem;
+}
+.hint {
+  margin: 0 0 0.75rem;
+  color: var(--p-text-muted-color);
+  font-size: var(--text-sm);
+}
+.muted {
+  color: var(--p-text-muted-color);
+}
+.narrow {
+  width: 1%;
+  white-space: nowrap;
+}
+.value-col {
+  width: 34%;
+}
+.value {
+  width: 100%;
+  font-family: var(--font-mono);
+}
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  word-break: break-all;
+}
+.why {
+  font-size: var(--text-sm);
+}
+.warn {
+  color: var(--fair-color);
+  font-size: var(--text-sm);
+}
+.handle {
+  cursor: move;
+  color: var(--p-text-muted-color);
+}
+tr.off td {
+  opacity: 0.55;
+}
+.row-actions {
+  white-space: nowrap;
+}
+.link {
+  margin-left: 0.5rem;
+  color: var(--link-color);
+  cursor: pointer;
+  text-decoration: underline;
+}
+:host-context([data-theme='dark']) .link {
+  color: var(--link-color-dark);
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.search {
+  width: var(--search-width);
+  max-width: 100%;
+}
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0 0 1rem;
+}
+.facts dt {
+  color: var(--p-text-muted-color);
+}
+.facts dd {
+  margin: 0;
+}
+:host ::ng-deep .page-msg {
+  margin: 1rem;
+}
+:host ::ng-deep .add {
+  margin-top: 0.5rem;
+}

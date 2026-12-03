@@ -1,0 +1,215 @@
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { HttpErrorResponse } from '@angular/common/http';
+import { MessageService } from 'primeng/api';
+import { ButtonModule } from 'primeng/button';
+import { InputTextModule } from 'primeng/inputtext';
+import { MessageModule } from 'primeng/message';
+import { SelectModule } from 'primeng/select';
+import { SelectButtonModule } from 'primeng/selectbutton';
+import { TableModule } from 'primeng/table';
+import { TabsModule } from 'primeng/tabs';
+import { TagModule } from 'primeng/tag';
+import { ToastModule } from 'primeng/toast';
+import { ToggleSwitchModule } from 'primeng/toggleswitch';
+import { TooltipModule } from 'primeng/tooltip';
+import { Api, Outcome, Rule, State } from './core/api';
+import { ThemeService } from './core/theme.service';
+
+type Filter = 'all' | 'allowed' | 'denied' | 'blocked' | 'writable';
+
+@Component({
+  selector: 'arw-root',
+  imports: [
+    FormsModule, ButtonModule, InputTextModule, MessageModule, SelectModule, SelectButtonModule, TableModule,
+    TabsModule, TagModule, ToastModule, ToggleSwitchModule, TooltipModule,
+  ],
+  templateUrl: './app.html',
+  styleUrl: './app.css',
+})
+export class App implements OnInit {
+  private api = inject(Api);
+  private toast = inject(MessageService);
+  readonly theme = inject(ThemeService);
+
+  readonly state = signal<State | null>(null);
+  readonly rules = signal<Rule[]>([]);
+  readonly error = signal('');
+  readonly busy = signal(false);
+  readonly tabSig = signal('rules');
+  get tab(): string { return this.tabSig(); }
+  set tab(v: string) { this.tabSig.set(v); }
+  readonly filterSig = signal<Filter>('all');
+  get filter(): Filter { return this.filterSig(); }
+  set filter(v: Filter) { this.filterSig.set(v); }
+  readonly searchSig = signal('');
+  get search(): string { return this.searchSig(); }
+  set search(v: string) { this.searchSig.set(v); }
+
+  readonly actions = [{ label: 'Allow', value: 0 }, { label: 'Deny', value: 1 }];
+  readonly matches = [
+    { label: 'Signed', value: 5 }, { label: 'Hash', value: 2 }, { label: 'Equals', value: 1 },
+    { label: 'Starts With', value: 3 }, { label: 'Ends With', value: 4 }, { label: 'Contains', value: 0 },
+  ];
+  readonly filters = [
+    { label: 'All', value: 'all' }, { label: 'Allowed', value: 'allowed' }, { label: 'Blocked', value: 'blocked' },
+    { label: 'Denied', value: 'denied' }, { label: 'User-writable', value: 'writable' },
+  ];
+
+  readonly ev = computed(() => this.state()?.evaluation);
+  readonly onCount = computed(() => (this.state()?.rules ?? []).filter((r) => r.on).length);
+  readonly modeText = computed(() => {
+    switch (this.ev()?.mode) {
+      case 'denyAllExcept': return 'Deny all, except';
+      case 'allowAllExcept': return 'Allow all, except';
+      default: return 'No rules on';
+    }
+  });
+
+  private timer: ReturnType<typeof setTimeout> | undefined;
+
+  ngOnInit(): void {
+    this.api.state().subscribe({ next: (s) => this.take(s), error: (e) => this.fail(e) });
+  }
+
+  /** keepLocal: after an edit, keep the rows being edited (focus, typing) and only take the ids of new rules. */
+  private take(s: State, keepLocal = false): void {
+    this.state.set(s);
+    const local = this.rules();
+    if (keepLocal && local.length === s.rules.length) {
+      local.forEach((r, i) => (r.id ||= s.rules[i].id));
+    } else {
+      this.rules.set(s.rules.map((r) => ({ ...r })));
+    }
+    this.error.set('');
+    this.busy.set(false);
+    if (s.message) {
+      this.toast.add({ severity: 'success', summary: s.message, detail: (s.files ?? (s.saved ? [s.saved] : [])).join('\n'), life: 6000 });
+    }
+  }
+
+  private fail(e: unknown): void {
+    this.busy.set(false);
+    const msg = e instanceof HttpErrorResponse ? e.error?.error ?? e.message : String(e);
+    this.error.set(msg);
+    this.toast.add({ severity: 'error', summary: 'Not done', detail: msg, life: 8000 });
+  }
+
+  matchName(m: number): string {
+    return this.state()?.matchNames[String(m)] ?? String(m);
+  }
+
+  /** Send the rule set; text edits wait a moment so typing does not send every key. */
+  changed(wait = 0): void {
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => {
+      const rules = this.rules();
+      if (rules.some((r) => !r.value.trim())) return; // a new rule waits for its value
+      this.busy.set(true);
+      this.api.putRules(rules).subscribe({ next: (s) => this.take(s, true), error: (e) => this.fail(e) });
+    }, wait);
+  }
+
+  reorder(): void {
+    this.rules.set([...this.rules()]);
+    this.changed();
+  }
+
+  move(i: number, d: number): void {
+    const l = [...this.rules()];
+    const j = i + d;
+    if (j < 0 || j >= l.length) return;
+    [l[i], l[j]] = [l[j], l[i]];
+    this.rules.set(l);
+    this.changed();
+  }
+
+  remove(i: number): void {
+    this.rules.set(this.rules().filter((_, k) => k !== i));
+    this.changed();
+  }
+
+  addEmpty(): void {
+    this.rules.set([...this.rules(), { id: '', on: true, action: 0, match: 3, value: '', reason: 'added by hand', origin: 'manual', internal: false }]);
+    this.tab = 'rules';
+  }
+
+  addRule(action: number, match: number, value: string, reason: string, origin = 'program'): void {
+    const l = this.rules();
+    const dup = l.findIndex((r) => r.action === action && r.match === match && r.value.toLowerCase() === value.toLowerCase());
+    if (dup >= 0) {
+      if (!l[dup].on) {
+        l[dup].on = true;
+        this.changed();
+      }
+      this.toast.add({ severity: 'info', summary: 'Already in the set as rule ' + (dup + 1), life: 3000 });
+      return;
+    }
+    const r: Rule = { id: '', on: true, action, match, value, reason, origin, internal: false };
+    // An Allow goes after the last Allow (before the Deny rules), so the list keeps starting with an Allow.
+    let at = l.length;
+    if (action === 0) {
+      const lastAllow = l.map((x) => x.action).lastIndexOf(0);
+      at = lastAllow + 1;
+    }
+    this.rules.set([...l.slice(0, at), r, ...l.slice(at)]);
+    this.changed();
+    this.toast.add({ severity: 'success', summary: `Rule ${at + 1} added`, detail: `${action ? 'Deny' : 'Allow'} ${this.matchName(match)} ${value}`, life: 3000 });
+  }
+
+  /** Per program, the rules that would cover it (from Go), plus a Deny on its path. */
+  readonly ruleOptions = computed(() => {
+    const m = new Map<string, { label: string; value: number }[]>();
+    for (const o of this.ev()?.programs ?? []) {
+      m.set(o.image, [
+        ...o.suggest.map((s, i) => ({ label: `Allow ${this.matchName(s.match)} ${this.short(s.value)}`, value: i })),
+        { label: 'Deny this path (Equals)', value: -1 },
+      ]);
+    }
+    return m;
+  });
+
+  pick(o: Outcome, v: number | null): void {
+    if (v === null || v === undefined) return;
+    if (v < 0) this.addRule(1, 1, o.image, 'denied by hand');
+    else this.addRule(0, o.suggest[v].match, o.suggest[v].value, o.suggest[v].reason);
+  }
+
+  short(v: string): string {
+    return v.length > 64 ? v.slice(0, 30) + '…' + v.slice(-30) : v;
+  }
+
+  programs(): Outcome[] {
+    const ev = this.ev();
+    if (!ev) return [];
+    const q = this.search.trim().toLowerCase();
+    return ev.programs.filter((o) => {
+      if (this.filter === 'writable' ? !o.userWritable : this.filter !== 'all' && o.result !== this.filter) return false;
+      return !q || o.image.toLowerCase().includes(q) || (o.signer ?? '').toLowerCase().includes(q) || o.users.some((u) => u.toLowerCase().includes(q));
+    });
+  }
+
+  resultSeverity(r: string): 'success' | 'danger' | 'warn' {
+    return r === 'allowed' ? 'success' : r === 'denied' ? 'danger' : 'warn';
+  }
+
+  decided(o: Outcome): string {
+    if (o.by >= 0) return 'rule ' + (o.by + 1);
+    if (o.byBuiltIn) return 'client: ' + o.byBuiltIn;
+    return o.result === 'blocked' ? 'no rule applies' : '';
+  }
+
+  showRule(i: number): void {
+    this.tab = 'rules';
+    setTimeout(() => document.getElementById('rule-' + i)?.scrollIntoView({ block: 'center' }));
+  }
+
+  run(what: 'reset' | 'save' | 'load' | 'export'): void {
+    this.busy.set(true);
+    this.api.post(what).subscribe({ next: (s) => this.take(s), error: (e) => this.fail(e) });
+  }
+
+  day(t?: string): string {
+    return t ? t.slice(0, 10) + ' ' + t.slice(11, 16) : '';
+  }
+}

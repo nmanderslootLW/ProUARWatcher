@@ -1,0 +1,27 @@
+/* Spark design system v2.0.0 (standards/SparkStandards-2.0.0/spark-ui): fonts are vendored, never a CDN
+ * (checklist v5 §3); tokens.css holds what the PrimeNG preset does not emit. Use the tokens, not raw hex or px
+ * (spark-ui/lint/adherence.oxlintrc.json). */
+@import '@liquidware/spark-ui/fonts.css';
+@import '@liquidware/spark-ui/tokens.css';
+
+@layer theme, base, primeng;
+
+@layer base {
+  html {
+    font-size: 14px;
+  }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    color: var(--p-text-color);
+    background: var(--p-content-background);
+  }
+  a {
+    color: var(--link-color);
+  }
+  [data-theme='dark'] a {
+    color: var(--link-color-dark);
+  }
+}

@@ -6,16 +6,28 @@ AR Watcher records which programs start on Windows clients during a learning per
 Application Restrictions rules for "deny all, except" mode, with the reason for each rule, as a configuration the
 ProfileUnity Management Console can import.
 
-**Status:** design stage (see `DESIGN.md`). Nothing to install yet.
+**Status:** lab use (see `CHANGELOG.md` and `DESIGN.md`). Lab and test machines only.
 
-Planned use (v1):
+## Use
 
-1. On each lab client, elevated: `arwatcher.exe install` (Windows service under LocalSystem).
+1. On each lab client, elevated: `arwatcher.exe install [--results \\server\share\results]` (Windows service under
+   LocalSystem). With `--results` the collection is mirrored to `<share>\<computer>\` every 10 minutes.
 2. Let users work for the learning period.
-3. Copy the files from `C:\ProgramData\ARWatcher\data\` to the admin machine; `arwatcher.exe uninstall`.
-4. `arwatcher.exe recommend <files> --name <Name>` → `recommendation.json`, `report.html`,
-   `Configuration-ARWatcher-<Name>.json`.
-5. Review the report, then import the configuration in the Console on a test user first.
+3. On the admin machine (no elevation), either
+   - `arwatcher.exe recommend <files or folders> --name <Name> [--exclude <path prefix>]` → `recommendation.json`,
+     `report.html`, `Configuration-ARWatcher-<Name>.json`; or
+   - `arwatcher.exe view <files or folders> --name <Name> [--out <folder>]`: the rule viewer opens in the browser.
+     Start from the proposal, switch, edit and add rules, see per program what the set does, save the set and export
+     the same three files.
+4. Review the report, then import the configuration in the Console and try it on a test user first.
+5. `arwatcher.exe uninstall` on the clients when the learning period is over.
 
-Licence: Liquidware Sparks Tool License (`legal/Spark_License.pdf`). SBOM and third-party notices are added with the
-first build.
+## Build
+
+`scripts\build.ps1`: builds the viewer frontend (`frontend\`, Angular + `@liquidware/spark-ui` from
+`standards\SparkStandards-2.0.0`), then `go vet`, `go test` and `bin\arwatcher.exe` with the version from `VERSION`.
+The frontend needs `frontend\node_modules` and the PrimeUI licence key in `frontend\src\app\core\primeui-license.ts`
+(gitignored; template in `primeui-license.example.ts`).
+
+Licence: Liquidware Sparks Tool License (`legal/Spark_License.pdf`). SBOM, Grype evidence and third-party notices
+are added with the release build.

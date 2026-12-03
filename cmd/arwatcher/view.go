@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"time"
 
 	"arwatcher/internal/recommend"
@@ -24,6 +25,9 @@ func cmdView(args []string) error {
 	if err != nil {
 		return err
 	}
+	if abs, err := filepath.Abs(a.out); err == nil {
+		a.out = abs // the viewer shows where it saved and exported
+	}
 	d, err := recommend.Read(a.inputs, recommend.Options{Name: a.name, Exclude: a.excl, IncludeSession: a.session0,
 		Tool: version.Name, Version: version.Version, Now: time.Now()})
 	if err != nil {
@@ -41,6 +45,8 @@ func cmdView(args []string) error {
 	fmt.Println(version.String())
 	if token != "" {
 		fmt.Printf("ARW-LISTEN http://%s\n", l.Addr()) // read by ARWatcher-Viewer.exe
+	} else if a.noOpen {
+		fmt.Printf("viewer: open %s (the link works once; Ctrl+C stops the viewer)\n", link)
 	} else {
 		fmt.Printf("viewer on %s (Ctrl+C stops it)\n", l.Addr())
 		exec.Command("rundll32.exe", "url.dll,FileProtocolHandler", link).Start()

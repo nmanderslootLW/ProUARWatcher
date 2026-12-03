@@ -70,6 +70,7 @@ func (d *Data) Evaluate(rules []Rule, on []bool, k *knowledge.Set) Evaluation {
 	covers := make([]cover, len(rules))
 	builtIns := k.Of("builtInRule")
 	rank := k.Ranking().Order
+	sp := k.Signed()
 	list := d.sorted()
 	writableAllow := make([]int, len(rules))
 	for _, p := range list {
@@ -78,6 +79,11 @@ func (d *Data) Evaluate(rules []Rule, on []bool, k *knowledge.Set) Evaluation {
 		for i, r := range rules {
 			if i >= len(on) || !on[i] || !matches(r.Match, r.Value, p) {
 				continue
+			}
+			if r.Match == MatchSigned {
+				if ok, _ := signedUsable(p, sp); !ok {
+					continue // the knowledge says this signature does not satisfy a Signed rule (untrusted or catalog)
+				}
 			}
 			o.Matching = append(o.Matching, i)
 			ev.Rules[i].Matches++

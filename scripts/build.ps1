@@ -5,6 +5,13 @@ $root = Split-Path -Parent $PSScriptRoot
 Push-Location $root
 try {
   $version = (Get-Content -LiteralPath 'VERSION' -Raw).Trim()
+  # Viewer frontend (Angular + spark-ui) -> internal/web/dist, embedded in the exe. Needs frontend\node_modules and the
+  # gitignored frontend\src\app\core\primeui-license.ts (see primeui-license.example.ts).
+  Push-Location 'frontend'
+  try {
+    npx ng build; if ($LASTEXITCODE) { throw 'frontend build failed' }
+  } finally { Pop-Location }
+  New-Item -ItemType File -Force -Path 'internal\web\dist\.gitkeep' | Out-Null # ng build empties the folder
   go vet ./...; if ($LASTEXITCODE) { throw 'go vet failed' }
   go test ./...; if ($LASTEXITCODE) { throw 'go test failed' }
   New-Item -ItemType Directory -Force -Path 'bin' | Out-Null
