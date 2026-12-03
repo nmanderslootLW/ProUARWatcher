@@ -202,12 +202,16 @@ severity assessment of anything found. Dates shown in ISO 8601 UTC (Sparks §2).
 `Configurations: [ … ]`, `Filters`, `PortabilityRulesets`, `Templates`, and whatever else the reference export has),
 holding one configuration named `ARWatcher-<Name>` with only `ApplicationRestrictions` filled.
 
-- Field names and every other field of the envelope, the configuration and an AR item are copied from **a real
-  Console export Nico supplies** (one configuration, one AR rule of each match type 0–5). No field name is invented;
-  a missing field stops the build of the export with an error. That export is reduced to Contoso names and becomes
-  `testdata/console-reference.json` and the golden-file base.
-- Cross-check only: SessionLab's generator writes AR items with `Action, Match, Value, HideApplication,
-  ProgramsAndFeaturesName, Filter, FilterId, Description, Disabled, Sequence` and those import on 6.9.5.9783.
+- Field names and every other field of the envelope, the configuration and an AR item are copied from **SessionLab's
+  generated configurations** (Nico, 2026-12-03: the logic is in the Visualizer and SessionLab; no separate Console
+  export needed). Source: `C:\ProUARLabKit\backend\internal\generator\testdata\golden\Configuration-LabKit-*.json`,
+  configuration export envelopes on 6.9.5.9783 that were imported into the Console and deployed in lab runs (VERIFIED).
+  Copied once, read only, reduced to Contoso names, as `testdata/console-reference.json` and the golden-file base.
+  No field name is invented; a missing field stops the build of the export with an error.
+- AR item: `Action, Match, Value, HideApplication, ProgramsAndFeaturesName, Filter, FilterId, Description, Disabled,
+  Sequence` (SessionLab generator; the Visualizer datamodel audit documents the same set). `Sequence` is 1-based and
+  renumbered over the list. All six match types are exercised by SessionLab's AR cases; Signed takes the certificate
+  name in `Value`, not a path (DOCS).
 - Enums (VERIFIED, 6.9.5): match `0` Contains, `1` Equals, `2` Hash, `3` Starts With, `4` Ends With, `5` Signed;
   action `0` Allow, `1` Deny.
 - Every description starts with `ARW:` + the short reason. Ids: new random 24-hex ids per item and configuration
@@ -330,8 +334,8 @@ has them VERIFIED on 6.9.5.9783 (cleared for use). Worth passing to its maintain
 
 ## 14. Open questions (needed before or at the start)
 
-1. **Console reference export**: one configuration with one AR rule of each match type 0–5, made in the Console
-   (Contoso names). Blocks `internal/export`.
+1. ~~Console reference export~~: answered 2026-12-03, the fields come from SessionLab's generated configurations
+   (section 7).
 2. **Code-signing certificate**: SessionLab signs with its self-signed lab certificate
    (`CN=SessionLab Lab Code Signing (Internal - Liquidware only)`); same certificate, a new one for AR Watcher, or a
    company certificate? Note: if AR Watcher is signed with the SessionLab lab certificate, a SessionLab plan with a
@@ -349,7 +353,7 @@ has them VERIFIED on 6.9.5.9783 (cleared for use). Worth passing to its maintain
 1. `git init`, `go.mod`, skeleton, `version`, build script with Sparks steps.
 2. `pathclass` + `sig` + `store` with tests.
 3. ETW consumer + service; foreground test (`collect --console`) on the lab client.
-4. `recommend` + `knowledge` + `report` + `export` (after the reference export arrives).
+4. `recommend` + `knowledge` + `report` + `export` (field source: section 7).
 5. One day of collection on one lab client; report to Nico.
 6. Import the configuration in the lab Console on a test user; check everyday work; optionally a SessionLab plan.
 7. README (install, collect, recommend, import) and CHANGELOG kept current throughout.

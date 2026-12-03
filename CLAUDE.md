@@ -23,7 +23,7 @@ Read first: `ar-watcher-prompt.md` (the brief), then `DESIGN.md` (decisions, for
   Contoso names before it goes into `testdata/`, and is never referred to by its file or configuration name.
 - Never store passwords, tokens or command lines (SHA-256 of the command line only).
 - No severity assessment of anything found.
-- **Never invent a Console field name**: take them from the reference export; stop and ask when one is missing.
+- **Never invent a Console field name**: take them from SessionLab's generated configurations (DESIGN.md section 7); stop and ask when one is missing.
 - Git: local only; ask Nico before adding any remote; never public.
 - Claims about ProfileUnity behaviour carry a label: VERIFIED / DOCS / ASSUMED / UNKNOWN.
 
@@ -33,8 +33,10 @@ Read first: `ar-watcher-prompt.md` (the brief), then `DESIGN.md` (decisions, for
   repository yet. Build starts after Tuesday 2026-12-01.
 - 2026-12-01: collector 0.1.2 verified on lab client ManCL695-01, installed and upgraded through a ProfileUnity
   Application Launcher (config "ARWatcher-test", filter user lk-arw1, exe on `\\manpu695-01\config\ARWatcher`): all
-  fields filled, 0 dropped, ACL check via SID. Next: a day of collection, then the recommender (needs the Console
-  reference export).
+  fields filled, 0 dropped, ACL check via SID.
+- 2026-12-03: 0.1.4 running on ManCL695-01 (size cap instead of file cap, which had deleted 12-01's recording) and
+  mirrored to `\\manpu695-01\config\ARWatcher\results\ManCL695-01\` (status.json, logs, JSON lines): read it there.
+  Collection restarted; next is the recommender, with Console fields from SessionLab's generated configurations.
 - SessionLab runs on the same lab (Console `manpu695-01`, client `ManCL695-01`, share `\\manpu695-01\config`): a
   SessionLab run on that client ends up in AR Watcher's recording (its probes and stubs), and its deployed test
   configurations share the deployment folder with "ARWatcher-test". SessionLab can later validate a recommendation as
