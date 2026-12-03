@@ -1,0 +1,20 @@
+<!-- @dsCard group="Colors" -->
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="_card.css">
+<style>
+.htable{border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.htable td{padding:5px 12px;border:1px solid #e4e4e7;text-align:right}
+.htable .lbl{text-align:left;color:var(--p-text-muted-color)}
+</style></head>
+<body><div class="card">
+  <table class="htable">
+    <tr><td class="lbl">CPU Queue</td><td>1.06</td><td style="background:#FFCC66">1.76</td><td style="background:#ff6666;color:#fff">11.17</td></tr>
+    <tr><td class="lbl">Memory Used %</td><td>46.0</td><td style="background:#FFFF99">86.5</td><td style="background:#FFCC66">89.9</td></tr>
+    <tr><td class="lbl">Pagefile %</td><td>5.9</td><td style="background:#FFFF99">14.5</td><td style="background:#ff6666;color:#fff">38.4</td></tr>
+  </table>
+  <div class="row" style="margin-top:12px;gap:14px">
+    <span class="row" style="gap:6px"><span style="width:16px;height:16px;border-radius:3px;background:#FFFF99;border:1px solid #0001"></span><span class="label">#FFFF99 mild</span></span>
+    <span class="row" style="gap:6px"><span style="width:16px;height:16px;border-radius:3px;background:#FFCC66;border:1px solid #0001"></span><span class="label">#FFCC66 moderate</span></span>
+    <span class="row" style="gap:6px"><span style="width:16px;height:16px;border-radius:3px;background:#ff6666"></span><span class="label">#ff6666 severe</span></span>
+  </div>
+  <div class="label" style="margin-top:11px">Heatmap cells. Detailed Views shades each metric by threshold severity; text turns white on the severe red. Exact hexes from the product API.</div>
+</div></body></html>

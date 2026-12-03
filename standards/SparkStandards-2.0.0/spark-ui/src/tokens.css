@@ -1,0 +1,247 @@
+/* ============================================================================
+   Liquidware Spark — the tokens PrimeNG does NOT emit.
+   ============================================================================
+
+   The preset in `spark.preset.ts` gives every consuming application the whole
+   `--p-*` family for free: the primary and surface ramps, text and content
+   colours, radii, focus ring, form-field metrics. Do not restate any of those
+   here — one definition, from the library that also builds the components out
+   of it.
+
+   What is left is everything the baseline names that PrimeNG has no concept
+   of: the Good / Fair / Poor data language and its two data-viz extensions
+   (heatmap cells and UX letter grades), the type ramp, weights and leading,
+   the app-chrome metrics, frost, and the shadow formulas. Those are
+   here, under the baseline's own names, because those names are what
+   `lint/adherence.oxlintrc.json` checks for.
+
+   Import this ONCE, at the application's global stylesheet, after PrimeNG's
+   theme layer.
+   ============================================================================ */
+
+:root {
+  /* === Brand marks ======================================================== */
+  /* Logo colours. Not UI colours — these appear in the lockups and nowhere
+     else, which is why they are not part of the primary ramp. */
+  --lwl-flame: #03a9f4;
+  --lwl-mark-circle: #0b72ba;
+  --lwl-wordmark-gray: #636466;
+
+  /* === Good / Fair / Poor ================================================
+     The defining data language of Stratusphere, and the only saturated
+     colours used AS DATA. Each has a -hover and a brighter -chart variant for
+     fills. A product with its own verdict vocabulary maps ONTO these rather
+     than defining a fourth palette: Green/Amber/Red and Good/Fair/Poor are
+     the same triad, and the hexes are identical. */
+  --good-color: #16a34a;
+  --good-color-hover: #15803d;
+  --good-chart-color: #22c55e;
+  --fair-color: #ca8a04;
+  --fair-color-hover: #a16207;
+  --fair-chart-color: #eab308;
+  --poor-color: #dc2626;
+  --poor-color-hover: #b91c1c;
+  --poor-chart-color: #ef4444;
+
+  /* === Heatmap cells and UX letter grades =================================
+     The two data-viz extensions of GFP, and the one place in the system where
+     a literal hex is correct. These are the values the v1 API emits in its `s`
+     (style) field for a Detailed Views cell, and the fills behind the 0–3 UX
+     score shown as a letter grade. The style guide is explicit: "Grade chips
+     and heatmap fills are literal API values — do not re-derive them."
+
+     So they do not track GFP, they do not lighten in dark mode, and they are
+     not a third palette to design with. Shade only the cells that carry
+     severity, never a whole row. Black text on every fill except severe red,
+     which takes white. */
+  --cell-warn: #ffff99; /* mild — black text */
+  --cell-elev: #ffcc66; /* moderate — black text */
+  --cell-crit: #ff6666; /* severe — white text */
+  --cell-good: #01df01; /* healthy / high grade */
+
+  --grade-aplus: #00d000;
+  --grade-a: #15c015;
+  --grade-aminus: #01df01;
+  --grade-b: #c8f000;
+  --grade-bplus: #ffff99;
+  --grade-c: #ffcc66;
+  --grade-d: #ff9966;
+  --grade-f: #ff6666;
+
+  /* === Links ==============================================================
+     A link is the 500; an ACTION is the 600 (`--p-primary-color`). Conflating
+     the two is the most common way to be one step off the standard. */
+  --link-color: var(--p-primary-500);
+  --link-color-dark: #4aa3e0;
+
+  /* === App chrome =========================================================
+     Spark applications have a BLACK header, in both themes, to separate them
+     from official Liquidware applications, which keep the brand-blue header.
+     White text and icons on it (--p-surface-0, 21:1), the light logo
+     (assets/logo-primary-light.svg), and a 1px --frame-border-color bottom
+     border so it stays distinct from the near-black dark-theme canvas.
+     This package is for Spark applications, so --header-bg is the Spark one. */
+  --header-height: 48px;
+  --spark-header-bg: #000000;
+  --header-bg: var(--spark-header-bg);
+  --header-font-size: 1.143rem;
+  --nav-width: 250px;
+  --nav-width-collapsed: 56px;
+  --search-width: 40rem;
+
+  /* === Type ==============================================================
+     Sizes are rem against a 14px root, which every Spark application sets.
+     The pixel value is in the comment so nobody has to do the arithmetic. */
+  --font-sans: 'Inter var', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono',
+    monospace;
+
+  --text-xs: 0.75rem; /* 10.5px — badges, micro-labels */
+  --text-sm: 0.857rem; /* 12px — table cells, dense UI */
+  --text-base: 1rem; /* 14px — body */
+  --text-md: 1.143rem; /* 16px — header, card titles */
+  --text-lg: 1.25rem; /* 17.5px */
+  --text-xl: 1.5rem; /* 21px */
+  --text-2xl: 1.714rem; /* 24px — primary metric numbers */
+  --text-3xl: 2rem; /* 28px */
+  --text-4xl: 2.5rem; /* 35px — page hero numbers */
+
+  --leading-tight: 1.2;
+  --leading-normal: 1.5;
+
+  /* Button labels are 400. The baseline says so twice; it is the easiest
+     thing in the system to get wrong. */
+  --weight-normal: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* === Radii, and the highlight ==========================================
+     ALIASES, not definitions. The values live in the preset, where the
+     components are built from them; these give the baseline's own spelling to
+     hand-written CSS, which is the spelling `adherence.oxlintrc.json` checks
+     for. Aliasing is not restating — there is still one source. */
+  --radius-none: var(--p-border-radius-none);
+  --radius-xs: var(--p-border-radius-xs);
+  --radius-sm: var(--p-border-radius-sm);
+  --radius-md: var(--p-border-radius-md);
+  --radius-lg: var(--p-border-radius-lg);
+  --radius-xl: var(--p-border-radius-xl);
+  /* The login panel's radius, and the one the style guide names directly. `2xl` is an added
+     primitive rather than one of PrimeNG's own (see the preset), so the fallback covers the
+     case where a consumer is pinned to a theme runtime that drops unknown primitive keys —
+     square login panels would otherwise be the only symptom. */
+  --radius-2xl: var(--p-border-radius-2xl, 1rem);
+
+  --highlight: var(--p-highlight-background);
+  --frame-border-color: var(--p-content-border-color);
+
+  /* === Spacing rhythm ===================================================== */
+  --gap-grid: 1rem;
+  --card-width: 350px;
+  --card-height: 17.5rem;
+  --field-pad-x: 0.5rem;
+  --field-pad-y: 0.25rem;
+
+  /* === Elevation ==========================================================
+     "Cards are flat with whisper-soft shadows." A heavier card shadow is one
+     of the two clearest "web page in a window" tells, the other being a
+     centred column. */
+  --box-shadow:
+    0 0 1px color-mix(in srgb, var(--p-surface-700), transparent 20%),
+    0 1px 2px color-mix(in srgb, var(--p-surface-900), transparent 90%);
+  --card-shadow:
+    0 0 1px color-mix(in srgb, black, transparent 40%),
+    0 1px 2px color-mix(in srgb, black, transparent 80%);
+  --widget-shadow: 0 1px 1px var(--p-surface-400), 0 0 1px var(--p-surface-500);
+
+  /* === Frost ==============================================================
+     Reserved for FLOATING layers — context menus, overlays, the login panel.
+     Not for cards, and not for anything that sits in the page flow. */
+  --frost-bg: rgb(255 255 255 / 75%);
+  --frost-border: 1px solid rgb(0 0 0 / 10%);
+  --frost-blur: blur(5px);
+
+  /* === Motion =============================================================
+     "Restrained." Fades at 150ms and 250ms, ease-in-out, and nothing else —
+     no bounces, no springs, no parallax, and state is communicated by colour
+     rather than by transform. */
+  --motion-fast: 150ms;
+  --motion-normal: 250ms;
+  --motion-ease: ease-in-out;
+}
+
+/* ---- Dark scheme --------------------------------------------------------
+ * PrimeNG swaps the whole `--p-*` family itself, under whatever
+ * `darkModeSelector` the application configures. Only the tokens above that
+ * are NOT derived from `--p-*` need restating, and there are three: the GFP
+ * triad lightens to its -400 steps, and links take their dark value.
+ *
+ * The selector list covers every convention in play: `.spark-dark` and
+ * `data-theme="dark"` are the two in use across the Spark tools, and `.dark`
+ * is what the baseline itself toggles — the style guide sets it on <html>, and
+ * the whole of `ui_kits/stratusphere-ux/kit.css` is written against it. Leaving
+ * `.dark` out meant anything prototyped from the kit kept its light tokens when
+ * the scheme flipped, which reads as a theming bug rather than a missing
+ * selector. A product can pick any of the three without forking this file.
+ *
+ * Whichever one an app picks, pass the SAME selector to PrimeNG as
+ * `darkModeSelector` — these tokens and the `--p-*` family have to flip
+ * together.
+ */
+.dark,
+.spark-dark,
+[data-theme='dark'] {
+  --good-color: #4ade80;
+  --fair-color: #facc15;
+  --poor-color: #f87171;
+  --link-color: var(--link-color-dark);
+  --frost-bg: rgb(0 0 0 / 75%);
+  --frost-border: 1px solid rgb(255 255 255 / 10%);
+}
+
+/* ============================================================================
+   Semantic type helpers, mirroring how the product renders text.
+   ============================================================================ */
+
+.lwl-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  font-weight: var(--weight-normal);
+  line-height: var(--leading-normal);
+  color: var(--p-text-color);
+  font-feature-settings: 'cv05' 1; /* Inter's l with a tail, for legibility */
+}
+
+.lwl-card-title {
+  font-size: var(--text-md);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-tight);
+  color: var(--p-text-color);
+}
+
+.lwl-metric-label {
+  font-size: var(--text-base);
+  font-weight: var(--weight-semibold);
+}
+
+.lwl-metric-value {
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-bold);
+  color: var(--p-primary-color);
+}
+
+.lwl-muted {
+  color: var(--p-text-muted-color);
+}
+
+.lwl-micro {
+  font-size: var(--text-xs);
+  color: var(--p-text-muted-color);
+}
+
+.lwl-cell {
+  font-size: var(--text-sm);
+  color: var(--p-text-color);
+}

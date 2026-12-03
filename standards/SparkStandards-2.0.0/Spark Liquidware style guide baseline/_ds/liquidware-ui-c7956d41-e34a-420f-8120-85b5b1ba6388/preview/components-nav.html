@@ -1,0 +1,25 @@
+<!-- @dsCard group="Components" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="_card.css">
+<link rel="stylesheet" href="https://unpkg.com/primeicons@7.0.0/primeicons.css">
+<style>
+.nav{width:230px;background:#fff;border:1px solid var(--frame-border-color);border-radius:8px;padding:6px;display:flex;flex-direction:column;gap:1px}
+.grp{font-size:13px;font-weight:700;color:var(--p-primary-600);padding:8px 10px 4px}
+.item{display:flex;align-items:center;gap:10px;padding:5.5px 10px;border-radius:4px;font-size:14px;color:var(--p-surface-900);cursor:pointer}
+.item .pi,.item .material-icons{font-size:16px;width:19px;color:var(--p-surface-700)}
+.item:hover{background:var(--p-surface-200)}
+.item.active{background:var(--highlight)}
+.item.active .pi{color:var(--p-primary-700)}
+.chev{margin-left:auto;color:var(--p-surface-400);font-size:12px}
+</style></head>
+<body><div class="card">
+  <div class="nav">
+    <div class="grp">Dashboards</div>
+    <div class="item active"><i class="pi pi-chart-line"></i> Overview</div>
+    <div class="item"><i class="pi pi-objects-column"></i> Custom Dashboards</div>
+    <div class="grp">Environment</div>
+    <div class="item"><i class="pi pi-table"></i> Detailed Views <i class="pi pi-chevron-right chev"></i></div>
+    <div class="item"><i class="pi pi-file"></i> Reports</div>
+  </div>
+  <div class="label" style="margin-top:13px">Side-nav items. Grouped under bold primary section labels. Hover = surface-200; active route = highlight tint. Icons mix PrimeIcons + Material Symbols.</div>
+</div></body></html>

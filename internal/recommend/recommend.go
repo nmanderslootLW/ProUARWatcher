@@ -176,8 +176,23 @@ type prog struct {
 	first, last                                    string
 }
 
+// Data is a recording read once; Propose and Evaluate work on it without reading the files again.
+type Data struct {
+	base  Result
+	progs map[string]*prog
+}
+
 // Run reads the inputs (files or folders of arw-*.jsonl) and builds the recommendation.
 func Run(paths []string, k *knowledge.Set, o Options) (*Result, error) {
+	d, err := Read(paths, o)
+	if err != nil {
+		return nil, err
+	}
+	return d.Propose(k), nil
+}
+
+// Read reads the inputs and groups the starts per program.
+func Read(paths []string, o Options) (*Data, error) {
 	files, err := expand(paths)
 	if err != nil {
 		return nil, err
@@ -186,8 +201,7 @@ func Run(paths []string, k *knowledge.Set, o Options) (*Result, error) {
 		return nil, fmt.Errorf("no arw-*.jsonl files found in %s", strings.Join(paths, ", "))
 	}
 	r := &Result{Tool: o.Tool, Version: o.Version, Classification: "Internal - Liquidware only", Name: o.Name,
-		Generated: o.Now.UTC().Format(time.RFC3339), KnowledgeVersion: k.Version, KnowledgeFiles: k.Files,
-		Unreviewed: k.Unreviewed(), Rules: []Rule{}, Review: []Review{}, Covered: []Covered{}, AREvents: []AREvent{}, Notes: []Note{}}
+		Generated: o.Now.UTC().Format(time.RFC3339), AREvents: []AREvent{}}
 	progs := map[string]*prog{}
 	seen := map[string]bool{}
 	for _, f := range files {
@@ -224,8 +238,22 @@ func Run(paths []string, k *knowledge.Set, o Options) (*Result, error) {
 			r.Period[1] = in.To
 		}
 	}
-	propose(r, progs, k)
-	return r, nil
+	return &Data{base: *r, progs: progs}, nil
+}
+
+// Propose builds the recommendation from the recording and the knowledge.
+func (d *Data) Propose(k *knowledge.Set) *Result {
+	r := d.Header(k)
+	propose(r, d.progs, k)
+	return r
+}
+
+// Header returns the result without rules: inputs, period, counts, AR events and the knowledge used.
+func (d *Data) Header(k *knowledge.Set) *Result {
+	r := d.base
+	r.KnowledgeVersion, r.KnowledgeFiles, r.Unreviewed = k.Version, k.Files, k.Unreviewed()
+	r.Rules, r.Review, r.Covered, r.Notes = []Rule{}, []Review{}, []Covered{}, []Note{}
+	return &r
 }
 
 func expand(paths []string) ([]string, error) {
@@ -568,6 +596,7 @@ type cand struct {
 	value         string
 	fixed         *pending
 	builtIn       knowledge.Entry
+	idx           int // 1-based index into an evaluated rule set (Evaluate); 0 otherwise
 }
 
 func (c cand) ids() []string {

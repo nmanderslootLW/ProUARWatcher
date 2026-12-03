@@ -1,0 +1,199 @@
+/* Liquidware UI — generated from tokens.json */
+:root, [data-theme="light"] {
+  --lwl-flame: #03a9f4; /* The droplet/flame accent in the wordmark. Lives in the logo only; use sparingly. Not a text colour (2.5:1 on `p-surface-50`). */
+  --lwl-mark-circle: #0b72ba; /* The circular app-icon background (`assets/logo.svg`). */
+  --lwl-wordmark-gray: #636466; /* The "Liquidware" wordmark on light backgrounds (`assets/logo-primary.svg`). */
+  --p-primary-50: #f2f8fc; /* Brand-blue scale, lightest tint. */
+  --p-primary-100: #c2ddef; /* Brand-blue scale: pale fills and tints. */
+  --p-primary-200: #91c2e2; /* Brand-blue scale: active nav icons and observed counts in the dark theme (9:1 on `p-card-background`). */
+  --p-primary-300: #61a8d5; /* Brand-blue scale: nav section labels in the dark theme (6.7:1 on `p-card-background`). */
+  --p-primary-400: #308dc9; /* Brand-blue scale: the dark theme's `box-shadow` outline. */
+  --p-primary-500: #0072bc; /* Base brand blue: `link-color`, the active tab's 2px underline. As text 4.9:1 on `p-surface-50`. */
+  --p-primary-600: #0061a0; /* Primary action colour in the light scheme (`p-primary-color`): filled buttons, the header bar, metric numbers, focus rings. White text on it 6.5:1; as text 6.3:1 on `p-surface-50`. On the dark theme's `p-card-background` only 2.7:1: use `p-primary-200`, `p-primary-300` or `link-color-dark` for blue text there. */
+  --p-primary-700: #005084; /* Hover on primary-filled buttons (white text 8.5:1). */
+  --p-primary-800: #003f67; /* Active (pressed) primary buttons (white text 11:1). */
+  --p-primary-900: #002e4b; /* Brand-blue scale: the dark theme's `highlight`. */
+  --p-primary-950: #001d2f; /* Login page backdrop, under the hex texture. */
+  --p-surface-0: #ffffff; /* White: card and field fills in the light scheme; labels on primary fills. */
+  --p-surface-50: #fafafa; /* App canvas and card background in the light scheme. */
+  --p-surface-100: #f4f4f5; /* Light neutral fill; body text in the dark theme. */
+  --p-surface-200: #e4e4e7; /* Nav and menu hover background (light); the tab bar hairline. */
+  --p-surface-300: #d4d4d8; /* Borders and dividers in the light scheme (`frame-border-color`). */
+  --p-surface-400: #a1a1aa; /* Leading field icons; muted text in the dark theme. As an icon 2.6:1 on `p-surface-0`, under 3:1 (the source's value). */
+  --p-surface-500: #71717a; /* Muted text in the light scheme (4.6:1 on `p-surface-50`). */
+  --p-surface-600: #52525b; /* Muted text on hover. */
+  --p-surface-700: #3f3f46; /* Borders in the dark theme. */
+  --p-surface-800: #27272a; /* Body text in the light scheme (14:1 on `p-surface-50`); nav and menu hover background in the dark theme. */
+  --p-surface-900: #18181b; /* Text on hover in the light scheme. */
+  --p-surface-950: #09090b; /* App canvas in the dark theme. */
+  --good-color: #16a34a; /* Good: the GFP status colour for counts, labels and fills. Always with the word "Good" (green and red differ mostly by hue). As text 3.2:1 on `p-surface-50` and 3.3:1 on `p-surface-0`, white text on it 3.3:1: under 4.5:1, the source's value. Dark theme (green-400): 11:1 on `p-content-background`. */
+  --good-color-hover: #15803d; /* Hover on Good (green-700). */
+  --good-chart-color: #22c55e; /* Good chart fills: donut segments, bars (green-500). */
+  --fair-color: #ca8a04; /* Fair: the GFP status colour. Always with the word "Fair". As text 2.8:1 on `p-surface-50`, white text on it 2.9:1: under 4.5:1, the source's value. Dark theme (yellow-400): 13:1 on `p-content-background`. */
+  --fair-color-hover: #a16207; /* Hover on Fair (yellow-700). */
+  --fair-chart-color: #eab308; /* Fair chart fills (yellow-500). */
+  --poor-color: #dc2626; /* Poor: the GFP status colour. Always with the word "Poor". As text 4.6:1 on `p-surface-50`; white text on it 4.8:1. Dark theme (red-400): 7.2:1 on `p-content-background`. */
+  --poor-color-hover: #b91c1c; /* Hover on Poor (red-700). */
+  --poor-chart-color: #ef4444; /* Poor chart fills (red-500). */
+  --cell-warn: #ffff99; /* Detailed Views heatmap cell, mild severity; black text (20:1). The literal API value. */
+  --cell-elev: #ffcc66; /* Heatmap cell, moderate severity; black text (14:1). */
+  --cell-crit: #ff6666; /* Heatmap cell, severe. The product sets white text on it: 2.9:1, under 4.5:1 (the source's pair; black text would read 7.3:1). */
+  --cell-good: #01df01; /* Healthy / high-grade cell; black text (11.6:1). */
+  --grade-aplus: #00d000; /* UX letter grade A+ chip; black text (10:1). */
+  --grade-a: #15c015; /* Grade A chip; black text (8.6:1). */
+  --grade-aminus: #01df01; /* Grade A- chip; black text (11.6:1). */
+  --grade-b: #c8f000; /* Grade B / upper B+ chip; black text (16:1). */
+  --grade-bplus: #ffff99; /* Grade B+ chip as shown: pale yellow fill, black text (20:1). */
+  --grade-c: #ffcc66; /* Grade C band (orange); black text (14:1). */
+  --grade-d: #ff9966; /* Grade D band; black text (10:1). */
+  --grade-f: #ff6666; /* Grade F band (red). Text flips to white here: 2.9:1, under 4.5:1 (the source's pair). */
+  --link-color: var(--p-primary-500); /* Widget titles that drill down, and links: primary-blue (4.9:1 on `p-surface-50`). */
+  --link-color-dark: #4aa3e0; /* Links and drill-down titles in the dark scheme (7.2:1 on `p-content-background`, 6.3:1 on `p-card-background`). */
+  --p-content-background: var(--p-surface-50); /* App canvas. */
+  --p-card-background: var(--p-surface-50); /* Card background. Dark theme: a translucent primary tint, `p-primary-600` at 20% (the source's color-mix, written as hex with alpha). */
+  --p-text-color: var(--p-surface-800); /* Body text, on `p-content-background` and `p-card-background` (14:1 light, 16:1 dark). */
+  --p-text-hover-color: var(--p-surface-900); /* Text on hover. */
+  --p-text-muted-color: var(--p-surface-500); /* Secondary text, on `p-content-background` and `p-card-background` (4.6:1 light, 6.8:1 dark). */
+  --p-text-hover-muted-color: var(--p-surface-600); /* Secondary text on hover. */
+  --p-primary-color: var(--p-primary-600); /* Primary action colour: filled buttons, metric numbers. */
+  --p-primary-hover-color: var(--p-primary-700); /* Primary action on hover. */
+  --p-primary-active-color: var(--p-primary-800); /* Primary action when pressed. */
+  --highlight: #cdeefd; /* Selection, row highlight and search matches; the active nav item. `p-text-color` on it 12:1 light, 13:1 dark. */
+  --frame-border-color: var(--p-surface-300); /* 1px borders and dividers. 1.5:1 against `p-surface-0` (1.9:1 dark): under 3:1 for control borders, the source's value. */
+  --header-bg: var(--p-primary-600); /* App header bar; white text and icons on it (6.5:1 light, 11:1 dark). Dark theme: `p-primary-500` at 50% (the source's color-mix, written as hex with alpha). */
+  --frost-bg: rgba(255, 255, 255, 0.75); /* Frost/glass fill for context menus and the login panel, with `--frost-blur` and `--frost-border` (in `components/bundle.css`). */
+  --box-shadow: 0 0 1px #3f3f46cc, 0 1px 2px #18181b1a; /* Default elevation; dark-theme cards. Light: `p-surface-700` at 80% and `p-surface-900` at 10%; dark: `p-primary-400` at 80% and `p-primary-500` at 20%. */
+  --card-shadow: 0 0 1px #00000099, 0 1px 2px #00000033; /* Cards and summary tiles in the light scheme: black at 60% and 20%. */
+  --widget-shadow: 0 1px 1px #a1a1aa, 0 0 1px #71717a; /* Dashboard widgets: a firmer two-layer shadow keyed to `p-surface-400` and `p-surface-500`. */
+}
+[data-theme="dark"] {
+  --good-color: #4ade80;
+  --fair-color: #facc15;
+  --poor-color: #f87171;
+  --link-color: var(--p-primary-500);
+  --p-content-background: var(--p-surface-950);
+  --p-card-background: #0061a033;
+  --p-text-color: var(--p-surface-100);
+  --p-text-hover-color: var(--p-surface-900);
+  --p-text-muted-color: var(--p-surface-400);
+  --p-text-hover-muted-color: var(--p-surface-600);
+  --p-primary-color: var(--p-primary-600);
+  --p-primary-hover-color: var(--p-primary-700);
+  --p-primary-active-color: var(--p-primary-800);
+  --highlight: var(--p-primary-900);
+  --frame-border-color: var(--p-surface-700);
+  --header-bg: #0072bc80;
+  --frost-bg: rgba(0, 0, 0, 0.75);
+  --box-shadow: 0 0 1px #308dc9cc, 0 1px 2px #0072bc33;
+}
+:root {
+  --gap-grid: 1rem; /* Dashboard and summary grid gap (14px at the app's root). */
+  --field-pad-x: 0.5rem; /* Form field horizontal padding (compact density). */
+  --field-pad-y: 0.25rem; /* Form field vertical padding. */
+  --radius-none: 0; /* Square corners. */
+  --radius-xs: 0.125rem; /* Smallest rounding (1.75px). */
+  --radius-sm: 0.25rem; /* Buttons and form fields, the most common (3.5px). */
+  --radius-md: 0.375rem; /* Medium rounding (5.25px). */
+  --radius-lg: 0.5rem; /* Cards and widgets (7px). */
+  --radius-xl: 0.75rem; /* Large rounding (10.5px). */
+  --radius-2xl: 1rem; /* The login form panel (14px). */
+  --text-xs: 0.75rem; /* Badges, version tag, micro-labels (10.5px). */
+  --text-sm: 0.857rem; /* Table cells, dense UI (12px). */
+  --text-base: 1rem; /* Body, the default (14px). */
+  --text-md: 1.143rem; /* Header, card-title emphasis (16px). */
+  --text-lg: 1.25rem; /* 17.5px. */
+  --text-xl: 1.5rem; /* Widget secondary numbers (21px). */
+  --text-2xl: 1.714rem; /* Primary metric numbers (24px). */
+  --text-3xl: 2rem; /* 28px. */
+  --text-4xl: 2.5rem; /* Page hero numbers (35px). */
+  --header-font-size: 16px; /* Text in the app header bar. */
+  --weight-normal: 400; /* Body; button labels are 400, not bold. */
+  --weight-medium: 500; /* Card titles. */
+  --weight-semibold: 600; /* Metric labels, emphasis. */
+  --weight-bold: 700; /* Headline numbers only. */
+  --leading-tight: 1.2; /* Titles. */
+  --leading-normal: 1.5; /* Body text. */
+  --header-height: 48px; /* The fixed app header bar. */
+  --search-width: 40rem; /* The centered header search (640px). */
+  --card-width: 350px; /* Canonical dashboard widget width; dashboards tile 1 to 8 columns. */
+  --card-height: 17.5rem; /* Widget height (245px). */
+  --nav-width: 250px; /* Pinned side-nav width. */
+  --font-sans: "Inter var", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --text-lwl-metric-value: 700 1.714rem/1.4 var(--font-sans); /* The big metric number, bold, in `p-primary-color`. */
+  --text-lwl-card-title: 500 1.143rem/1.2 var(--font-sans); /* Page and section headings; card titles. */
+  --text-lwl-metric-label: 600 1rem/1.4 var(--font-sans); /* Summary-widget metric label ("Users", "Machines"). */
+  --text-lwl-body: 400 1rem/1.5 var(--font-sans); /* Body text in `p-text-color`, with Inter's `cv05` (l with tail). */
+  --text-lwl-cell: 400 0.857rem/1.4 var(--font-sans); /* Table and dense data cells. */
+  --text-lwl-micro: 400 0.75rem/1.4 var(--font-sans); /* Micro labels: version tag, badges, table meta, in `p-text-muted-color`. */
+}
+.lwl-metric-value {
+  font-family: var(--font-sans);
+  font-size: 1.714rem;
+  line-height: 1.4;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.lwl-card-title {
+  font-family: var(--font-sans);
+  font-size: 1.143rem;
+  line-height: 1.2;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.lwl-metric-label {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.lwl-body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lwl-cell {
+  font-family: var(--font-sans);
+  font-size: 0.857rem;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.lwl-micro {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Inter var";
+  src: url("fonts/Inter-roman-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Inter var";
+  src: url("fonts/Inter-italic-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Material Symbols Rounded";
+  src: url("fonts/material-symbols-rounded.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Material Icons";
+  src: url("fonts/material-icons.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

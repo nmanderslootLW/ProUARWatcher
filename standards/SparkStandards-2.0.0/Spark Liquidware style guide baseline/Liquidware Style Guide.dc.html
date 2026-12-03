@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/liquidware-ui-c7956d41-e34a-420f-8120-85b5b1ba6388/colors_and_type.css">
+<link rel="stylesheet" href="_ds/liquidware-ui-c7956d41-e34a-420f-8120-85b5b1ba6388/fonts/inter-var-font.css">
+<link rel="stylesheet" href="_ds/liquidware-ui-c7956d41-e34a-420f-8120-85b5b1ba6388/fonts/material-icons.css">
+<link rel="stylesheet" href="_ds/liquidware-ui-c7956d41-e34a-420f-8120-85b5b1ba6388/fonts/primeicons-cdn.css">
+<link rel="stylesheet" href="_ds/liquidware-ui-c7956d41-e34a-420f-8120-85b5b1ba6388/fonts/primeicons.css">
+<link rel="stylesheet" href="_ds/liquidware-ui-c7956d41-e34a-420f-8120-85b5b1ba6388/preview/_card.css">
+<link rel="stylesheet" href="_ds/liquidware-ui-c7956d41-e34a-420f-8120-85b5b1ba6388/ui_kits/stratusphere-ux/kit.css">
+<script src="_ds/liquidware-ui-c7956d41-e34a-420f-8120-85b5b1ba6388/_ds_bundle.js"></script>
+<style>
+  html { font-size: 14px; }
+  body { margin: 0; overflow: hidden; font-family: var(--font-sans); font-feature-settings: 'cv05' 1; -webkit-font-smoothing: antialiased; }
+  a { color: var(--link-color); text-decoration: none; }
+  a:hover { color: var(--p-primary-700); }
+  .dark a { color: var(--link-color-dark); }
+  .dark a:hover { color: var(--p-primary-200); }
+  .fl { position: relative; display: block; }
+  .fl > .fl-field { width: 100%; box-sizing: border-box; height: 32px; padding: .25rem .5rem; font-family: var(--font-sans); font-size: 14px; color: var(--p-text-color); background: var(--p-surface-0); border: 1px solid var(--p-surface-300); border-radius: var(--radius-sm); outline: none; }
+  .fl > .fl-field:focus { border-color: var(--p-primary-500); box-shadow: 0 0 0 2px color-mix(in srgb, var(--p-primary-500), transparent 80%); }
+  .fl > .fl-label { position: absolute; left: .5rem; top: 0; transform: translateY(-50%); padding: 0 4px; background: var(--p-surface-0); font-size: 11px; font-weight: 600; line-height: 1; color: var(--p-text-muted-color); pointer-events: none; transition: all .15s ease-in-out; }
+  .fl > .fl-field:placeholder-shown:not(:focus) + .fl-label { top: 50%; font-size: 14px; font-weight: 400; background: transparent; }
+  .fl > .fl-field:focus + .fl-label { color: var(--p-primary-600); }
+  .fl.invalid > .fl-field { border-color: var(--poor-color); }
+  .fl.invalid > .fl-label { color: var(--poor-color); }
+  .fl > .fl-icon { position: absolute; left: .55rem; top: 50%; transform: translateY(-50%); color: var(--p-surface-500); pointer-events: none; }
+  .fl.has-icon > .fl-field { padding-left: 1.9rem; }
+  .fl.has-icon > .fl-label { left: 1.75rem; }
+  .fl.has-icon > .fl-field:placeholder-shown:not(:focus) + .fl-label { left: 1.9rem; }
+  @keyframes lwlFadeIn { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes lwlBar { 0% { transform: translateX(-100%) } 100% { transform: translateX(300%) } }
+</style>
+</helmet>
+
+<div style="display:flex;flex-direction:column;height:100vh;overflow:hidden;background:var(--p-content-background);color:var(--p-text-color);font-family:var(--font-sans);font-size:1rem">
+
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: .5rem; height: 48px; flex-shrink: 0; padding: 0 .5rem; position: relative; z-index: 5; background-color: var(--p-surface-950); border-width: 1px; border-style: solid; border-color: var(--p-surface-700)">
+    <div style="display:flex;align-items:center;gap:.75rem">
+      <img src="_ds/liquidware-ui-c7956d41-e34a-420f-8120-85b5b1ba6388/assets/logo-primary-light.svg" alt="Liquidware" style="height:26px">
+      <span style="color:#fff;font-size:16px;font-weight:500">Spark - Liquidware — Style Guide</span>
+      <span style="font-size:11px;color:#fff;opacity:.8">v1.0 · baseline</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:.5rem">
+      <button type="button" onClick="{{ toggleScheme }}" style="display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 .6rem;border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-family:var(--font-sans);font-size:13px;cursor:pointer">
+        <i class="pi pi-moon"></i>Toggle Scheme
+      </button>
+      <div style="width:32px;height:32px;border-radius:50%;background:var(--p-surface-200);color:var(--p-surface-700);display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">LW</div>
+    </div>
+  </div>
+
+  <div style="display:flex;flex:1;overflow:hidden">
+
+    <nav style="width:250px;flex-shrink:0;height:100%;overflow-y:auto;padding:.5rem;border-right:1px solid var(--frame-border-color);background:var(--p-content-background)">
+      <div style="font-size:13px;font-weight:700;color:var(--p-primary-600);padding:10px 10px 4px">Foundations</div>
+      <a href="#overview" style="display:flex;align-items:center;gap:10px;padding:5.5px 10px;border-radius:var(--radius-sm);font-size:14px;color:var(--p-text-color)" style-hover="background:var(--p-surface-200)"><i class="pi pi-info-circle" style="width:19px;color:var(--p-surface-500)"></i>Overview</a>
+      <a href="#brand" style="display:flex;align-items:center;gap:10px;padding:5.5px 10px;border-radius:var(--radius-sm);font-size:14px;color:var(--p-text-color)" style-hover="background:var(--p-surface-200)"><i class="pi pi-bookmark" style="width:19px;color:var(--p-surface-500)"></i>Brand &amp; Logo</a>
+      <a href="#color" style="display:flex;align-items:center;gap:10px;padding:5.5px 10px;border-radius:var(--radius-sm);font-size:14px;color:var(--p-text-color)" style-hover="background:var(--p-surface-200)"><i class="pi pi-palette" style="width:19px;color:var(--p-surface-500)"></i>Color</a>
+      <a href="#type" style="display:flex;align-items:center;gap:10px;padding:5.5px 10px;border-radius:var(--radius-sm);font-size:14px;color:var(--p-text-color)" style-hover="background:var(--p-surface-200)"><span class="material-icons" style="width:19px;color:var(--p-surface-500)">text_fields</span>Typography</a>
+      <a href="#space" style="display:flex;align-items:center;gap:10px;padding:5.5px 10px;border-radius:var(--radius-sm);font-size:14px;color:var(--p-text-color)" style-hover="background:var(--p-surface-200)"><span class="material-icons" style="width:19px;color:var(--p-surface-500)">grid_view</span>Spacing &amp; Layout</a>
+      <a href="#elevation" style="display:flex;align-items:center;gap:10px;padding:5.5px 10px;border-radius:var(--radius-sm);font-size:14px;color:var(--p-text-color)" style-hover="background:var(--p-surface-200)"><span class="material-icons" style="width:19px;color:var(--p-surface-500)">layers</span>Radii &amp; Elevation</a>
+      <a href="#motion" style="display:flex;align-items:center;gap:10px;padding:5.5px 10px;border-radius:var(--radius-sm);font-size:14px;color:var(--p-text-color)" style-hover="background:var(--p-surface-200)"><i class="pi pi-clock" style="width:19px;color:var(--p-surface-500)"></i>Motion</a>
+      <a href="#icons" style="display:flex;align-items:center;gap:10px;padding:5.5px 10px;border-radius:var(--radius-sm);font-size:14px;color:var(--p-text-color)" style-hover="background:var(--p-surface-200)"><i class="pi pi-star" style="width:19px;color:var(--p-surface-500)"></i>Iconography</a>
+
+      <div style="font-size:13px;font-weight:700;color:var(--p-primary-600);padding:14px 10px 4px">Components</div>
+      <a href="#buttons" style="display:flex;align-items:center;gap:10px;padding:5.5px 10px;border-radius:var(--radius-sm);font-size:14px;color:var(--p-text-color)" style-hover="background:var(--p-surface-200)"><span class="material-icons" style="width:19px;color:var(--p-surface-500)">smart_button</span>Buttons</a>
+      <a href="#forms" style="display:flex;align-items:center;gap:10px;padding:5.5px 10px;border-radius:var(--radius-sm);font-size:14px;color:var(--p-text-color)" style-hover="background:var(--p-surface-200)"><span class="material-icons" style="width:19px;color:var(--p-surface-500)">edit_note</span>Form Controls</a>
+      <a href="#nav" style="display:flex;align-items:center;gap:10px;padding:5.5px 10px;border-radius:var(--radius-sm);font-size:14px;color:var(--p-text-color)" style-hover="background:var(--p-surface-200)"><span class="material-icons" style="width:19px;color:var(--p-surface-500)">menu</span>Navigation</a>
+      <a href="#cards" style="display:flex;align-items:center;gap:10px;padding:5.5px 10px;border-radius:var(--radius-sm);font-size:14px;color:var(--p-text-color)" style-hover="background:var(--p-surface-200)"><span class="material-icons" style="width:19px;color:var(--p-surface-500)">dashboard</span>Cards &amp; Widgets</a>
+      <a href="#tables" style="display:flex;align-items:center;gap:10px;padding:5.5px 10px;border-radius:var(--radius-sm);font-size:14px;color:var(--p-text-color)" style-hover="background:var(--p-surface-200)"><span class="material-icons" style="width:19px;color:var(--p-surface-500)">table_view</span>Data Tables</a>
+      <a href="#feedback" style="display:flex;align-items:center;gap:10px;padding:5.5px 10px;border-radius:var(--radius-sm);font-size:14px;color:var(--p-text-color)" style-hover="background:var(--p-surface-200)"><i class="pi pi-bell" style="width:19px;color:var(--p-surface-500)"></i>Status &amp; Feedback</a>
+      <a href="#overlays" style="display:flex;align-items:center;gap:10px;padding:5.5px 10px;border-radius:var(--radius-sm);font-size:14px;color:var(--p-text-color)" style-hover="background:var(--p-surface-200)"><span class="material-icons" style="width:19px;color:var(--p-surface-500)">web_asset</span>Dialogs &amp; Overlays</a>
+
+      <div style="font-size:13px;font-weight:700;color:var(--p-primary-600);padding:14px 10px 4px">Guidance</div>
+      <a href="#copy" style="display:flex;align-items:center;gap:10px;padding:5.5px 10px;border-radius:var(--radius-sm);font-size:14px;color:var(--p-text-color)" style-hover="background:var(--p-surface-200)"><span class="material-icons" style="width:19px;color:var(--p-surface-500)">notes</span>Voice &amp; Copy</a>
+    </nav>
+
+    <main style="flex:1;overflow-y:auto;scroll-behavior:smooth">
+      <div style="max-width:1120px;margin:0 auto;padding:28px 32px 96px;display:flex;flex-direction:column;gap:44px">
+
+        <section id="overview" style="display:flex;flex-direction:column;gap:16px;scroll-margin-top:20px">
+          <div style="display:flex;flex-direction:column;gap:6px">
+            <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)">Foundations</div>
+            <h1 style="margin:0;font-size:28px;font-weight:600;letter-spacing:-.01em">Spark - Liquidware Style Guide</h1>
+            <div style="margin:0;max-width:70ch;font-size:15px;line-height:1.55;color:var(--p-text-muted-color);text-wrap:pretty">Primary difference between Spark and the standard guide:<br><ol><li>Spark - &lt;app name&gt; for the application name.</li><li>Top banner / Win32 title bar must have -p-surface-950 as the background color. Applies to both dark and light modes.</li></ol><br>The baseline reference for building Spark Stratusphere UX interfaces: tokens, chrome, components, dialogs and copy rules, drawn from the shipping Angular/PrimeNG console. Dense, flat, cool-blue, and organised around the Good / Fair / Poor rating that every metric in the product reduces to.</div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1rem">
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);box-shadow:var(--card-shadow);padding:14px 16px;display:flex;flex-direction:column;gap:6px">
+              <i class="pi pi-th-large" style="color:var(--p-primary-600);font-size:18px"></i>
+              <div style="font-size:14px;font-weight:600">Dense by default</div>
+              <div style="font-size:12px;line-height:1.5;color:var(--p-text-muted-color)">14px root, 32px controls, 12px table text. Fit more data on screen.</div>
+            </div>
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);box-shadow:var(--card-shadow);padding:14px 16px;display:flex;flex-direction:column;gap:6px">
+              <i class="pi pi-chart-bar" style="color:var(--good-color);font-size:18px"></i>
+              <div style="font-size:14px;font-weight:600">GFP is the data language</div>
+              <div style="font-size:12px;line-height:1.5;color:var(--p-text-muted-color)">Green / yellow / red carry meaning. Never use them decoratively.</div>
+            </div>
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);box-shadow:var(--card-shadow);padding:14px 16px;display:flex;flex-direction:column;gap:6px">
+              <span class="material-icons" style="color:var(--p-primary-600);font-size:18px">layers_clear</span>
+              <div style="font-size:14px;font-weight:600">Flat and calm</div>
+              <div style="font-size:12px;line-height:1.5;color:var(--p-text-muted-color)">Whisper-soft shadows, no gradients, 150–250ms fades only.</div>
+            </div>
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);box-shadow:var(--card-shadow);padding:14px 16px;display:flex;flex-direction:column;gap:6px">
+              <span class="material-icons" style="color:var(--p-primary-600);font-size:18px">short_text</span>
+              <div style="font-size:14px;font-weight:600">Title Case, no fluff</div>
+              <div style="font-size:12px;line-height:1.5;color:var(--p-text-muted-color)">Labels name things, buttons are verbs, errors are blunt. No emoji.</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="brand" style="display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px">
+          <h2 style="margin:0;font-size:20px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--frame-border-color)">Brand &amp; Logo</h2>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem">
+            <div style="background:var(--p-surface-0);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);overflow:hidden">
+              <div style="height:110px;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--p-surface-0)">
+                <img src="_ds/liquidware-ui-c7956d41-e34a-420f-8120-85b5b1ba6388/assets/logo-primary.svg" alt="Liquidware logo" style="max-width:190px;width:100%">
+              </div>
+              <div style="padding:10px 12px;border-top:1px solid var(--frame-border-color);background:var(--p-card-background)">
+                <div style="font-size:13px;font-weight:600">Primary lockup</div>
+                <div style="font-size:11px;color:var(--p-text-muted-color);font-family:var(--font-mono)">logo-primary.svg · light backgrounds</div>
+              </div>
+            </div>
+            <div style="background:var(--p-surface-0);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);overflow:hidden">
+              <div style="height:110px;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--p-primary-950)">
+                <img src="_ds/liquidware-ui-c7956d41-e34a-420f-8120-85b5b1ba6388/assets/logo-primary-light.svg" alt="Liquidware logo, light" style="max-width:190px;width:100%">
+              </div>
+              <div style="padding:10px 12px;border-top:1px solid var(--frame-border-color);background:var(--p-card-background)">
+                <div style="font-size:13px;font-weight:600">Reversed lockup</div>
+                <div style="font-size:11px;color:var(--p-text-muted-color);font-family:var(--font-mono)">logo-primary-light.svg · header, login</div>
+              </div>
+            </div>
+            <div style="background:var(--p-surface-0);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);overflow:hidden">
+              <div style="height:110px;display:flex;align-items:center;justify-content:center;gap:16px;padding:20px;background:var(--p-surface-0)">
+                <img src="_ds/liquidware-ui-c7956d41-e34a-420f-8120-85b5b1ba6388/assets/logo.svg" alt="App mark" style="height:56px">
+                <img src="_ds/liquidware-ui-c7956d41-e34a-420f-8120-85b5b1ba6388/assets/logo.svg" alt="App mark small" style="height:24px">
+              </div>
+              <div style="padding:10px 12px;border-top:1px solid var(--frame-border-color);background:var(--p-card-background)">
+                <div style="font-size:13px;font-weight:600">App mark</div>
+                <div style="font-size:11px;color:var(--p-text-muted-color);font-family:var(--font-mono)">logo.svg · favicon, avatar, marque</div>
+              </div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:1rem">
+            <div style="border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);overflow:hidden">
+              <div style="height:150px;background:url(_ds/liquidware-ui-c7956d41-e34a-420f-8120-85b5b1ba6388/assets/lwl-hex.png) no-repeat left center,var(--p-primary-950);background-size:cover"></div>
+              <div style="padding:10px 12px;border-top:1px solid var(--frame-border-color);background:var(--p-card-background)">
+                <div style="font-size:13px;font-weight:600">Hex honeycomb texture</div>
+                <div style="font-size:12px;color:var(--p-text-muted-color);line-height:1.5">The one decorative element. Bleeds in from the left edge and fades out. Only on the login screen, the loading screen, and the dark-mode canvas — never behind content in light mode.</div>
+              </div>
+            </div>
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:16px;display:flex;flex-direction:column;gap:10px">
+              <div style="font-size:13px;font-weight:600">Rules</div>
+              <div style="display:flex;flex-direction:column;gap:7px;font-size:12px;line-height:1.5;color:var(--p-text-muted-color)">
+                <div style="display:flex;gap:8px"><i class="pi pi-check" style="color:var(--good-color);margin-top:2px"></i><span>Clear space around the lockup = the height of the droplet mark.</span></div>
+                <div style="display:flex;gap:8px"><i class="pi pi-check" style="color:var(--good-color);margin-top:2px"></i><span>Minimum lockup width 120px; below that use the app mark alone.</span></div>
+                <div style="display:flex;gap:8px"><i class="pi pi-times" style="color:var(--poor-color);margin-top:2px"></i><span>Do not recolor, rotate, add effects to, or place the lockup on a busy image.</span></div>
+                <div style="display:flex;gap:8px"><i class="pi pi-times" style="color:var(--poor-color);margin-top:2px"></i><span>Flame accent <span style="font-family:var(--font-mono)">#03a9f4</span> is for the mark only — not a UI color.</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="color" style="display:flex;flex-direction:column;gap:18px;scroll-margin-top:20px">
+          <h2 style="margin:0;font-size:20px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--frame-border-color)">Color</h2>
+
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:baseline;gap:10px">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)">Primary — brand blue</div>
+              <div style="font-size:12px;color:var(--p-text-muted-color)">500 is the brand base · 600 is the action color · 700 hover · 800 active</div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(11,1fr);gap:4px">
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#f2f8fc;border:1px solid var(--frame-border-color)"></div><div style="font-size:11px;font-weight:600;margin-top:5px">50</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#f2f8fc</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#c2ddef"></div><div style="font-size:11px;font-weight:600;margin-top:5px">100</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#c2ddef</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#91c2e2"></div><div style="font-size:11px;font-weight:600;margin-top:5px">200</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#91c2e2</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#61a8d5"></div><div style="font-size:11px;font-weight:600;margin-top:5px">300</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#61a8d5</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#308dc9"></div><div style="font-size:11px;font-weight:600;margin-top:5px">400</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#308dc9</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#0072bc;outline:2px solid var(--p-primary-500);outline-offset:2px"></div><div style="font-size:11px;font-weight:700;margin-top:5px">500 · base</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#0072bc</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#0061a0"></div><div style="font-size:11px;font-weight:700;margin-top:5px">600 · action</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#0061a0</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#005084"></div><div style="font-size:11px;font-weight:600;margin-top:5px">700</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#005084</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#003f67"></div><div style="font-size:11px;font-weight:600;margin-top:5px">800</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#003f67</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#002e4b"></div><div style="font-size:11px;font-weight:600;margin-top:5px">900</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#002e4b</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#001d2f"></div><div style="font-size:11px;font-weight:600;margin-top:5px">950</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#001d2f</div></div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:baseline;gap:10px">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)">Surface — neutral (zinc)</div>
+              <div style="font-size:12px;color:var(--p-text-muted-color)">50 canvas · 200 hover · 300 borders · 500 muted text · 800 body text</div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(12,1fr);gap:4px">
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#ffffff;border:1px solid var(--frame-border-color)"></div><div style="font-size:11px;font-weight:600;margin-top:5px">0</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#ffffff</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#fafafa;border:1px solid var(--frame-border-color)"></div><div style="font-size:11px;font-weight:600;margin-top:5px">50</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#fafafa</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#f4f4f5;border:1px solid var(--frame-border-color)"></div><div style="font-size:11px;font-weight:600;margin-top:5px">100</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#f4f4f5</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#e4e4e7"></div><div style="font-size:11px;font-weight:600;margin-top:5px">200</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#e4e4e7</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#d4d4d8"></div><div style="font-size:11px;font-weight:600;margin-top:5px">300</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#d4d4d8</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#a1a1aa"></div><div style="font-size:11px;font-weight:600;margin-top:5px">400</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#a1a1aa</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#71717a"></div><div style="font-size:11px;font-weight:600;margin-top:5px">500</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#71717a</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#52525b"></div><div style="font-size:11px;font-weight:600;margin-top:5px">600</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#52525b</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#3f3f46"></div><div style="font-size:11px;font-weight:600;margin-top:5px">700</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#3f3f46</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#27272a"></div><div style="font-size:11px;font-weight:600;margin-top:5px">800</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#27272a</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#18181b"></div><div style="font-size:11px;font-weight:600;margin-top:5px">900</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#18181b</div></div>
+              <div><div style="height:56px;border-radius:var(--radius-sm);background:#09090b"></div><div style="font-size:11px;font-weight:600;margin-top:5px">950</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#09090b</div></div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)">Good / Fair / Poor</div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+                <div style="border:1px solid var(--frame-border-color);border-radius:var(--radius-sm);overflow:hidden">
+                  <div style="height:44px;background:#16a34a;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">Good</div>
+                  <div style="display:flex"><div style="flex:1;height:20px;background:#15803d"></div><div style="flex:1;height:20px;background:#22c55e"></div></div>
+                  <div style="padding:6px 8px;font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color);line-height:1.5">#16a34a<br>hover #15803d · chart #22c55e</div>
+                </div>
+                <div style="border:1px solid var(--frame-border-color);border-radius:var(--radius-sm);overflow:hidden">
+                  <div style="height:44px;background:#ca8a04;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">Fair</div>
+                  <div style="display:flex"><div style="flex:1;height:20px;background:#a16207"></div><div style="flex:1;height:20px;background:#eab308"></div></div>
+                  <div style="padding:6px 8px;font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color);line-height:1.5">#ca8a04<br>hover #a16207 · chart #eab308</div>
+                </div>
+                <div style="border:1px solid var(--frame-border-color);border-radius:var(--radius-sm);overflow:hidden">
+                  <div style="height:44px;background:#dc2626;color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600">Poor</div>
+                  <div style="display:flex"><div style="flex:1;height:20px;background:#b91c1c"></div><div style="flex:1;height:20px;background:#ef4444"></div></div>
+                  <div style="padding:6px 8px;font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color);line-height:1.5">#dc2626<br>hover #b91c1c · chart #ef4444</div>
+                </div>
+              </div>
+              <div style="font-size:12px;color:var(--p-text-muted-color);line-height:1.5">In dark mode these lighten to the 400 steps: <span style="font-family:var(--font-mono)">#4ade80 / #facc15 / #f87171</span>. Always pair the color with the word — never rely on hue alone.</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)">UX letter grades &amp; heatmap cells</div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px">
+                <span style="min-width:34px;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:700;text-align:center;background:#00d000;color:#000">A+</span>
+                <span style="min-width:34px;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:700;text-align:center;background:#15c015;color:#000">A</span>
+                <span style="min-width:34px;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:700;text-align:center;background:#01DF01;color:#000">A-</span>
+                <span style="min-width:34px;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:700;text-align:center;background:#c8f000;color:#000">B</span>
+                <span style="min-width:34px;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:700;text-align:center;background:#FFFF99;color:#000">B+</span>
+                <span style="min-width:34px;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:700;text-align:center;background:#FFCC66;color:#000">C</span>
+                <span style="min-width:34px;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:700;text-align:center;background:#ff9966;color:#000">D</span>
+                <span style="min-width:34px;padding:3px 10px;border-radius:3px;font-size:12px;font-weight:700;text-align:center;background:#ff6666;color:#fff">F</span>
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:4px">
+                <div style="border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--frame-border-color)"><div style="height:36px;background:#01DF01;color:#000;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">Healthy</div><div style="padding:5px 7px;font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#01DF01</div></div>
+                <div style="border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--frame-border-color)"><div style="height:36px;background:#FFFF99;color:#000;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">Mild</div><div style="padding:5px 7px;font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#FFFF99</div></div>
+                <div style="border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--frame-border-color)"><div style="height:36px;background:#FFCC66;color:#000;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">Moderate</div><div style="padding:5px 7px;font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#FFCC66</div></div>
+                <div style="border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--frame-border-color)"><div style="height:36px;background:#ff6666;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600">Severe</div><div style="padding:5px 7px;font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">#ff6666</div></div>
+              </div>
+              <div style="font-size:12px;color:var(--p-text-muted-color);line-height:1.5">Grade chips and heatmap fills are literal API values — do not re-derive them. Black text on all fills except severe red, which takes white.</div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:8px">
+            <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)">Semantic roles</div>
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);overflow:hidden">
+              <table style="width:100%;border-collapse:collapse;font-size:12px">
+                <thead>
+                  <tr>
+                    <th style="text-align:left;padding:8px 12px;font-weight:600;font-size:11px;letter-spacing:.03em;color:var(--p-text-muted-color);border-bottom:1px solid var(--frame-border-color)">Role</th>
+                    <th style="text-align:left;padding:8px 12px;font-weight:600;font-size:11px;letter-spacing:.03em;color:var(--p-text-muted-color);border-bottom:1px solid var(--frame-border-color)">Token</th>
+                    <th style="text-align:left;padding:8px 12px;font-weight:600;font-size:11px;letter-spacing:.03em;color:var(--p-text-muted-color);border-bottom:1px solid var(--frame-border-color)">Light</th>
+                    <th style="text-align:left;padding:8px 12px;font-weight:600;font-size:11px;letter-spacing:.03em;color:var(--p-text-muted-color);border-bottom:1px solid var(--frame-border-color)">Dark</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">App canvas</td><td style="padding:7px 12px;font-family:var(--font-mono);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">--p-content-background</td><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">surface-50</td><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">surface-950 + hex</td></tr>
+                  <tr><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">Card surface</td><td style="padding:7px 12px;font-family:var(--font-mono);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">--p-card-background</td><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">surface-50</td><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">primary-600 @ 20%</td></tr>
+                  <tr><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">Body text</td><td style="padding:7px 12px;font-family:var(--font-mono);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">--p-text-color</td><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">surface-800</td><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">surface-100</td></tr>
+                  <tr><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">Muted text</td><td style="padding:7px 12px;font-family:var(--font-mono);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">--p-text-muted-color</td><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">surface-500</td><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">surface-400</td></tr>
+                  <tr><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">Border / frame</td><td style="padding:7px 12px;font-family:var(--font-mono);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">--frame-border-color</td><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">surface-300</td><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">surface-700</td></tr>
+                  <tr><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">Row highlight / selection</td><td style="padding:7px 12px;font-family:var(--font-mono);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">--highlight</td><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">#cdeefd</td><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">primary-900</td></tr>
+                  <tr><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">Link</td><td style="padding:7px 12px;font-family:var(--font-mono);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">--link-color</td><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">primary-500</td><td style="padding:7px 12px;border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">#4aa3e0</td></tr>
+                  <tr><td style="padding:7px 12px">Header bar</td><td style="padding:7px 12px;font-family:var(--font-mono)">--header-bg</td><td style="padding:7px 12px">primary-600</td><td style="padding:7px 12px">primary-500 @ 50%</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="type" style="display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px">
+          <h2 style="margin:0;font-size:20px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--frame-border-color)">Typography</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)">Family</div>
+              <div style="font-size:36px;font-weight:600;letter-spacing:-.02em;line-height:1.1">Inter var</div>
+              <div style="font-size:13px;color:var(--p-text-muted-color)">One family for everything. No serif, no display face. Root size 14px, so 1rem = 14px.</div>
+              <div style="display:flex;flex-direction:column;gap:4px;margin-top:4px">
+                <div style="font-weight:400;font-size:15px">400 Regular — body copy, button labels, table cells</div>
+                <div style="font-weight:500;font-size:15px">500 Medium — card and widget titles</div>
+                <div style="font-weight:600;font-size:15px">600 Semibold — metric labels, emphasis, table headers</div>
+                <div style="font-weight:700;font-size:15px">700 Bold — headline numbers only</div>
+              </div>
+              <div style="font-size:12px;color:var(--p-text-muted-color);font-family:var(--font-mono);margin-top:4px">font-feature-settings: 'cv05' 1 · tabular-nums on all metrics</div>
+            </div>
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)">Semantic classes</div>
+              <div style="display:flex;flex-direction:column;gap:12px">
+                <div><div class="lwl-card-title">Top Machines by CPU</div><div style="font-size:11px;font-family:var(--font-mono);color:var(--p-text-muted-color)">.lwl-card-title — 1.143rem / 500</div></div>
+                <div><div class="lwl-metric-label">Machines</div><div style="font-size:11px;font-family:var(--font-mono);color:var(--p-text-muted-color)">.lwl-metric-label — 1rem / 600</div></div>
+                <div><div class="lwl-metric-value">1,284</div><div style="font-size:11px;font-family:var(--font-mono);color:var(--p-text-muted-color)">.lwl-metric-value — 1.714rem / 700 / primary</div></div>
+                <div><div class="lwl-cell">DESKTOP-4F81QA · 12.4% CPU</div><div style="font-size:11px;font-family:var(--font-mono);color:var(--p-text-muted-color)">.lwl-cell — 0.857rem</div></div>
+                <div><div class="lwl-micro">Last updated 2 minutes ago</div><div style="font-size:11px;font-family:var(--font-mono);color:var(--p-text-muted-color)">.lwl-micro — 0.75rem / muted</div></div>
+              </div>
+            </div>
+          </div>
+          <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);overflow:hidden">
+            <table style="width:100%;border-collapse:collapse;font-size:12px">
+              <thead><tr>
+                <th style="text-align:left;padding:8px 16px;width:110px;font-weight:600;font-size:11px;color:var(--p-text-muted-color);border-bottom:1px solid var(--frame-border-color)">Token</th>
+                <th style="text-align:left;padding:8px 16px;width:120px;font-weight:600;font-size:11px;color:var(--p-text-muted-color);border-bottom:1px solid var(--frame-border-color)">rem / px</th>
+                <th style="text-align:left;padding:8px 16px;font-weight:600;font-size:11px;color:var(--p-text-muted-color);border-bottom:1px solid var(--frame-border-color)">Specimen</th>
+                <th style="text-align:left;padding:8px 16px;width:240px;font-weight:600;font-size:11px;color:var(--p-text-muted-color);border-bottom:1px solid var(--frame-border-color)">Used for</th>
+              </tr></thead>
+              <tbody>
+                <tr><td style="padding:8px 16px;font-family:var(--font-mono);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">--text-xs</td><td style="padding:8px 16px;color:var(--p-text-muted-color);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">0.75 / 10.5px</td><td style="padding:8px 16px;font-size:var(--text-xs);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">Retrieving data…</td><td style="padding:8px 16px;color:var(--p-text-muted-color);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">Badges, version tag, micro-labels</td></tr>
+                <tr><td style="padding:8px 16px;font-family:var(--font-mono);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">--text-sm</td><td style="padding:8px 16px;color:var(--p-text-muted-color);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">0.857 / 12px</td><td style="padding:8px 16px;font-size:var(--text-sm);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">Retrieving data…</td><td style="padding:8px 16px;color:var(--p-text-muted-color);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">Table cells, dense UI</td></tr>
+                <tr><td style="padding:8px 16px;font-family:var(--font-mono);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">--text-base</td><td style="padding:8px 16px;color:var(--p-text-muted-color);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">1 / 14px</td><td style="padding:8px 16px;font-size:var(--text-base);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">Retrieving data…</td><td style="padding:8px 16px;color:var(--p-text-muted-color);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">Body, nav, buttons, fields</td></tr>
+                <tr><td style="padding:8px 16px;font-family:var(--font-mono);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">--text-md</td><td style="padding:8px 16px;color:var(--p-text-muted-color);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">1.143 / 16px</td><td style="padding:8px 16px;font-size:var(--text-md);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">Retrieving data…</td><td style="padding:8px 16px;color:var(--p-text-muted-color);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">Header bar, card titles, dialog titles</td></tr>
+                <tr><td style="padding:8px 16px;font-family:var(--font-mono);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">--text-lg</td><td style="padding:8px 16px;color:var(--p-text-muted-color);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">1.25 / 17.5px</td><td style="padding:8px 16px;font-size:var(--text-lg);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">Retrieving data…</td><td style="padding:8px 16px;color:var(--p-text-muted-color);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">Section headings, empty-state titles</td></tr>
+                <tr><td style="padding:8px 16px;font-family:var(--font-mono);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">--text-xl</td><td style="padding:8px 16px;color:var(--p-text-muted-color);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">1.5 / 21px</td><td style="padding:8px 16px;font-size:var(--text-xl);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">1,284</td><td style="padding:8px 16px;color:var(--p-text-muted-color);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">Widget secondary numbers</td></tr>
+                <tr><td style="padding:8px 16px;font-family:var(--font-mono);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">--text-2xl</td><td style="padding:8px 16px;color:var(--p-text-muted-color);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">1.714 / 24px</td><td style="padding:8px 16px;font-size:var(--text-2xl);font-weight:700;color:var(--p-primary-600);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">1,284</td><td style="padding:8px 16px;color:var(--p-text-muted-color);border-bottom:1px solid color-mix(in srgb,var(--frame-border-color),transparent 55%)">Primary metric numbers</td></tr>
+                <tr><td style="padding:8px 16px;font-family:var(--font-mono)">--text-4xl</td><td style="padding:8px 16px;color:var(--p-text-muted-color)">2.5 / 35px</td><td style="padding:8px 16px;font-size:var(--text-4xl);font-weight:700;color:var(--p-primary-600);line-height:1.1">1,284</td><td style="padding:8px 16px;color:var(--p-text-muted-color)">Page hero numbers</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="space" style="display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px">
+          <h2 style="margin:0;font-size:20px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--frame-border-color)">Spacing &amp; Layout</h2>
+          <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:1rem">
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)">App shell anatomy</div>
+              <div style="border:1px solid var(--frame-border-color);border-radius:var(--radius-sm);overflow:hidden">
+                <div style="height: 26px; color: #fff; font-size: 11px; display: flex; align-items: center; padding: 0 10px; background-color: var(--p-surface-950)">Header — 48px, fixed</div>
+                <div style="display:flex;height:150px">
+                  <div style="width:120px;border-right:1px solid var(--frame-border-color);background:var(--p-surface-100);font-size:11px;color:var(--p-text-muted-color);padding:8px;display:flex;align-items:flex-start;justify-content:center;text-align:center">Side nav<br>250px pinned<br>icon rail collapsed</div>
+                  <div style="flex:1;display:flex;flex-direction:column">
+                    <div style="height:28px;border-bottom:1px solid var(--frame-border-color);font-size:11px;color:var(--p-text-muted-color);display:flex;align-items:center;padding:0 10px">Breadcrumbs — 46px min</div>
+                    <div style="height:26px;font-size:11px;color:var(--p-text-muted-color);display:flex;align-items:center;padding:0 10px;border-bottom:1px dashed var(--frame-border-color)">Controls row — date range, filters, actions</div>
+                    <div style="flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px;background:var(--p-surface-100)">
+                      <div style="background:var(--p-surface-0);border:1px solid var(--frame-border-color);border-radius:3px"></div>
+                      <div style="background:var(--p-surface-0);border:1px solid var(--frame-border-color);border-radius:3px"></div>
+                      <div style="background:var(--p-surface-0);border:1px solid var(--frame-border-color);border-radius:3px"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style="font-size:12px;color:var(--p-text-muted-color);line-height:1.5">The shell never scrolls — only the content region does. Widgets tile responsively from 1 to 8 columns at the canonical 350px width.</div>
+            </div>
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)">Metrics</div>
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:13px">
+                <div style="display:flex;align-items:center;gap:10px"><div style="height:10px;width:48px;background:var(--p-primary-500);border-radius:2px"></div><span style="font-family:var(--font-mono);font-size:11px;color:var(--p-text-muted-color);width:110px">--header-height</span><span>48px</span></div>
+                <div style="display:flex;align-items:center;gap:10px"><div style="height:10px;width:12px;background:var(--p-primary-500);border-radius:2px"></div><span style="font-family:var(--font-mono);font-size:11px;color:var(--p-text-muted-color);width:110px">--gap-grid</span><span>1rem (14px) · widgets 0.857rem</span></div>
+                <div style="display:flex;align-items:center;gap:10px"><div style="height:10px;width:70px;background:var(--p-primary-500);border-radius:2px"></div><span style="font-family:var(--font-mono);font-size:11px;color:var(--p-text-muted-color);width:110px">--card-width</span><span>350px</span></div>
+                <div style="display:flex;align-items:center;gap:10px"><div style="height:10px;width:49px;background:var(--p-primary-500);border-radius:2px"></div><span style="font-family:var(--font-mono);font-size:11px;color:var(--p-text-muted-color);width:110px">--card-height</span><span>17.5rem (245px)</span></div>
+                <div style="display:flex;align-items:center;gap:10px"><div style="height:10px;width:50px;background:var(--p-primary-500);border-radius:2px"></div><span style="font-family:var(--font-mono);font-size:11px;color:var(--p-text-muted-color);width:110px">--nav-width</span><span>250px</span></div>
+                <div style="display:flex;align-items:center;gap:10px"><div style="height:10px;width:16px;background:var(--p-primary-500);border-radius:2px"></div><span style="font-family:var(--font-mono);font-size:11px;color:var(--p-text-muted-color);width:110px">--field-pad</span><span>0.5rem × 0.25rem</span></div>
+                <div style="display:flex;align-items:center;gap:10px"><div style="height:10px;width:80px;background:var(--p-primary-500);border-radius:2px"></div><span style="font-family:var(--font-mono);font-size:11px;color:var(--p-text-muted-color);width:110px">--search-width</span><span>40rem (640px) max</span></div>
+              </div>
+              <div style="font-size:12px;color:var(--p-text-muted-color);line-height:1.5;margin-top:2px">Content regions pad 1rem horizontally. Card body padding 1rem; widget body 12px × 16px.</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="elevation" style="display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px">
+          <h2 style="margin:0;font-size:20px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--frame-border-color)">Radii &amp; Elevation</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)">Radii</div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <div style="text-align:center"><div style="width:64px;height:52px;background:var(--p-primary-100);border:1px solid var(--p-primary-300);border-radius:var(--radius-xs)"></div><div style="font-size:11px;margin-top:5px;font-weight:600">xs</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">.125rem</div></div>
+                <div style="text-align:center"><div style="width:64px;height:52px;background:var(--p-primary-100);border:1px solid var(--p-primary-300);border-radius:var(--radius-sm)"></div><div style="font-size:11px;margin-top:5px;font-weight:600">sm</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">.25rem</div></div>
+                <div style="text-align:center"><div style="width:64px;height:52px;background:var(--p-primary-100);border:1px solid var(--p-primary-300);border-radius:var(--radius-md)"></div><div style="font-size:11px;margin-top:5px;font-weight:600">md</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">.375rem</div></div>
+                <div style="text-align:center"><div style="width:64px;height:52px;background:var(--p-primary-100);border:1px solid var(--p-primary-300);border-radius:var(--radius-lg)"></div><div style="font-size:11px;margin-top:5px;font-weight:600">lg</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">.5rem</div></div>
+                <div style="text-align:center"><div style="width:64px;height:52px;background:var(--p-primary-100);border:1px solid var(--p-primary-300);border-radius:var(--radius-2xl)"></div><div style="font-size:11px;margin-top:5px;font-weight:600">2xl</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">1rem</div></div>
+                <div style="text-align:center"><div style="width:64px;height:52px;background:var(--p-primary-100);border:1px solid var(--p-primary-300);border-radius:9999px"></div><div style="font-size:11px;margin-top:5px;font-weight:600">pill</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">9999px</div></div>
+              </div>
+              <div style="font-size:12px;color:var(--p-text-muted-color);line-height:1.5">sm on buttons, fields, menu items and chips · md on menus and view tabs · lg on cards, widgets and dialogs · 2xl on the login panel · pill only on login inputs and count badges.</div>
+            </div>
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)">Elevation</div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+                <div style="text-align:center"><div style="height:60px;background:var(--p-surface-0);border-radius:var(--radius-lg);box-shadow:var(--card-shadow)"></div><div style="font-size:11px;margin-top:6px;font-weight:600">Card</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">--card-shadow</div></div>
+                <div style="text-align:center"><div style="height:60px;background:var(--p-surface-0);border-radius:var(--radius-lg);box-shadow:var(--widget-shadow)"></div><div style="font-size:11px;margin-top:6px;font-weight:600">Widget</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">--widget-shadow</div></div>
+                <div style="text-align:center"><div style="height:60px;background:var(--p-surface-0);border-radius:var(--radius-md);box-shadow:0 4px 16px rgba(0,0,0,.18)"></div><div style="font-size:11px;margin-top:6px;font-weight:600">Overlay</div><div style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">0 4px 16px /.18</div></div>
+              </div>
+              <div style="display:flex;gap:12px;align-items:stretch">
+                <div style="flex:1;padding:12px;border-radius:var(--radius-md);background:var(--frost-bg);border:var(--frost-border);backdrop-filter:var(--frost-blur);-webkit-backdrop-filter:var(--frost-blur)">
+                  <div style="font-size:12px;font-weight:600">Frost / glass</div>
+                  <div style="font-size:11px;color:var(--p-text-muted-color);line-height:1.5;margin-top:3px">rgba(255,255,255,.75) + blur(5px), 1px hairline. Menus and overlays only — never on static content.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="motion" style="display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px">
+          <h2 style="margin:0;font-size:20px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--frame-border-color)">Motion</h2>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem">
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:16px 18px">
+              <div style="font-size:14px;font-weight:600">Fade in / out</div>
+              <div style="font-size:12px;color:var(--p-text-muted-color);line-height:1.5;margin-top:4px">150ms for menus and tooltips, 250ms for panels and dialogs. Opacity only.</div>
+              <div style="font-size:11px;font-family:var(--font-mono);color:var(--p-text-muted-color);margin-top:8px">ease-in-out</div>
+            </div>
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:16px 18px">
+              <div style="font-size:14px;font-weight:600">Side nav</div>
+              <div style="font-size:12px;color:var(--p-text-muted-color);line-height:1.5;margin-top:4px">Width transitions 0.25s ease-in-out between icon rail and pinned 250px.</div>
+              <div style="height:8px;border-radius:4px;background:var(--p-surface-200);margin-top:12px;overflow:hidden"><div style="height:100%;width:33%;background:var(--p-primary-500);animation:lwlBar 4s ease-in-out infinite"></div></div>
+            </div>
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:16px 18px">
+              <div style="font-size:14px;font-weight:600">Not allowed</div>
+              <div style="font-size:12px;color:var(--p-text-muted-color);line-height:1.5;margin-top:4px">No bounces, springs, parallax, or scale-on-press. State is communicated by color, not transform.</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="icons" style="display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px">
+          <h2 style="margin:0;font-size:20px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--frame-border-color)">Iconography</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+              <div><div style="font-size:14px;font-weight:600">PrimeIcons — default set</div><div style="font-size:12px;color:var(--p-text-muted-color)">Class <span style="font-family:var(--font-mono)">pi pi-{name}</span> · inherits currentColor · 1.143rem (16px)</div></div>
+              <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px">
+                <div style="text-align:center"><i class="pi pi-chart-line" style="font-size:18px"></i><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">chart-line</div></div>
+                <div style="text-align:center"><i class="pi pi-search" style="font-size:18px"></i><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">search</div></div>
+                <div style="text-align:center"><i class="pi pi-cog" style="font-size:18px"></i><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">cog</div></div>
+                <div style="text-align:center"><i class="pi pi-refresh" style="font-size:18px"></i><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">refresh</div></div>
+                <div style="text-align:center"><i class="pi pi-filter" style="font-size:18px"></i><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">filter</div></div>
+                <div style="text-align:center"><i class="pi pi-sort-alt" style="font-size:18px"></i><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">sort-alt</div></div>
+                <div style="text-align:center"><i class="pi pi-star" style="font-size:18px"></i><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">star</div></div>
+                <div style="text-align:center"><i class="pi pi-clock" style="font-size:18px"></i><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">clock</div></div>
+                <div style="text-align:center"><i class="pi pi-sign-out" style="font-size:18px"></i><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">sign-out</div></div>
+                <div style="text-align:center"><i class="pi pi-user" style="font-size:18px"></i><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">user</div></div>
+                <div style="text-align:center"><i class="pi pi-lock" style="font-size:18px"></i><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">lock</div></div>
+                <div style="text-align:center"><i class="pi pi-bell" style="font-size:18px"></i><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">bell</div></div>
+                <div style="text-align:center"><i class="pi pi-download" style="font-size:18px"></i><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">download</div></div>
+                <div style="text-align:center"><i class="pi pi-calendar" style="font-size:18px"></i><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">calendar</div></div>
+                <div style="text-align:center"><i class="pi pi-ellipsis-v" style="font-size:18px"></i><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">ellipsis-v</div></div>
+                <div style="text-align:center"><i class="pi pi-times" style="font-size:18px"></i><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">times</div></div>
+                <div style="text-align:center"><i class="pi pi-check" style="font-size:18px"></i><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">check</div></div>
+                <div style="text-align:center"><i class="pi pi-exclamation-triangle" style="font-size:18px"></i><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">exclam-tri</div></div>
+              </div>
+            </div>
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+              <div><div style="font-size:14px;font-weight:600">Material Symbols Rounded — fallback set</div><div style="font-size:12px;color:var(--p-text-muted-color)">Class <span style="font-family:var(--font-mono)">material-icons</span> · glyph by ligature · OPSZ 24</div></div>
+              <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px">
+                <div style="text-align:center"><span class="material-icons" style="font-size:20px">devices</span><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">devices</div></div>
+                <div style="text-align:center"><span class="material-icons" style="font-size:20px">table_view</span><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">table_view</div></div>
+                <div style="text-align:center"><span class="material-icons" style="font-size:20px">summarize</span><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">summarize</div></div>
+                <div style="text-align:center"><span class="material-icons" style="font-size:20px">pageview</span><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">pageview</div></div>
+                <div style="text-align:center"><span class="material-icons" style="font-size:20px">dns</span><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">dns</div></div>
+                <div style="text-align:center"><span class="material-icons" style="font-size:20px">inventory</span><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">inventory</div></div>
+                <div style="text-align:center"><span class="material-icons" style="font-size:20px">web</span><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">web</div></div>
+                <div style="text-align:center"><span class="material-icons" style="font-size:20px">disc_full</span><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">disc_full</div></div>
+                <div style="text-align:center"><span class="material-icons" style="font-size:20px">remember_me</span><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">remember_me</div></div>
+                <div style="text-align:center"><span class="material-icons" style="font-size:20px">event_note</span><div style="font-size:10px;color:var(--p-text-muted-color);margin-top:4px">event_note</div></div>
+              </div>
+              <div style="font-size:12px;color:var(--p-text-muted-color);line-height:1.5;margin-top:auto">Two families only. No third icon set, no hand-drawn SVG, no emoji or dingbats. Icons are monochrome and take the surrounding text color; muted (surface-500) when decorative, primary when the row is a link.</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="buttons" style="display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px">
+          <h2 style="margin:0;font-size:20px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--frame-border-color)">Buttons</h2>
+          <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:16px">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px">
+              <button type="button" class="btn btn-primary">Apply</button>
+              <button type="button" class="btn btn-text">Cancel</button>
+              <button type="button" class="btn btn-text">Clear all Filters</button>
+              <button type="button" class="btn btn-outlined btn-icon"><i class="pi pi-refresh"></i></button>
+              <button type="button" class="btn btn-outlined"><i class="pi pi-filter"></i>Filters<span class="badge-count" style="background:var(--p-primary-600);color:#fff">3</span></button>
+              <button type="button" class="btn btn-primary"><i class="pi pi-download"></i>Export</button>
+              <button type="button" class="btn btn-outlined" style="border-color:var(--poor-color);color:var(--poor-color)">Delete</button>
+              <button type="button" class="btn btn-primary" disabled="disabled" style="opacity:.6;cursor:default">Save</button>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;border-top:1px solid var(--frame-border-color);padding-top:14px">
+              <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start"><span style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--p-text-muted-color)">Default</span><span style="display:inline-flex;align-items:center;height:32px;padding:0 .75rem;border-radius:var(--radius-sm);background:#0061a0;color:#fff;font-size:14px">Apply</span><span style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">primary-600</span></div>
+              <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start"><span style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--p-text-muted-color)">Hover</span><span style="display:inline-flex;align-items:center;height:32px;padding:0 .75rem;border-radius:var(--radius-sm);background:#005084;color:#fff;font-size:14px">Apply</span><span style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">primary-700</span></div>
+              <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start"><span style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--p-text-muted-color)">Active</span><span style="display:inline-flex;align-items:center;height:32px;padding:0 .75rem;border-radius:var(--radius-sm);background:#003f67;color:#fff;font-size:14px">Apply</span><span style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">primary-800</span></div>
+              <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-start"><span style="font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--p-text-muted-color)">Focus</span><span style="display:inline-flex;align-items:center;height:32px;padding:0 .75rem;border-radius:var(--radius-sm);background:#0061a0;color:#fff;font-size:14px;outline:2px solid var(--p-primary-300);outline-offset:2px">Apply</span><span style="font-size:10px;font-family:var(--font-mono);color:var(--p-text-muted-color)">2px primary-300 ring</span></div>
+            </div>
+            <div style="font-size:12px;color:var(--p-text-muted-color);line-height:1.55;border-top:1px solid var(--frame-border-color);padding-top:14px">One primary button (CTA) per view or dialog; everything else is outlined or text (actions alongside CTAs).&nbsp;Labels are imperative verbs in Title Case.
+            <br><br>CTA buttons are primary, while Secondary actions are text buttons.</div>
+          </div>
+        </section>
+
+        <section id="forms" style="display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px">
+          <h2 style="margin:0;font-size:20px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--frame-border-color)">Form Controls</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:14px">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)">Text, select, search</div>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <label class="fl">
+                  <input type="text" class="fl-field" value="Weekly UX Summary" placeholder=" ">
+                  <span class="fl-label">Report Name</span>
+                </label>
+                <span style="font-size:11px;color:var(--p-text-muted-color)">Shown in the Reports list and in the emailed subject line.</span>
+              </div>
+              <label class="fl">
+                <input type="text" class="fl-field" placeholder=" ">
+                <span class="fl-label">Report Description</span>
+              </label>
+              <label class="fl">
+                <select class="fl-field">
+                  <option>All Machines</option>
+                  <option>VDI Desktops</option>
+                  <option>RDSH Servers</option>
+                </select>
+                <span class="fl-label">Scope</span>
+              </label>
+              <div style="display:flex;flex-direction:column;gap:4px">
+                <label class="fl invalid">
+                  <input type="text" class="fl-field" value="admin@" placeholder=" ">
+                  <span class="fl-label">Recipient</span>
+                </label>
+                <span style="font-size:11px;color:var(--poor-color);display:flex;align-items:center;gap:5px"><i class="pi pi-exclamation-circle" style="font-size:11px"></i>Enter a valid email address</span>
+              </div>
+              <label class="fl has-icon">
+                <i class="pi pi-search fl-icon"></i>
+                <input type="text" class="fl-field" placeholder=" ">
+                <span class="fl-label">Search Machines, Users, Applications</span>
+              </label>
+              <div class="fl" style="align-self:flex-start">
+                <div class="daterange"><span>Jun 18, 2026 – Jun 25, 2026</span><span class="dr-cal" style="background-color: #CCCCCC00; color: var(--p-primary-500)"><i class="pi pi-calendar" style="color: var(--p-surface-950)"></i></span></div>
+                <span class="fl-label">Date Range</span>
+              </div>
+            </div>
+
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:16px">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)">Selection</div>
+              <div style="display:flex;flex-direction:column;gap:9px">
+                <label style="display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer"><span style="width:16px;height:16px;border-radius:var(--radius-sm);background:var(--p-primary-600);display:inline-flex;align-items:center;justify-content:center"><i class="pi pi-check" style="font-size:9px;color:#fff"></i></span>Include Idle Sessions</label>
+                <label style="display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer"><span style="width:16px;height:16px;border-radius:var(--radius-sm);border:1px solid var(--p-surface-400);background:var(--p-surface-0)"></span>Include Disconnected</label>
+                <label style="display:flex;align-items:center;gap:9px;font-size:14px;color:var(--p-text-muted-color)"><span style="width:16px;height:16px;border-radius:var(--radius-sm);border:1px solid var(--p-surface-300);background:var(--p-surface-100)"></span>Include Archived (disabled)</label>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:9px">
+                <label style="display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer"><span style="width:16px;height:16px;border-radius:50%;border:4px solid var(--p-primary-600);background:var(--p-surface-0)"></span>Machines</label>
+                <label style="display:flex;align-items:center;gap:9px;font-size:14px;cursor:pointer"><span style="width:16px;height:16px;border-radius:50%;border:1px solid var(--p-surface-400);background:var(--p-surface-0)"></span>Users</label>
+              </div>
+              <div style="display:flex;align-items:center;gap:10px">
+                <span style="width:34px;height:18px;border-radius:9999px;background:var(--p-primary-600);position:relative;display:inline-flex;align-items:center"><span style="width:14px;height:14px;border-radius:50%;background:#fff;position:absolute;right:2px"></span></span>
+                <span style="font-size:14px">Auto Refresh</span>
+                <span style="width:34px;height:18px;border-radius:9999px;background:var(--p-surface-300);position:relative;display:inline-flex;align-items:center;margin-left:12px"><span style="width:14px;height:14px;border-radius:50%;background:#fff;position:absolute;left:2px"></span></span>
+                <span style="font-size:14px;color:var(--p-text-muted-color)">Show Hidden Columns</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:7px">
+                <span style="font-size:12px;font-weight:600">GFP Filters</span>
+                <div style="display:flex;gap:8px;flex-wrap:wrap">
+                  <span style="display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px;border-radius:var(--radius-sm);border:1px solid var(--good-color);background:color-mix(in srgb,var(--good-color),transparent 90%);font-size:13px"><span style="width:8px;height:8px;border-radius:2px;background:var(--good-color)"></span>Show Good</span>
+                  <span style="display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px;border-radius:var(--radius-sm);border:1px solid var(--fair-color);background:color-mix(in srgb,var(--fair-color),transparent 90%);font-size:13px"><span style="width:8px;height:8px;border-radius:2px;background:var(--fair-color)"></span>Show Fair</span>
+                  <span style="display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 10px;border-radius:var(--radius-sm);border:1px solid var(--frame-border-color);background:transparent;font-size:13px;color:var(--p-text-muted-color)"><span style="width:8px;height:8px;border-radius:2px;background:var(--p-surface-400)"></span>Show Poor</span>
+                </div>
+              </div>
+              <div style="font-size:12px;color:var(--p-text-muted-color);line-height:1.55;margin-top:auto">Fields use the PrimeNG float label <span style="font-family:var(--font-mono)">variant="on"</span>: the label rests centered in the empty field at 14px, then rides up onto the top border at 11px / 600 on focus or when filled, tinted primary-600 while focused. Fields stay 32px tall with 0.5rem × 0.25rem padding and radius sm. No separate label row — helper text 11px muted sits below; error text 11px in poor-red with the border and label switched to match.</div>
+            </div>
+          </div>
+        </section>
+
+        <section id="nav" style="display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px">
+          <h2 style="margin:0;font-size:20px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--frame-border-color)">Navigation</h2>
+          <div style="border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);overflow:hidden">
+            <div class="hdr" style="height: 48px; background-color: var(--p-surface-950)">
+              <div class="hdr-left">
+                <button type="button" class="hdr-iconbtn"><i class="pi pi-bars"></i></button>
+                <div class="hdr-logo"><img src="_ds/liquidware-ui-c7956d41-e34a-420f-8120-85b5b1ba6388/assets/logo-primary-light.svg" alt="Liquidware"></div>
+                <span class="hdr-ver">6.5.1</span>
+              </div>
+              <div class="hdr-search"><div class="field"><i class="pi pi-search"></i><input type="text" placeholder="Search"></div></div>
+              <div class="hdr-right">
+                <button type="button" class="hdr-iconbtn"><i class="pi pi-clock"></i></button>
+                <button type="button" class="hdr-iconbtn"><i class="pi pi-star"></i></button>
+                <button type="button" class="hdr-iconbtn"><i class="pi pi-cog"></i></button>
+                <div class="avatar">AD</div>
+              </div>
+            </div>
+            <div style="display:flex;background:var(--p-content-background)">
+              <div style="width:250px;border-right:1px solid var(--frame-border-color);padding:.5rem">
+                <div class="nav-label">Dashboards</div>
+                <div class="nav-item active"><span class="material-icons">summarize</span>Overview<i class="pi pi-angle-right chev"></i></div>
+                <div class="nav-item"><span class="material-icons">dashboard_customize</span>Custom Dashboards</div>
+                <div class="nav-label">Environment</div>
+                <div class="nav-item"><span class="material-icons">devices</span>Individual Views</div>
+                <div class="nav-item"><span class="material-icons">table_view</span>Detailed Views</div>
+                <div class="nav-item"><i class="pi pi-file"></i>Reports<span class="kbd">R</span></div>
+                <div class="nav-item disabled"><span class="material-icons">pageview</span>Legacy Inspector</div>
+              </div>
+              <div style="flex:1">
+                <div class="crumb-row">
+                  <div class="crumbs">
+                    <a class="crumb-home"><i class="pi pi-home"></i></a>
+                    <span class="sep"><i class="pi pi-angle-right"></i></span>
+                    <a>Dashboards</a>
+                    <span class="sep"><i class="pi pi-angle-right"></i></span>
+                    <span class="cur"><span class="material-icons">summarize</span>Overview</span>
+                  </div>
+                  <div style="display:flex;gap:.5rem"><button type="button" class="btn btn-outlined btn-icon"><i class="pi pi-star"></i></button><button type="button" class="btn btn-outlined btn-icon"><i class="pi pi-refresh"></i></button></div>
+                </div>
+                <div class="tabbar">
+                  <div class="tab active">Summary</div>
+                  <div class="tab">CPU</div>
+                  <div class="tab">RAM</div>
+                  <div class="tab">Disk</div>
+                  <div class="tab">Network</div>
+                  <div class="tab">Login &amp; Logoff</div>
+                  <div class="tab">Events &amp; Alerts</div>
+                </div>
+                <div class="view-tabs" style="border-top:0">
+                  <div class="view-tab active"><span class="material-icons">devices</span>All Machines</div>
+                  <div class="view-tab"><i class="pi pi-user"></i>Finance Users</div>
+                  <div class="view-tab newtab"><i class="pi pi-plus"></i>New View</div>
+                </div>
+                <div style="padding:14px 16px;font-size:12px;color:var(--p-text-muted-color);line-height:1.55">
+                  Group labels are 13px / 700 in primary-600. Items are 14px with a 19px icon column and radius sm; hover fills surface-200, the active route fills <span style="font-family:var(--font-mono)">--highlight</span> with a primary-700 icon. Tabs mark active with a 2px primary-500 bottom border; view tabs read as folder tabs sitting on the card surface.
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="cards" style="display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px">
+          <h2 style="margin:0;font-size:20px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--frame-border-color)">Cards &amp; Widgets</h2>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem">
+            <div class="card ov-widget" style="border:1px solid var(--frame-border-color)">
+              <div class="ov-head">
+                <div class="ov-title link"><i class="pi pi-chart-pie"></i><span class="ov-title-text">User Experience</span></div>
+                <i class="pi pi-ellipsis-v ov-more"></i>
+              </div>
+              <div class="ov-body">
+                <div class="ov-donut-body">
+                  <div class="ov-donut">
+                    <div class="ov-donut-ring" style="background:conic-gradient(#22c55e 0 62%,#eab308 62% 84%,#ef4444 84% 100%)"></div>
+                    <div class="ov-donut-hole"><div class="ov-donut-pct">62%</div><div class="ov-donut-cap">Good</div></div>
+                  </div>
+                  <div class="ov-legend" style="width: 145px; height: 87px">
+                    <div class="ov-legrow on" style="color:var(--good-color)"><span class="ov-leglabel">Good</span><span class="ov-legval" style="color: var(--p-surface-800)">796</span></div>
+                    <div class="ov-legrow" style="color:var(--fair-color)"><span class="ov-leglabel">Fair</span><span class="ov-legval" style="color: var(--p-surface-800)">282</span></div>
+                    <div class="ov-legrow" style="color:var(--poor-color)"><span class="ov-leglabel">Poor</span><span class="ov-legval" style="color: var(--p-surface-800)">206</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="ov-footer"><span class="ov-foot-l">Machines</span><span style="font-weight:600">1,284</span></div>
+            </div>
+
+            <div class="card ov-widget" style="border:1px solid var(--frame-border-color)">
+              <div class="ov-head">
+                <div class="ov-title"><span class="material-icons">memory</span><span class="ov-title-text">CPU Rating</span></div>
+                <i class="pi pi-ellipsis-v ov-more"></i>
+              </div>
+              <div class="ov-body">
+                <div class="ov-bar-body" style="width: 303px; height: 197px">
+                  <div class="ov-bars">
+                    <div class="ov-bar-col"><div class="ov-bar-track"><div class="ov-bar-fill" style="height:78%;background:var(--good-chart-color)"><span class="ov-bar-cap" style="left: 9px; top: 40px; position: absolute; color: var(--p-surface-800)">78</span></div></div></div>
+                    <div class="ov-bar-col"><div class="ov-bar-track"><div class="ov-bar-fill" style="height:46%;background:var(--fair-chart-color)"><span class="ov-bar-cap" style="left: 9px; top: 21px; position: absolute; color: var(--p-surface-800)">46</span></div></div></div>
+                    <div class="ov-bar-col"><div class="ov-bar-track"><div class="ov-bar-fill" style="height:22%;background:var(--poor-chart-color)"><span class="ov-bar-cap" style="left: 9px; top: 6px; position: absolute; color: var(--p-surface-800)">22</span></div></div></div>
+                  </div>
+                  <div class="ov-rightcol">
+                    
+                    <span class="ov-dd" style="width: 141px; height: 24px">Last 24 Hours<i class="pi pi-angle-down"></i></span><div style="font-size:13px;color:var(--p-text-muted-color);line-height:1.5">Chart fills use the brighter GFP 500 steps; axis and captions stay neutral.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="ov-footer"><span class="ov-foot-l">Sampled</span><span style="font-weight:600">5-minute interval</span></div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:1rem">
+              <div class="card observed" style="border:1px solid var(--frame-border-color)">
+                <span class="observed-label"><i class="pi pi-desktop"></i>Machines Observed</span>
+                <span class="observed-val">1,284 <span class="sep">/</span> 1,400</span>
+              </div>
+              <div class="card observed" style="border:1px solid var(--frame-border-color)">
+                <span class="observed-label"><i class="pi pi-users"></i>Users Observed</span>
+                <span class="observed-val">973 <span class="sep">/</span> 1,050</span>
+              </div>
+              <div class="card ov-widget" style="border:1px solid var(--frame-border-color);min-height:0;flex:1">
+                <div class="ov-head"><div class="ov-title"><i class="pi pi-info-circle"></i><span class="ov-title-text">Widget Anatomy</span></div><i class="pi pi-ellipsis-v ov-more"></i></div>
+                <div style="font-size:12px;color:var(--p-text-muted-color);line-height:1.55;padding-top:8px">Title row (14px / 500 + muted icon, kebab at right) · body centred vertically · optional footer separated by a 1px hairline. Drill-down titles render in link blue. Canonical size 350 × 245px.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="tables" style="display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px">
+          <h2 style="margin:0;font-size:20px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--frame-border-color)">Data Tables</h2>
+          <div style="border:1px solid var(--frame-border-color);border-radius:var(--radius-sm);overflow:hidden;background:var(--p-card-background)">
+            <table class="dv-table">
+              <thead>
+                <tr>
+                  <th>Machine <i class="pi pi-sort-alt"></i></th>
+                  <th>User</th>
+                  <th class="ctr">UX</th>
+                  <th class="rgt">CPU %</th>
+                  <th class="rgt">RAM %</th>
+                  <th class="rgt">Disk Queue</th>
+                  <th class="rgt">Login (s)</th>
+                  <th>Last Seen</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>DESKTOP-4F81QA</td><td>a.mercer</td>
+                  <td class="dv-cell ctr"><span class="dv-grade" style="background:#01DF01;color:#000">A-</span></td>
+                  <td class="dv-cell rgt">12.4</td><td class="dv-cell rgt">48.1</td><td class="dv-cell rgt">0.4</td><td class="dv-cell rgt">18.2</td><td>2 min ago</td>
+                </tr>
+                <tr>
+                  <td>DESKTOP-7KQ2LM</td><td>j.okafor</td>
+                  <td class="dv-cell ctr"><span class="dv-grade" style="background:#FFFF99;color:#000">B+</span></td>
+                  <td class="dv-cell rgt" style="background:#FFFF99;color:#000">64.8</td><td class="dv-cell rgt">52.7</td><td class="dv-cell rgt">1.1</td><td class="dv-cell rgt" style="background:#FFCC66;color:#000">41.9</td><td>4 min ago</td>
+                </tr>
+                <tr>
+                  <td>RDSH-PROD-02</td><td>s.varga</td>
+                  <td class="dv-cell ctr"><span class="dv-grade" style="background:#ff6666;color:#fff">F</span></td>
+                  <td class="dv-cell rgt" style="background:#ff6666;color:#fff">96.2</td><td class="dv-cell rgt" style="background:#FFCC66;color:#000">88.4</td><td class="dv-cell rgt" style="background:#ff6666;color:#fff">7.8</td><td class="dv-cell rgt" style="background:#ff6666;color:#fff">112.5</td><td>1 min ago</td>
+                </tr>
+                <tr>
+                  <td>VDI-FIN-118</td><td>l.dupont</td>
+                  <td class="dv-cell ctr"><span class="dv-grade" style="background:#00d000;color:#000">A+</span></td>
+                  <td class="dv-cell rgt">8.1</td><td class="dv-cell rgt">31.6</td><td class="dv-cell rgt">0.2</td><td class="dv-cell rgt">11.4</td><td>3 min ago</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="dv-foot">
+              <span style="color:var(--p-text-muted-color)">Showing 1–4 of 1,284</span>
+              <div class="dv-pager">
+                <i class="pi pi-angle-left"></i>
+                <span class="dv-page" style="background:var(--p-primary-600);color:#fff">1</span>
+                <span class="dv-page">2</span>
+                <span class="dv-page">3</span>
+                <i class="pi pi-angle-right"></i>
+                <span class="dv-pagesize">50 Rows<i class="pi pi-angle-down"></i></span>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--p-text-muted-color);line-height:1.55">12px cells, tabular numerals, sticky headers at 700 weight with a 2px bottom rule. Numeric columns right-align; grade chips centre. Row hover uses <span style="font-family:var(--font-mono)">--highlight</span> at 50%, and never overrides a heatmap cell. Shade only the cells that carry severity — never whole rows.</div>
+        </section>
+
+        <section id="feedback" style="display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px">
+          <h2 style="margin:0;font-size:20px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--frame-border-color)">Status &amp; Feedback</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)">Badges &amp; status</div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+                <span style="display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:var(--radius-sm);background:color-mix(in srgb,var(--good-color),transparent 88%);color:var(--good-color);font-size:12px;font-weight:600"><span style="width:6px;height:6px;border-radius:50%;background:currentColor"></span>Good</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:var(--radius-sm);background:color-mix(in srgb,var(--fair-color),transparent 88%);color:var(--fair-color);font-size:12px;font-weight:600"><span style="width:6px;height:6px;border-radius:50%;background:currentColor"></span>Fair</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:var(--radius-sm);background:color-mix(in srgb,var(--poor-color),transparent 88%);color:var(--poor-color);font-size:12px;font-weight:600"><span style="width:6px;height:6px;border-radius:50%;background:currentColor"></span>Poor</span>
+                <span style="display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:var(--radius-sm);background:var(--p-surface-200);color:var(--p-surface-700);font-size:12px;font-weight:600">Unrated</span>
+                <span style="display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:9999px;background:var(--p-primary-600);color:#fff;font-size:11px;font-weight:700">12</span>
+              </div>
+              <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color);margin-top:4px">Inline messages</div>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:var(--radius-sm);border:1px solid var(--p-primary-200);background:var(--p-primary-50);font-size:13px"><i class="pi pi-info-circle" style="color:var(--p-primary-600)"></i><span>Data is delayed by up to 5 minutes while the collector catches up.</span></div>
+                <div style="display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:var(--radius-sm);border:1px solid color-mix(in srgb,var(--good-color),transparent 60%);background:color-mix(in srgb,var(--good-color),transparent 92%);font-size:13px"><i class="pi pi-check-circle" style="color:var(--good-color)"></i><span>Data dictionary generation completed.</span></div>
+                <div style="display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:var(--radius-sm);border:1px solid color-mix(in srgb,var(--fair-color),transparent 60%);background:color-mix(in srgb,var(--fair-color),transparent 92%);font-size:13px"><i class="pi pi-exclamation-triangle" style="color:var(--fair-color)"></i><span>3 collectors have not reported in the selected range.</span></div>
+                <div style="display:flex;align-items:center;gap:9px;padding:9px 12px;border-radius:var(--radius-sm);border:1px solid color-mix(in srgb,var(--poor-color),transparent 60%);background:color-mix(in srgb,var(--poor-color),transparent 92%);font-size:13px"><i class="pi pi-times-circle" style="color:var(--poor-color)"></i><span>An error has occurred. Please undo your last change and try again.</span></div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:1rem">
+              <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+                <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)">Loading</div>
+                <div style="display:flex;align-items:center;gap:10px;font-size:13px;color:var(--p-text-muted-color)"><i class="pi pi-spin pi-spinner" style="color:var(--p-primary-600)"></i>Retrieving data…</div>
+                <div style="height:4px;border-radius:2px;background:var(--p-surface-200);overflow:hidden"><div style="height:100%;width:38%;background:var(--p-primary-600);border-radius:2px"></div></div>
+                <div style="display:flex;flex-direction:column;gap:6px">
+                  <div style="height:10px;border-radius:3px;background:var(--p-surface-200);width:70%"></div>
+                  <div style="height:10px;border-radius:3px;background:var(--p-surface-200);width:90%"></div>
+                  <div style="height:10px;border-radius:3px;background:var(--p-surface-200);width:55%"></div>
+                </div>
+                <div style="font-size:12px;color:var(--p-text-muted-color);line-height:1.5">Progress copy is sentence case, present-progressive, ellipsis-terminated. Skeletons are flat surface-200 blocks — no shimmer.</div>
+              </div>
+              <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:24px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;flex:1;justify-content:center">
+                <span class="material-icons" style="font-size:40px;color:var(--p-surface-300)">table_view</span>
+                <div style="font-size:17px;font-weight:500">No data available</div>
+                <div style="font-size:13px;color:var(--p-text-muted-color);max-width:340px;line-height:1.5">No machines reported in the selected date range. Widen the range or clear your filters.</div>
+                <button type="button" class="btn btn-outlined" style="margin-top:4px">Clear all Filters</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="overlays" style="display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px">
+          <h2 style="margin:0;font-size:20px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--frame-border-color)">Dialogs &amp; Overlays</h2>
+
+          <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:1rem;align-items:start">
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:center;justify-content:space-between">
+                <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)">Standard dialog</div>
+                <div style="display:flex;gap:8px">
+                  <button type="button" class="btn btn-outlined" onClick="{{ openForm }}">Open Form Dialog</button>
+                  <button type="button" class="btn btn-outlined" onClick="{{ openConfirm }}" style="border-color:var(--poor-color);color:var(--poor-color)">Open Confirm</button>
+                </div>
+              </div>
+              <div style="background:var(--p-surface-0);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);box-shadow:0 4px 16px rgba(0,0,0,.18);overflow:hidden;max-width:520px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 12px 4px 16px">
+                  <div style="font-size:16px;font-weight:500">Schedule Report</div>
+                  <button type="button" style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--p-surface-500);cursor:pointer" style-hover="background:var(--p-button-text-secondary-hover-background)"><i class="pi pi-times" style="font-size:12px"></i></button>
+                </div>
+                <div style="padding:16px;display:flex;flex-direction:column;gap:12px">
+                  <div style="font-size:13px;color:var(--p-text-muted-color);line-height:1.5">Reports run against the saved view and are delivered as PDF.</div>
+                  <label class="fl">
+                    <select class="fl-field"><option>Weekly, Monday 06:00</option><option>Daily, 06:00</option></select>
+                    <span class="fl-label">Frequency</span>
+                  </label>
+                </div>
+                <div style="display:flex;justify-content:flex-end;gap:8px;padding:8px 16px 16px">
+                  <button type="button" class="btn btn-text">Cancel</button>
+                  <button type="button" class="btn btn-primary">Schedule Report</button>
+                </div>
+              </div>
+              <div style="font-size:12px;color:var(--p-text-muted-color);line-height:1.55">Radius lg, 1px frame border, overlay shadow, scrim <span style="font-family:var(--font-mono)">rgba(0,0,0,.4)</span>, 250ms fade. Header 16px / 500 with a 24px round close button (no divider rule under the title); footer right-aligned on the plain dialog surface — no divider rule, no tinted bar — with Cancel then the single primary verb — the verb repeats the dialog title. Widths: 420px confirm · 520px standard · 720px form · 90vw max.</div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:1rem">
+              <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:12px">
+                <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)">Context menu &amp; tooltip</div>
+                <div style="display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap">
+                  <div style="min-width:180px;padding:6px;background:var(--frost-bg);border:var(--frost-border);border-radius:var(--radius-md);backdrop-filter:var(--frost-blur);-webkit-backdrop-filter:var(--frost-blur);box-shadow:0 4px 16px rgba(0,0,0,.18)">
+                    <div class="menu-item"><i class="pi pi-external-link"></i>Open in New View</div>
+                    <div class="menu-item"><i class="pi pi-star"></i>Add to Starred</div>
+                    <div class="menu-item"><i class="pi pi-download"></i>Export as CSV</div>
+                    <div style="height:1px;background:var(--frame-border-color);margin:4px 6px"></div>
+                    <div class="menu-item" style="color:var(--poor-color)"><i class="pi pi-trash" style="color:var(--poor-color)"></i>Remove Widget</div>
+                  </div>
+                  <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start">
+                    <span style="display:inline-block;padding:5px 9px;border-radius:var(--radius-sm);background:var(--p-surface-800);color:#fff;font-size:12px;line-height:1.4;max-width:220px">Average login duration across all sessions in range</span>
+                    <span style="font-size:11px;color:var(--p-text-muted-color);font-family:var(--font-mono)">tooltip · surface-800 · 12px · 150ms</span>
+                  </div>
+                </div>
+              </div>
+              <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+                <div style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--p-text-muted-color)">Toast</div>
+                <div style="display:flex;align-items:flex-start;gap:10px;padding:11px 13px;border-radius:var(--radius-md);background:var(--frost-bg);border:var(--frost-border);backdrop-filter:var(--frost-blur);-webkit-backdrop-filter:var(--frost-blur);box-shadow:0 4px 16px rgba(0,0,0,.18);max-width:340px">
+                  <i class="pi pi-check-circle" style="color:var(--good-color);margin-top:2px"></i>
+                  <div style="flex:1"><div style="font-size:13px;font-weight:600">View Saved</div><div style="font-size:12px;color:var(--p-text-muted-color);margin-top:2px">Finance Users is now available in Individual Views.</div></div>
+                  <i class="pi pi-times" style="font-size:11px;color:var(--p-surface-500);cursor:pointer"></i>
+                </div>
+                <div style="font-size:12px;color:var(--p-text-muted-color);line-height:1.5">Top-right, stacks downward, auto-dismiss at 5s. Frost surface with a GFP status icon. Never used for validation errors — those stay inline.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section id="copy" style="display:flex;flex-direction:column;gap:14px;scroll-margin-top:20px">
+          <h2 style="margin:0;font-size:20px;font-weight:600;padding-bottom:8px;border-bottom:1px solid var(--frame-border-color)">Voice &amp; Copy</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--good-color)"><i class="pi pi-check"></i>Do</div>
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.5">
+                <div>Title Case every label: <strong style="font-weight:600">Detailed Views</strong>, <strong style="font-weight:600">Auto Refresh</strong>, <strong style="font-weight:600">Clear all Filters</strong>.</div>
+                <div>Imperative verbs on buttons: Apply · Cancel · Save · Run · Modify · Rename · Refresh · Share · Sign In.</div>
+                <div>Use the GFP vocabulary exactly: Good, Fair, Poor. Toggles read “Show Good”.</div>
+                <div>Progress in sentence case with an ellipsis: “Generating data dictionary…”, “Finalizing…”.</div>
+                <div>Blunt errors: “Incorrect Username or Password”, “No data available”.</div>
+                <div>Acronyms are fine — UX, CPU, RAM, GFP, VDI, RDSH. The audience is technical.</div>
+              </div>
+            </div>
+            <div style="background:var(--p-card-background);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);padding:18px 20px;display:flex;flex-direction:column;gap:10px">
+              <div style="display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--poor-color)"><i class="pi pi-times"></i>Don't</div>
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:13px;line-height:1.5">
+                <div>No emoji, anywhere, ever.</div>
+                <div>No second person or personality: not “Let's get your data!” — the product addresses the data, not the user.</div>
+                <div>No apology theatrics: not “Oops! Something went wrong.”</div>
+                <div>No marketing adjectives — “powerful”, “seamless”, “effortless”.</div>
+                <div>No sentence-case UI labels, no ALL CAPS buttons.</div>
+                <div>No decorative use of green, yellow, or red — those hues mean GFP.</div>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:12px;color:var(--p-text-muted-color);line-height:1.5">Trademark and footer line: Stratusphere™ UX · Copyright © 2010-2026 Liquidware Labs, Inc.</div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <sc-if value="{{ dialog }}" hint-placeholder-val="{{ false }}">
+    <div style="position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;animation:lwlFadeIn .25s ease-in-out" onClick="{{ closeDialog }}">
+      <sc-if value="{{ isConfirm }}" hint-placeholder-val="{{ false }}">
+        <div style="width:420px;max-width:90vw;background:var(--p-surface-0);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);box-shadow:0 4px 16px rgba(0,0,0,.28);overflow:hidden" onClick="{{ stop }}">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 12px 4px 16px">
+            <div style="font-size:16px;font-weight:500;display:flex;align-items:center;gap:8px"><i class="pi pi-exclamation-triangle" style="color:var(--poor-color)"></i>Remove View</div>
+            <button type="button" onClick="{{ closeDialog }}" style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--p-surface-500);cursor:pointer" style-hover="background:var(--p-button-text-secondary-hover-background)"><i class="pi pi-times" style="font-size:12px"></i></button>
+          </div>
+          <div style="padding:16px;font-size:13px;line-height:1.55;color:var(--p-text-color)">Remove “Finance Users”? Saved filters and column layout for this view will be deleted. This cannot be undone.</div>
+          <div style="display:flex;justify-content:flex-end;gap:8px;padding:8px 16px 16px">
+            <button type="button" class="btn btn-text" onClick="{{ closeDialog }}">Cancel</button>
+            <button type="button" class="btn" style="background:var(--poor-color);border-color:var(--poor-color);color:#fff" onClick="{{ closeDialog }}">Remove View</button>
+          </div>
+        </div>
+      </sc-if>
+      <sc-if value="{{ isForm }}" hint-placeholder-val="{{ false }}">
+        <div style="width:720px;max-width:90vw;background:var(--p-surface-0);border:1px solid var(--frame-border-color);border-radius:var(--radius-lg);box-shadow:0 4px 16px rgba(0,0,0,.28);overflow:hidden" onClick="{{ stop }}">
+          <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 12px 4px 16px">
+            <div style="font-size:16px;font-weight:500">Create Detailed View</div>
+            <button type="button" onClick="{{ closeDialog }}" style="display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:transparent;color:var(--p-surface-500);cursor:pointer" style-hover="background:var(--p-button-text-secondary-hover-background)"><i class="pi pi-times" style="font-size:12px"></i></button>
+          </div>
+          <div style="padding:20px 16px 16px;display:grid;grid-template-columns:1fr 1fr;gap:18px 14px">
+            <label class="fl"><input type="text" class="fl-field" value="Finance Users" placeholder=" "><span class="fl-label">View Name</span></label>
+            <label class="fl"><select class="fl-field"><option>Users</option><option>Machines</option><option>Applications</option></select><span class="fl-label">Entity</span></label>
+            <div class="fl"><div class="daterange"><span>Last 7 Days</span><span class="dr-cal"><i class="pi pi-calendar"></i></span></div><span class="fl-label">Date Range</span></div>
+            <label class="fl"><select class="fl-field"><option>Finance</option><option>All Groups</option></select><span class="fl-label">Group</span></label>
+            <div style="grid-column:1 / -1;display:flex;flex-direction:column;gap:8px;border-top:1px solid var(--frame-border-color);padding-top:12px">
+              <span style="font-size:12px;font-weight:600">Include Ratings</span>
+              <div style="display:flex;gap:16px">
+                <label style="display:flex;align-items:center;gap:8px;font-size:14px"><span style="width:16px;height:16px;border-radius:var(--radius-sm);background:var(--p-primary-600);display:inline-flex;align-items:center;justify-content:center"><i class="pi pi-check" style="font-size:9px;color:#fff"></i></span>Show Good</label>
+                <label style="display:flex;align-items:center;gap:8px;font-size:14px"><span style="width:16px;height:16px;border-radius:var(--radius-sm);background:var(--p-primary-600);display:inline-flex;align-items:center;justify-content:center"><i class="pi pi-check" style="font-size:9px;color:#fff"></i></span>Show Fair</label>
+                <label style="display:flex;align-items:center;gap:8px;font-size:14px"><span style="width:16px;height:16px;border-radius:var(--radius-sm);border:1px solid var(--p-surface-400);background:var(--p-surface-0)"></span>Show Poor</label>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 16px 16px">
+            <span style="font-size:12px;color:var(--p-text-muted-color)">Views are visible to your group.</span>
+            <div style="display:flex;gap:8px">
+              <button type="button" class="btn btn-text" onClick="{{ closeDialog }}">Cancel</button>
+              <button type="button" class="btn btn-primary" onClick="{{ closeDialog }}">Create View</button>
+            </div>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;scheme&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;light&quot;,&quot;dark&quot;],&quot;default&quot;:&quot;light&quot;,&quot;tsType&quot;:&quot;'light'|'dark'&quot;,&quot;section&quot;:&quot;Theme&quot;},&quot;primaryColor&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;default&quot;:&quot;#0061a0&quot;,&quot;options&quot;:[&quot;#0061a0&quot;,&quot;#0072bc&quot;,&quot;#005084&quot;,&quot;#03a9f4&quot;],&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Theme&quot;},&quot;rootFontSize&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:14,&quot;min&quot;:12,&quot;max&quot;:16,&quot;step&quot;:1,&quot;unit&quot;:&quot;px&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Theme&quot;}}">
+class Component extends DCLogic {
+  state = { scheme: null, dialog: null };
+
+  get scheme() { return this.state.scheme ?? this.props.scheme ?? 'light'; }
+
+  applyChrome() {
+    const root = document.documentElement;
+    root.classList.toggle('dark', this.scheme === 'dark');
+    root.style.fontSize = (this.props.rootFontSize ?? 14) + 'px';
+    const c = this.props.primaryColor;
+    if (c) {
+      root.style.setProperty('--p-primary-600', c);
+      root.style.setProperty('--p-primary-500', c);
+    } else {
+      root.style.removeProperty('--p-primary-600');
+      root.style.removeProperty('--p-primary-500');
+    }
+  }
+
+  componentDidMount() { this.applyChrome(); }
+  componentDidUpdate() { this.applyChrome(); }
+
+  renderVals() {
+    return {
+      dialog: this.state.dialog,
+      isConfirm: this.state.dialog === 'confirm',
+      isForm: this.state.dialog === 'form',
+      openConfirm: () => this.setState({ dialog: 'confirm' }),
+      openForm: () => this.setState({ dialog: 'form' }),
+      closeDialog: () => this.setState({ dialog: null }),
+      stop: (e) => e.stopPropagation(),
+      toggleScheme: () => this.setState({ scheme: this.scheme === 'dark' ? 'light' : 'dark' })
+    };
+  }
+}
+</script>
+</body>
+</html>

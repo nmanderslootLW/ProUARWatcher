@@ -27,48 +27,64 @@ func (m *multi) Set(v string) error { *m = append(*m, v); return nil }
 
 // cmdRecommend reads collected files and writes recommendation.json, report.html and the Console configuration.
 // It only reads files: no service, no elevation, no network.
-func cmdRecommend(args []string) error {
-	fs := flag.NewFlagSet("recommend", flag.ExitOnError)
-	name := fs.String("name", "", "name of the proposal; the configuration is called ARWatcher-<name>")
-	out := fs.String("out", ".", "folder for the output files")
+// analysis holds what recommend and view both take.
+type analysis struct {
+	name, out string
+	inputs    []string
+	k         *knowledge.Set
+	excl      multi
+	session0  bool
+}
+
+func parseAnalysis(cmd string, args []string) (*analysis, error) {
+	a := &analysis{}
+	fs := flag.NewFlagSet(cmd, flag.ExitOnError)
+	fs.StringVar(&a.name, "name", "", "name of the proposal; the configuration is called ARWatcher-<name>")
+	fs.StringVar(&a.out, "out", ".", "folder for the output files")
 	kpath := fs.String("knowledge", "", "rules-knowledge.json (default: rules-knowledge.json, else rules-knowledge.example.json, next to the exe or here)")
-	var excl multi
-	fs.Var(&excl, "exclude", "path prefix to leave out, for example a test tool's folder (repeatable)")
-	session0 := fs.Bool("include-session0", false, "keep starts by the system and services")
-	// Flags may come after the inputs.
-	var inputs []string
-	rest := args
+	fs.Var(&a.excl, "exclude", "path prefix to leave out, for example a test tool's folder (repeatable)")
+	fs.BoolVar(&a.session0, "include-session0", false, "keep starts by the system and services")
+	rest := args // flags may come after the inputs
 	for len(rest) > 0 {
 		fs.Parse(rest)
 		rest = fs.Args()
 		if len(rest) > 0 {
-			inputs = append(inputs, rest[0])
+			a.inputs = append(a.inputs, rest[0])
 			rest = rest[1:]
 		}
 	}
-	if len(inputs) == 0 || *name == "" {
-		return errors.New("usage: arwatcher recommend <files or folders...> --name <Name> [--out DIR] [--knowledge FILE] [--exclude PREFIX]")
+	if len(a.inputs) == 0 || a.name == "" {
+		return nil, fmt.Errorf("usage: arwatcher %s <files or folders...> --name <Name> [--out DIR] [--knowledge FILE] [--exclude PREFIX]", cmd)
 	}
-	if !regexp.MustCompile(`^[A-Za-z0-9._-]{1,40}$`).MatchString(*name) {
-		return errors.New("--name: letters, digits, . _ - only (it becomes part of a file name)")
+	if !regexp.MustCompile(`^[A-Za-z0-9._-]{1,40}$`).MatchString(a.name) {
+		return nil, errors.New("--name: letters, digits, . _ - only (it becomes part of a file name)")
 	}
 	kp := *kpath
 	if kp == "" {
 		kp = findKnowledge()
 	}
-	k := &knowledge.Set{}
-	if kp != "" {
-		var err error
-		if k, err = knowledge.Load(kp); err != nil {
-			return err
-		}
-		fmt.Printf("knowledge %s (%s): %s\n", k.Version, strings.Join(k.Files, ", "), k.Counts())
-		if u := k.Unreviewed(); len(u) > 0 {
-			fmt.Printf("  %d internal entries not yet reviewed: rules resting on them are marked Internal\n", len(u))
-		}
-	} else {
+	a.k = &knowledge.Set{}
+	if kp == "" {
 		fmt.Println("no knowledge file found: only the built-in order of preference is used")
+		return a, nil
 	}
+	var err error
+	if a.k, err = knowledge.Load(kp); err != nil {
+		return nil, err
+	}
+	fmt.Printf("knowledge %s (%s): %s\n", a.k.Version, strings.Join(a.k.Files, ", "), a.k.Counts())
+	if u := a.k.Unreviewed(); len(u) > 0 {
+		fmt.Printf("  %d internal entries not yet reviewed: rules resting on them are marked Internal\n", len(u))
+	}
+	return a, nil
+}
+
+func cmdRecommend(args []string) error {
+	a, err := parseAnalysis("recommend", args)
+	if err != nil {
+		return err
+	}
+	name, out, inputs, k, excl, session0 := &a.name, &a.out, a.inputs, a.k, a.excl, &a.session0
 	now := time.Now()
 	r, err := recommend.Run(inputs, k, recommend.Options{Name: *name, Exclude: excl, IncludeSession: *session0,
 		Tool: version.Name, Version: version.Version, Now: now})

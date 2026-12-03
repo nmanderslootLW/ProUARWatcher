@@ -1,0 +1,96 @@
+<!doctype html>
+<!-- @dsCard group="UI Kit — Stratusphere Ux" name="Stratusphere UX console" subtitle="Overview dashboard — full app shell, GFP widgets, login (logout)" viewport="1280x620" -->
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Stratusphere UX — UI Kit</title>
+  <link rel="stylesheet" href="https://unpkg.com/primeicons@7.0.0/primeicons.css" />
+  <link rel="stylesheet" href="../../fonts/material-icons.css" />
+  <link rel="stylesheet" href="kit.css" />
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel" src="data.jsx"></script>
+  <script type="text/babel" src="LoginScreen.jsx"></script>
+  <script type="text/babel" src="Shell.jsx"></script>
+  <script type="text/babel" src="Widgets.jsx"></script>
+  <script type="text/babel" src="Overview.jsx"></script>
+  <script type="text/babel" src="IndividualViews.jsx"></script>
+  <script type="text/babel" src="DetailedViews.jsx"></script>
+
+  <script type="text/babel" data-presets="react">
+    const { useState, useEffect } = React;
+
+    // nav key -> page meta (breadcrumb trail items carry their own icon)
+    const PAGES = {
+      overview: { trail: [
+        { label: 'Dashboards', icon: 'pi pi-database' },
+        { label: 'Overview', icon: 'pi pi-chart-line' },
+        { label: 'Summary', icon: 'pi pi-globe' },
+      ]},
+      custom: { trail: [{ label: 'Dashboards', icon: 'pi pi-database' }, { label: 'Custom Dashboards', icon: 'pi pi-objects-column' }], title: 'Custom Dashboards', icon: 'pi pi-objects-column' },
+      individual: { trail: [{ label: 'Environment' }, { label: 'Individual Views', mi: 'devices' }] },
+      detailed: { trail: [{ label: 'Environment' }, { label: 'Detailed Views', mi: 'table_view' }] },
+      reports: { trail: [{ label: 'Environment' }, { label: 'Reports', mi: 'summarize' }], title: 'Reports', mi: 'summarize' },
+      'legacy-search': { trail: [{ label: 'Legacy Search', mi: 'pageview' }], title: 'Legacy Search', mi: 'pageview' },
+      'legacy-spot': { trail: [{ label: 'Legacy Spot Checks', icon: 'pi pi-check-circle' }], title: 'Legacy Spot Checks', icon: 'pi pi-check-circle' },
+      'legacy-inspector': { trail: [{ label: 'Legacy Advanced Inspector', icon: 'pi pi-table' }], title: 'Legacy Advanced Inspector', icon: 'pi pi-table' },
+      status: { trail: [{ label: 'Administration' }, { label: 'Status', icon: 'pi pi-chart-bar' }], title: 'Status', icon: 'pi pi-chart-bar' },
+      inventory: { trail: [{ label: 'Administration' }, { label: 'Inventory', icon: 'pi pi-receipt' }], title: 'Inventory', icon: 'pi pi-receipt' },
+      recent: { trail: [{ label: 'Recent', icon: 'pi pi-clock' }], title: 'Recent', icon: 'pi pi-clock' },
+      starred: { trail: [{ label: 'Starred', icon: 'pi pi-star' }], title: 'Starred', icon: 'pi pi-star' },
+    };
+
+    function App() {
+      // Lands on the dashboard (the product's representative view); the login
+      // screen is fully built and reachable via the avatar menu → Logout.
+      const [user, setUser] = useState({ user: 'gjohnson' });
+      const [active, setActive] = useState('overview');
+      const [navPinned, setNavPinned] = useState(true);
+      const [dark, setDark] = useState(false);
+
+      useEffect(() => {
+        document.documentElement.classList.toggle('dark', dark);
+      }, [dark]);
+
+      if (!user) return <LoginScreen onLogin={setUser} />;
+
+      const page = PAGES[active] || { trail: ['Overview'] };
+
+      return (
+        <div className="app-frame">
+          <AppHeader
+            user={user}
+            navPinned={navPinned}
+            onToggleNav={() => setNavPinned((p) => !p)}
+            dark={dark}
+            onToggleDark={() => setDark((d) => !d)}
+            onLogout={() => { setUser(null); setActive('overview'); }}
+          />
+          <div className="body">
+            <SideNav active={active} onSelect={setActive} collapsed={!navPinned} />
+            <div className="content-wrap">
+              <div className="crumb-row">
+                <Breadcrumbs trail={page.trail} />
+              </div>
+              <div className="content">
+                {active === 'overview' ? <Overview />
+                  : active === 'individual' ? <IndividualViews />
+                  : active === 'detailed' ? <DetailedViews />
+                  : <Stub title={page.title} icon={page.icon} mi={page.mi} />}
+              </div>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+  </script>
+</body>
+</html>

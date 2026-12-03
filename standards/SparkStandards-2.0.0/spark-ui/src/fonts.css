@@ -1,0 +1,81 @@
+/* ============================================================================
+   The system's fonts, vendored: Inter var, and Material Symbols Rounded.
+   ============================================================================
+
+   Never a CDN. Every Spark desktop tool runs inside a WebView2 serving
+   `default-src 'self'`, so an external font reference does not fail loudly —
+   it simply never arrives, and the application renders in the fallback face
+   while nothing in the console says why.
+
+   Both faces ship: the baseline specifies Inter as the single family for
+   everything, and an application that vendors only the roman gets a
+   synthesised oblique the moment anything is italicised.
+
+   Paths are relative to this file, so a bundler that follows `url()` from the
+   importing stylesheet resolves them without configuration. An application
+   that copies the fonts to its own asset root instead should restate these
+   two rules rather than importing this file.
+   ============================================================================ */
+
+@font-face {
+  font-family: 'Inter var';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/Inter-roman-var.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Inter var';
+  font-style: italic;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../fonts/Inter-italic-var.woff2') format('woff2');
+}
+
+/* ============================================================================
+   Material Symbols Rounded, vendored.
+   ============================================================================
+
+   The second of the system's two icon fonts, and the one that has to ship
+   here. PrimeIcons arrives as an npm peer dependency, so a project gets it by
+   installing; Material Symbols has no such package in this stack, and the
+   baseline bundles the woff2 for exactly that reason.
+
+   `lint/adherence.oxlintrc.json` allows three families and no others — Inter
+   var, Material Symbols Rounded, primeicons. A project that can only load two
+   of them either goes outside the system or reaches for a CDN, and the CDN
+   fails silently under WebView2's `default-src 'self'` exactly as described
+   above.
+
+   The class is named `.material-icons` rather than `.material-symbols-*`
+   because that is the selector the product, the UI kit and the style guide all
+   use. Glyphs are ligatures: <span class="material-icons">table_view</span>.
+   ============================================================================ */
+
+@font-face {
+  font-family: 'Material Symbols Rounded';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/material-symbols-rounded.woff2') format('woff2');
+}
+
+.material-icons {
+  display: inline-block;
+  font-family: 'Material Symbols Rounded';
+  font-style: normal;
+  font-weight: normal;
+  /* 1.35714286em against the 14px root is the 19px nav icon; the header and
+     most inline uses override this to 16px. Both come from the baseline. */
+  font-size: 1.35714286em;
+  font-variation-settings: 'OPSZ' 24;
+  line-height: 1;
+  letter-spacing: normal;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  text-transform: none;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+}

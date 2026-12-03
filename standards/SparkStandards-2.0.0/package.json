@@ -1,0 +1,33 @@
+{
+  "name": "@liquidware/spark-ui",
+  "version": "2.0.0",
+  "description": "The Liquidware Spark design system: PrimeNG preset, tokens, fonts, brand assets and the adherence lint. Part of Spark Standards.",
+  "license": "SEE LICENSE IN Spark_License(8-4-26).pdf",
+  "private": true,
+  "type": "module",
+  "main": "spark-ui/src/index.ts",
+  "types": "spark-ui/src/index.ts",
+  "exports": {
+    ".": "./spark-ui/src/index.ts",
+    "./tokens.css": "./spark-ui/src/tokens.css",
+    "./fonts.css": "./spark-ui/src/fonts.css",
+    "./assets/*": "./spark-ui/assets/*",
+    "./fonts/*": "./spark-ui/fonts/*",
+    "./lint/adherence.oxlintrc.json": "./spark-ui/lint/adherence.oxlintrc.json"
+  },
+  "files": [
+    "spark-ui",
+    "README.md",
+    "Spark_License(8-4-26).pdf"
+  ],
+  "peerDependencies": {
+    "@primeuix/themes": "3.0.0",
+    "primeicons": "8.0.0",
+    "primeng": "22.0.0"
+  },
+  "peerDependenciesMeta": {
+    "primeicons": {
+      "optional": true
+    }
+  }
+}

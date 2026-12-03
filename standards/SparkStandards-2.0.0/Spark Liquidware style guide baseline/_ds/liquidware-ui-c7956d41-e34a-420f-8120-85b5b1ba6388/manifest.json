@@ -1,0 +1,109 @@
+{
+  "manifestVersion": 3,
+  "name": "Liquidware UI",
+  "namespace": "LiquidwareUI_c7956d",
+  "files": [
+    "assets/notes/MIGRATION-REPORT.md",
+    "assets/notes/SKILL.from-standalone.md",
+    "colors_and_type.css",
+    "components/Buttons/README.md",
+    "components/DonutWidget/README.md",
+    "components/FormFields/README.md",
+    "components/HexMotif/README.md",
+    "components/Logos/README.md",
+    "components/SideNav/README.md",
+    "components/SummaryTiles/README.md",
+    "components/Tabs/README.md",
+    "components/bundle.css",
+    "fonts/Inter-italic-var.woff2",
+    "fonts/Inter-roman-var.woff2",
+    "fonts/inter-var-font.css",
+    "fonts/material-icons.css",
+    "fonts/material-icons.woff2",
+    "fonts/material-symbols-rounded.woff2",
+    "fonts/primeicons-cdn.css",
+    "fonts/primeicons.css",
+    "preview/_card.css",
+    "preview/brand-hex.html",
+    "preview/brand-logos.html",
+    "preview/colors-accents.html",
+    "preview/colors-gfp.html",
+    "preview/colors-grades.html",
+    "preview/colors-heatmap.html",
+    "preview/colors-primary.html",
+    "preview/colors-surface.html",
+    "preview/components-buttons.html",
+    "preview/components-donut.html",
+    "preview/components-fields.html",
+    "preview/components-nav.html",
+    "preview/components-summary.html",
+    "preview/components-tabs.html",
+    "preview/spacing-layout.html",
+    "preview/spacing-radii.html",
+    "preview/spacing-shadows.html",
+    "preview/type-family.html",
+    "preview/type-scale.html",
+    "tokens.css",
+    "ui_kits/stratusphere-ux/DetailedViews.jsx",
+    "ui_kits/stratusphere-ux/IndividualViews.jsx",
+    "ui_kits/stratusphere-ux/LoginScreen.jsx",
+    "ui_kits/stratusphere-ux/Overview.jsx",
+    "ui_kits/stratusphere-ux/README.md",
+    "ui_kits/stratusphere-ux/Shell.jsx",
+    "ui_kits/stratusphere-ux/Widgets.jsx",
+    "ui_kits/stratusphere-ux/data.jsx",
+    "ui_kits/stratusphere-ux/index.html",
+    "ui_kits/stratusphere-ux/kit.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Buttons",
+      "group": "Components",
+      "summary": "Filled primary p-primary-600 → hover p-primary-700 → active p-primary-800; outlined and text buttons hover to a faint primary wash."
+    },
+    {
+      "name": "DonutWidget",
+      "group": "Components",
+      "summary": "The GFP donut widget is the signature data viz: a flat card with a Good/Fair/Poor doughnut and a legend whose counts are colored to match."
+    },
+    {
+      "name": "FormFields",
+      "group": "Components",
+      "summary": "Form fields are compact (padding field-pad-x × field-pad-y), with radius radius-sm and a 1px frame-border-color border; focus is a p-primary-600 ring."
+    },
+    {
+      "name": "HexMotif",
+      "group": "Brand",
+      "summary": "The signature hex honeycomb, assets/lwl-hex.png: pale-blue hexagons bleeding diagonally in from the left edge and fading to nothing, the one decorative element."
+    },
+    {
+      "name": "Logos",
+      "group": "Brand",
+      "summary": "The flame/droplet mark with the \"Liquidware\" wordmark: gray wordmark on light backgrounds, white on dark or blue; the circular icon mark serves as favicon and…"
+    },
+    {
+      "name": "SideNav",
+      "group": "Components",
+      "summary": "Side-nav items are grouped under bold primary section labels; hover is p-surface-200 and the active route takes the highlight tint."
+    },
+    {
+      "name": "SummaryTiles",
+      "group": "Components",
+      "summary": "Summary tiles are the dashboard header strip: a flat card with a semibold label and leading icon, and a bold primary count over a total."
+    },
+    {
+      "name": "Tabs",
+      "group": "Components",
+      "summary": "The active tab is marked by a 2px p-primary-500 bottom border and a shift to medium weight and darker text; hover only deepens the text color, no fills."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Other"
+    },
+    {
+      "name": "notes"
+    }
+  ]
+}

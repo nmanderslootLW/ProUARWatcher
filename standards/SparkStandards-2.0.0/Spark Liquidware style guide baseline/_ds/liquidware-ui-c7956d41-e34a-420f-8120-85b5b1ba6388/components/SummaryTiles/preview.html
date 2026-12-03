@@ -1,0 +1,21 @@
+<!-- @dsCard group="Components" height=242 -->
+<!doctype html><html><head><meta charset="utf-8"><title>SummaryTiles — preview</title>
+<link rel="stylesheet" href="https://unpkg.com/primeicons@7.0.0/primeicons.css">
+<style>
+.tile{display:flex;align-items:center;justify-content:space-between;background:var(--p-surface-0);border-radius:var(--radius-lg);box-shadow:var(--card-shadow);padding:9px 14px;width:300px}
+[data-theme="dark"] .tile{background:var(--p-card-background);box-shadow:var(--box-shadow)}
+.tile .lbl{display:flex;align-items:center;gap:9px;font-weight:600;font-size:14px}
+.tile .lbl .pi{color:var(--p-primary-600)}
+.tile .val{font-weight:700;font-size:21px;color:var(--p-primary-600)}
+[data-theme="dark"] .tile .lbl .pi,[data-theme="dark"] .tile .val{color:var(--p-primary-200)}
+.tile .val .sep{font-weight:400;font-size:17.5px;color:var(--p-text-color)}
+.tile .val .tot{font-weight:400;font-size:17.5px;color:var(--p-text-color)}
+</style></head>
+<body><div class="card">
+  <div class="col" style="gap:10px">
+    <div class="tile"><span class="lbl"><i class="pi pi-users"></i> Users</span><span class="val">2,067<span class="sep">/</span><span class="tot">2,067</span></span></div>
+    <div class="tile"><span class="lbl"><i class="pi pi-desktop"></i> Machines</span><span class="val">1,842<span class="sep">/</span><span class="tot">1,900</span></span></div>
+    <div class="tile"><span class="lbl"><i class="pi pi-microsoft"></i> Applications</span><span class="val">734<span class="sep">/</span><span class="tot">812</span></span></div>
+  </div>
+  <div class="label" style="margin-top:13px">Summary tiles. Flat card, semibold label + leading icon, bold <b>24px primary</b> count over a <b>21px</b> total. The dashboard header strip.</div>
+</div></body></html>

@@ -1,0 +1,22 @@
+<!-- @dsCard group="Components" -->
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="_card.css">
+<link rel="stylesheet" href="https://unpkg.com/primeicons@7.0.0/primeicons.css">
+<style>
+.field{display:flex;align-items:center;gap:8px;height:32px;padding:0 10px;border:1px solid var(--frame-border-color);border-radius:4px;background:#fff;font-size:14px;color:var(--p-text-color)}
+.field .pi{color:var(--p-surface-400);font-size:14px}
+.field.focus{border-color:var(--p-primary-600);box-shadow:0 0 0 1px var(--p-primary-600)}
+.field .ph{color:var(--p-surface-500)}
+</style></head>
+<body><div class="card">
+  <div class="col" style="gap:10px">
+    <div class="field"><i class="pi pi-search"></i><span class="ph">Search Machines/Users</span></div>
+    <div class="field focus"><i class="pi pi-user"></i><span>jsmith</span></div>
+    <div class="field" style="justify-content:space-between"><span class="ph">Domain</span><i class="pi pi-chevron-down"></i></div>
+    <div class="row" style="gap:10px">
+      <span class="row" style="gap:7px"><span style="width:16px;height:16px;border:1px solid var(--p-primary-600);border-radius:3px;background:var(--p-primary-600);display:inline-flex;align-items:center;justify-content:center"><i class="pi pi-check" style="color:#fff;font-size:10px"></i></span><span style="font-size:13px">Remember me</span></span>
+      <span class="row" style="gap:7px;margin-left:14px"><span style="width:16px;height:16px;border:1px solid var(--p-surface-400);border-radius:50%;display:inline-flex;align-items:center;justify-content:center"><span style="width:8px;height:8px;border-radius:50%;background:var(--p-primary-600)"></span></span><span style="font-size:13px">Exclude System Resources</span></span>
+    </div>
+  </div>
+  <div class="label" style="margin-top:13px">Form fields. Compact (pad .5rem×.25rem), radius <b>sm</b>, 1px <b>surface-300</b> border; focus = primary-600 ring. Leading icons in surface-400.</div>
+</div></body></html>

@@ -372,3 +372,41 @@ has them VERIFIED on 6.9.5.9783 (cleared for use). Worth passing to its maintain
 5. One day of collection on one lab client; report to Nico.
 6. Import the configuration in the lab Console on a test user; check everyday work; optionally a SessionLab plan.
 7. README (install, collect, recommend, import) and CHANGELOG kept current throughout.
+
+## 16. Viewer (2026-12-03)
+
+Nico: the report is a good basis; the admin should choose and compose the Allow and Deny rules in a viewer, in Go
+like the other tools, under the Sparks standards.
+
+**Standard.** Spark Standards 2.0.0 (copied from SessionLab into `standards/SparkStandards-2.0.0`, unchanged; the
+licence PDF in it is byte-identical to `legal/Spark_License.pdf`): every Sparks tool with a UI is Go + Angular + Wails
+and uses `@liquidware/spark-ui` (PrimeNG preset, tokens, vendored Inter font, adherence lint: no raw hex, no raw px,
+no other fonts). Same versions as SessionLab: Angular 22.2, PrimeNG 22.0, @primeuix/themes 3.0, TypeScript 6.0.
+PrimeUI licence key as in SessionLab: a gitignored `primeui-license.ts`; the built `dist/` is never committed.
+
+**Parts.**
+
+| part | what |
+|---|---|
+| `arwatcher.exe view <inputs> --name N [--knowledge F] [--exclude P] [--out D]` | reads the recording once, serves the API and the embedded frontend on `127.0.0.1:<free port>`; opens the default browser with a one-time ticket link when started on its own |
+| `frontend/` | Angular app, built into `internal/web/dist` and embedded in arwatcher.exe |
+| `cmd/desktop/` (own Go module) | `ARWatcher-Viewer.exe`: a Wails window that starts `arwatcher.exe view` as a child and proxies to it, as SessionLab's labkit-desktop does. Wails never reaches arwatcher.exe, which is the collector on the clients |
+
+**Security** (as SessionLab): API only on loopback, Host header must be the loopback address, a per-start token
+(header from the desktop window, HttpOnly SameSite=Strict cookie from a one-time ticket in a browser tab), changing
+calls need `X-ARW-Action: 1`, CSP `default-src 'self'`. No network use beyond loopback; the viewer only reads the
+inputs and writes into `--out`.
+
+**What the admin does.**
+
+1. Starts from the proposal (`recommend` logic, same knowledge file).
+2. Rules: switch each rule on or off, change action, match type and value, move it up or down, delete it, add one.
+3. Programs: every program in the recording with what the current rule set does to it (*allowed* by rule n or a
+   client built-in rule, *denied* by rule n, *blocked* because no rule applies in deny-all mode) and the rules that
+   match it; from a program, add a rule (Signed on its signer, Hash, Equals, Starts With on its folder).
+4. The outcome is computed in Go on every change (one implementation, shared with `recommend`): mode from the first
+   rule, the deciding rule by the match ranking from the knowledge file, then the longer value, then Deny.
+5. Save the rule set as `arwatcher-ruleset-<name>.json` in `--out` and open it again later (also on a newer
+   recording); export writes `recommendation.json`, `report.html` and the Console configuration from the chosen set.
+
+Rules resting on internal knowledge keep their Internal mark in the viewer and the outputs.

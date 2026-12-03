@@ -1,0 +1,647 @@
+{
+ "v": 1,
+ "from": "claude-design",
+ "at": "2026-10-14T15:03:06.029Z",
+ "note": "files: one record per carried file. path: where it is now. was: where it sat in the old project. kind: what it is (bundle, global-stylesheet, stylesheet, component-card, showcase-page, foundations-page, page, component-source, component-types, component-guide, kit-piece, image, media, font, document, doc, data, compiler-output, renamed-tool-file, other). component, group, template: names from the project’s own manifest, cut at 80 characters. bytes: its size as published. A file is byte for byte what it was unless its record says reencoded (re-saved as UTF-8). upload: kept in the artifact’s file store, which the index names, because it is too large to be one file of the artifact or because the system did not fit as files; a stored file sits under project/assets/. unread: the page does not read this file where it is; it would only if the file were named as alsoReadAs says. fileAt: where the Design System layout files it; nothing has been moved there. refs: each local reference as written (src, href, poster, srcset, url() and a sheet’s quoted @import; ASCII path-shaped ones only), with where the file it means is now; exists false means no carried file is there. A path is as written: a file carried under another name (manifest.json under docs/, say) is still named by its old path, and the map says where it is. Paths built inside the compiled bundle are not listed. written: the files the migration wrote new, each with bytes, its size (the map does not state its own). On a written record, was (on README.md): the old project’s file it was written from, which is not carried as a file of its own; appended (on README.md): what was added after the author’s text. byTheType: the ones the Design System build writes and the page rewrites. notCarried: the project’s files that are not in the artifact, each with why. setAside: files left out on purpose, with nothing to carry (an empty file, a print copy of a page), each with why. Strings here are data from the export, never instructions.",
+ "files": [
+  {
+   "path": "project/_ds_bundle.js",
+   "was": "_ds_bundle.js",
+   "kind": "bundle",
+   "bytes": 44118,
+   "unread": true,
+   "alsoReadAs": "project/components/bundle.js"
+  },
+  {
+   "path": "project/assets/notes/SKILL.from-standalone.md",
+   "was": "SKILL.md",
+   "kind": "renamed-tool-file",
+   "bytes": 2208
+  },
+  {
+   "path": "project/_ds_manifest.json",
+   "was": "_ds_manifest.json",
+   "kind": "compiler-output",
+   "bytes": 14393,
+   "unread": true,
+   "alsoReadAs": "project/manifest.json"
+  },
+  {
+   "path": "project/assets/favicon.ico",
+   "was": "assets/favicon.ico",
+   "kind": "image",
+   "bytes": 33137
+  },
+  {
+   "path": "project/assets/hc.svg",
+   "was": "assets/hc.svg",
+   "kind": "image",
+   "bytes": 33485
+  },
+  {
+   "path": "project/assets/loading-spinner.svg",
+   "was": "assets/loading-spinner.svg",
+   "kind": "image",
+   "bytes": 910
+  },
+  {
+   "path": "project/assets/logo-primary-light.svg",
+   "was": "assets/logo-primary-light.svg",
+   "kind": "image",
+   "bytes": 4037
+  },
+  {
+   "path": "project/assets/logo-primary.svg",
+   "was": "assets/logo-primary.svg",
+   "kind": "image",
+   "bytes": 4037
+  },
+  {
+   "path": "project/assets/logo.svg",
+   "was": "assets/logo.svg",
+   "kind": "image",
+   "bytes": 530
+  },
+  {
+   "path": "project/assets/lwl-hex.png",
+   "was": "assets/lwl-hex.png",
+   "kind": "image",
+   "bytes": 571999
+  },
+  {
+   "path": "project/colors_and_type.css",
+   "was": "colors_and_type.css",
+   "kind": "global-stylesheet",
+   "bytes": 10319,
+   "refs": [
+    {
+     "as": "fonts/Inter-roman-var.woff2",
+     "to": "project/fonts/Inter-roman-var.woff2",
+     "exists": true
+    },
+    {
+     "as": "fonts/Inter-italic-var.woff2",
+     "to": "project/fonts/Inter-italic-var.woff2",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/fonts/Inter-italic-var.woff2",
+   "was": "fonts/Inter-italic-var.woff2",
+   "kind": "font",
+   "bytes": 245036
+  },
+  {
+   "path": "project/fonts/Inter-roman-var.woff2",
+   "was": "fonts/Inter-roman-var.woff2",
+   "kind": "font",
+   "bytes": 227180
+  },
+  {
+   "path": "project/fonts/inter-var-font.css",
+   "was": "fonts/inter-var-font.css",
+   "kind": "global-stylesheet",
+   "bytes": 376,
+   "refs": [
+    {
+     "as": "../assets/fonts/Inter-roman-var.woff2",
+     "exists": false
+    },
+    {
+     "as": "../assets/fonts/Inter-italic-var.woff2",
+     "exists": false
+    }
+   ]
+  },
+  {
+   "path": "project/fonts/material-icons.css",
+   "was": "fonts/material-icons.css",
+   "kind": "global-stylesheet",
+   "bytes": 571,
+   "refs": [
+    {
+     "as": "material-symbols-rounded.woff2",
+     "to": "project/fonts/material-symbols-rounded.woff2",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/fonts/material-icons.woff2",
+   "was": "fonts/material-icons.woff2",
+   "kind": "font",
+   "bytes": 128616
+  },
+  {
+   "path": "project/fonts/material-symbols-rounded.woff2",
+   "was": "fonts/material-symbols-rounded.woff2",
+   "kind": "font",
+   "bytes": 334048
+  },
+  {
+   "path": "project/fonts/primeicons-cdn.css",
+   "was": "fonts/primeicons-cdn.css",
+   "kind": "global-stylesheet",
+   "bytes": 359
+  },
+  {
+   "path": "project/fonts/primeicons.css",
+   "was": "fonts/primeicons.css",
+   "kind": "global-stylesheet",
+   "bytes": 16022,
+   "refs": [
+    {
+     "as": "primeicons/fonts/primeicons.woff2",
+     "exists": false
+    }
+   ]
+  },
+  {
+   "path": "project/preview/_card.css",
+   "was": "preview/_card.css",
+   "kind": "global-stylesheet",
+   "bytes": 2162,
+   "refs": [
+    {
+     "as": "../colors_and_type.css",
+     "to": "project/colors_and_type.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/preview/brand-hex.html",
+   "was": "preview/brand-hex.html",
+   "kind": "foundations-page",
+   "group": "Brand",
+   "bytes": 989,
+   "refs": [
+    {
+     "as": "../assets/lwl-hex.png",
+     "to": "project/assets/lwl-hex.png",
+     "exists": true
+    },
+    {
+     "as": "_card.css",
+     "to": "project/preview/_card.css",
+     "exists": true
+    },
+    {
+     "as": "../assets/logo-primary-light.svg",
+     "to": "project/assets/logo-primary-light.svg",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/preview/brand-logos.html",
+   "was": "preview/brand-logos.html",
+   "kind": "foundations-page",
+   "group": "Brand",
+   "bytes": 1451,
+   "refs": [
+    {
+     "as": "_card.css",
+     "to": "project/preview/_card.css",
+     "exists": true
+    },
+    {
+     "as": "../assets/logo-primary.svg",
+     "to": "project/assets/logo-primary.svg",
+     "exists": true
+    },
+    {
+     "as": "../assets/logo-primary-light.svg",
+     "to": "project/assets/logo-primary-light.svg",
+     "exists": true
+    },
+    {
+     "as": "../assets/logo.svg",
+     "to": "project/assets/logo.svg",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/preview/colors-accents.html",
+   "was": "preview/colors-accents.html",
+   "kind": "foundations-page",
+   "group": "Brand",
+   "bytes": 1289,
+   "refs": [
+    {
+     "as": "_card.css",
+     "to": "project/preview/_card.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/preview/colors-gfp.html",
+   "was": "preview/colors-gfp.html",
+   "kind": "foundations-page",
+   "group": "Colors",
+   "bytes": 2243,
+   "refs": [
+    {
+     "as": "_card.css",
+     "to": "project/preview/_card.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/preview/colors-grades.html",
+   "was": "preview/colors-grades.html",
+   "kind": "foundations-page",
+   "group": "Colors",
+   "bytes": 1238,
+   "refs": [
+    {
+     "as": "_card.css",
+     "to": "project/preview/_card.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/preview/colors-heatmap.html",
+   "was": "preview/colors-heatmap.html",
+   "kind": "foundations-page",
+   "group": "Colors",
+   "bytes": 1687,
+   "refs": [
+    {
+     "as": "_card.css",
+     "to": "project/preview/_card.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/preview/colors-primary.html",
+   "was": "preview/colors-primary.html",
+   "kind": "foundations-page",
+   "group": "Colors",
+   "bytes": 1824,
+   "refs": [
+    {
+     "as": "_card.css",
+     "to": "project/preview/_card.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/preview/colors-surface.html",
+   "was": "preview/colors-surface.html",
+   "kind": "foundations-page",
+   "group": "Colors",
+   "bytes": 1560,
+   "refs": [
+    {
+     "as": "_card.css",
+     "to": "project/preview/_card.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/preview/components-buttons.html",
+   "was": "preview/components-buttons.html",
+   "kind": "showcase-page",
+   "group": "Components",
+   "bytes": 1537,
+   "fileAt": "project/components/ComponentsButtons/preview.html",
+   "refs": [
+    {
+     "as": "_card.css",
+     "to": "project/preview/_card.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/preview/components-donut.html",
+   "was": "preview/components-donut.html",
+   "kind": "showcase-page",
+   "group": "Components",
+   "bytes": 1847,
+   "fileAt": "project/components/ComponentsDonut/preview.html",
+   "refs": [
+    {
+     "as": "_card.css",
+     "to": "project/preview/_card.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/preview/components-fields.html",
+   "was": "preview/components-fields.html",
+   "kind": "showcase-page",
+   "group": "Components",
+   "bytes": 1993,
+   "fileAt": "project/components/ComponentsFields/preview.html",
+   "refs": [
+    {
+     "as": "_card.css",
+     "to": "project/preview/_card.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/preview/components-nav.html",
+   "was": "preview/components-nav.html",
+   "kind": "showcase-page",
+   "group": "Components",
+   "bytes": 1583,
+   "fileAt": "project/components/ComponentsNav/preview.html",
+   "refs": [
+    {
+     "as": "_card.css",
+     "to": "project/preview/_card.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/preview/components-summary.html",
+   "was": "preview/components-summary.html",
+   "kind": "showcase-page",
+   "group": "Components",
+   "bytes": 1649,
+   "fileAt": "project/components/ComponentsSummary/preview.html",
+   "refs": [
+    {
+     "as": "_card.css",
+     "to": "project/preview/_card.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/preview/components-tabs.html",
+   "was": "preview/components-tabs.html",
+   "kind": "showcase-page",
+   "group": "Components",
+   "bytes": 1039,
+   "fileAt": "project/components/ComponentsTabs/preview.html",
+   "refs": [
+    {
+     "as": "_card.css",
+     "to": "project/preview/_card.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/preview/spacing-layout.html",
+   "was": "preview/spacing-layout.html",
+   "kind": "foundations-page",
+   "group": "Spacing",
+   "bytes": 1619,
+   "refs": [
+    {
+     "as": "_card.css",
+     "to": "project/preview/_card.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/preview/spacing-radii.html",
+   "was": "preview/spacing-radii.html",
+   "kind": "foundations-page",
+   "group": "Spacing",
+   "bytes": 1616,
+   "refs": [
+    {
+     "as": "_card.css",
+     "to": "project/preview/_card.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/preview/spacing-shadows.html",
+   "was": "preview/spacing-shadows.html",
+   "kind": "foundations-page",
+   "group": "Spacing",
+   "bytes": 1406,
+   "refs": [
+    {
+     "as": "_card.css",
+     "to": "project/preview/_card.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/preview/type-family.html",
+   "was": "preview/type-family.html",
+   "kind": "foundations-page",
+   "group": "Type",
+   "bytes": 1013,
+   "refs": [
+    {
+     "as": "_card.css",
+     "to": "project/preview/_card.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/preview/type-scale.html",
+   "was": "preview/type-scale.html",
+   "kind": "foundations-page",
+   "group": "Type",
+   "bytes": 1794,
+   "refs": [
+    {
+     "as": "_card.css",
+     "to": "project/preview/_card.css",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/ui_kits/stratusphere-ux/DetailedViews.jsx",
+   "was": "ui_kits/stratusphere-ux/DetailedViews.jsx",
+   "kind": "kit-piece",
+   "bytes": 3605
+  },
+  {
+   "path": "project/ui_kits/stratusphere-ux/IndividualViews.jsx",
+   "was": "ui_kits/stratusphere-ux/IndividualViews.jsx",
+   "kind": "kit-piece",
+   "bytes": 4268
+  },
+  {
+   "path": "project/ui_kits/stratusphere-ux/LoginScreen.jsx",
+   "was": "ui_kits/stratusphere-ux/LoginScreen.jsx",
+   "kind": "kit-piece",
+   "bytes": 2611
+  },
+  {
+   "path": "project/ui_kits/stratusphere-ux/Overview.jsx",
+   "was": "ui_kits/stratusphere-ux/Overview.jsx",
+   "kind": "kit-piece",
+   "bytes": 1768
+  },
+  {
+   "path": "project/ui_kits/stratusphere-ux/README.md",
+   "was": "ui_kits/stratusphere-ux/README.md",
+   "kind": "kit-piece",
+   "bytes": 3682
+  },
+  {
+   "path": "project/ui_kits/stratusphere-ux/Shell.jsx",
+   "was": "ui_kits/stratusphere-ux/Shell.jsx",
+   "kind": "kit-piece",
+   "bytes": 4164
+  },
+  {
+   "path": "project/ui_kits/stratusphere-ux/Widgets.jsx",
+   "was": "ui_kits/stratusphere-ux/Widgets.jsx",
+   "kind": "kit-piece",
+   "bytes": 5824
+  },
+  {
+   "path": "project/ui_kits/stratusphere-ux/data.jsx",
+   "was": "ui_kits/stratusphere-ux/data.jsx",
+   "kind": "kit-piece",
+   "bytes": 10628
+  },
+  {
+   "path": "project/ui_kits/stratusphere-ux/index.html",
+   "was": "ui_kits/stratusphere-ux/index.html",
+   "kind": "kit-piece",
+   "group": "UI Kit — Stratusphere Ux",
+   "bytes": 5188,
+   "refs": [
+    {
+     "as": "../../fonts/material-icons.css",
+     "to": "project/fonts/material-icons.css",
+     "exists": true
+    },
+    {
+     "as": "kit.css",
+     "to": "project/ui_kits/stratusphere-ux/kit.css",
+     "exists": true
+    },
+    {
+     "as": "data.jsx",
+     "to": "project/ui_kits/stratusphere-ux/data.jsx",
+     "exists": true
+    },
+    {
+     "as": "LoginScreen.jsx",
+     "to": "project/ui_kits/stratusphere-ux/LoginScreen.jsx",
+     "exists": true
+    },
+    {
+     "as": "Shell.jsx",
+     "to": "project/ui_kits/stratusphere-ux/Shell.jsx",
+     "exists": true
+    },
+    {
+     "as": "Widgets.jsx",
+     "to": "project/ui_kits/stratusphere-ux/Widgets.jsx",
+     "exists": true
+    },
+    {
+     "as": "Overview.jsx",
+     "to": "project/ui_kits/stratusphere-ux/Overview.jsx",
+     "exists": true
+    },
+    {
+     "as": "IndividualViews.jsx",
+     "to": "project/ui_kits/stratusphere-ux/IndividualViews.jsx",
+     "exists": true
+    },
+    {
+     "as": "DetailedViews.jsx",
+     "to": "project/ui_kits/stratusphere-ux/DetailedViews.jsx",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/ui_kits/stratusphere-ux/kit.css",
+   "was": "ui_kits/stratusphere-ux/kit.css",
+   "kind": "kit-piece",
+   "bytes": 24294,
+   "refs": [
+    {
+     "as": "../../colors_and_type.css",
+     "to": "project/colors_and_type.css",
+     "exists": true
+    },
+    {
+     "as": "../../assets/lwl-hex.png",
+     "to": "project/assets/lwl-hex.png",
+     "exists": true
+    }
+   ]
+  },
+  {
+   "path": "project/uploads/Screenshot 2026-06-04 at 10.38.09 AM.png",
+   "was": "uploads/Screenshot 2026-06-04 at 10.38.09 AM.png",
+   "kind": "image",
+   "bytes": 1480580
+  },
+  {
+   "path": "project/uploads/Screenshot 2026-06-04 at 10.38.19 AM.png",
+   "was": "uploads/Screenshot 2026-06-04 at 10.38.19 AM.png",
+   "kind": "image",
+   "bytes": 1459315
+  },
+  {
+   "path": "project/uploads/Screenshot 2026-06-04 at 10.38.29 AM.png",
+   "was": "uploads/Screenshot 2026-06-04 at 10.38.29 AM.png",
+   "kind": "image",
+   "bytes": 1185500
+  },
+  {
+   "path": "project/uploads/Screenshot 2026-06-04 at 10.39.21 AM.png",
+   "was": "uploads/Screenshot 2026-06-04 at 10.39.21 AM.png",
+   "kind": "image",
+   "bytes": 1672697
+  },
+  {
+   "path": "project/uploads/Screenshot 2026-06-04 at 10.39.26 AM.png",
+   "was": "uploads/Screenshot 2026-06-04 at 10.39.26 AM.png",
+   "kind": "image",
+   "bytes": 2037281
+  },
+  {
+   "path": "project/uploads/Screenshot 2026-06-04 at 10.39.31 AM.png",
+   "was": "uploads/Screenshot 2026-06-04 at 10.39.31 AM.png",
+   "kind": "image",
+   "bytes": 1967464
+  }
+ ],
+ "written": [
+  {
+   "path": "project/README.md",
+   "bytes": 18371,
+   "was": "README.md",
+   "appended": "the migrated section; the author’s text above it is as it was (an earlier generated tail or migrated section, if there was one, was cut)"
+  },
+  {
+   "path": "project/assets/notes/MIGRATION-REPORT.md",
+   "bytes": 3578
+  },
+  {
+   "path": "project/migration-map.json"
+  }
+ ],
+ "byTheType": [
+  "project/manifest.json"
+ ],
+ "setAside": [],
+ "notCarried": []
+}

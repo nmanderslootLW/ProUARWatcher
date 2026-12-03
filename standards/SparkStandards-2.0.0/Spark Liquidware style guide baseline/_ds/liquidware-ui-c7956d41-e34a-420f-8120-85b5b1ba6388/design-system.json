@@ -1,0 +1,41 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "Other": {
+      "files": {},
+      "name": "Other",
+      "order": []
+    },
+    "notes": {
+      "files": {},
+      "name": "notes",
+      "order": []
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-10-14T15:03:06.029Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": [
+      "project/ui_kits/stratusphere-ux/README.md"
+    ]
+  },
+  "groups": [
+    "Other",
+    "notes"
+  ],
+  "layout": "files",
+  "libraries": [],
+  "namespace": "LiquidwareUI_c7956d",
+  "sections": {},
+  "title": "Liquidware UI",
+  "lastChange": {
+    "by": "Gregory",
+    "at": "2026-10-14T18:26:34Z",
+    "via": "Claude chat",
+    "note": "Spark header: black separates Spark applications from official applications"
+  }
+}

@@ -40,6 +40,8 @@ Usage:
   arwatcher collect   --console [--out DIR]                 collect in the foreground until Ctrl+C (elevated)
   arwatcher recommend <files or folders...> --name NAME [--out DIR] [--knowledge FILE] [--exclude PREFIX]
                                                             propose AR rules from collected files (no elevation)
+  arwatcher view      <files or folders...> --name NAME [--out DIR] [--knowledge FILE] [--exclude PREFIX]
+                                                            choose and compose the rules in a viewer (no elevation)
   arwatcher version
 `, version.String())
 }
@@ -68,6 +70,8 @@ func main() {
 		err = cmdStatus()
 	case "recommend":
 		err = cmdRecommend(args)
+	case "view":
+		err = cmdView(args)
 	default:
 		usage()
 		os.Exit(2)

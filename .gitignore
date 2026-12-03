@@ -20,3 +20,10 @@ Configuration-ARWatcher-*.json
 
 # Local runbook page (names lab hosts)
 /lab/
+
+# Viewer frontend: dependencies, build output (it holds the PrimeUI licence key), the key itself
+/frontend/node_modules/
+/frontend/.angular/
+/frontend/src/app/core/primeui-license.ts
+/internal/web/dist/*
+!/internal/web/dist/.gitkeep

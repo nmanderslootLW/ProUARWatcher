@@ -1,0 +1,29 @@
+<!-- @dsCard group="Components" height=252 -->
+<!doctype html><html><head><meta charset="utf-8"><title>DonutWidget — preview</title>
+<link rel="stylesheet" href="https://unpkg.com/primeicons@7.0.0/primeicons.css">
+<style>
+.widget{width:340px;background:var(--p-surface-0);border-radius:var(--radius-lg);box-shadow:var(--widget-shadow);padding:14px 16px}
+[data-theme="dark"] .widget{background:var(--p-card-background);box-shadow:var(--box-shadow)}
+.wtitle{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:500}
+.wtitle .pi{font-size:14px;color:var(--p-primary-600)}
+[data-theme="dark"] .wtitle .pi{color:var(--p-primary-200)}
+.donut{width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--good-chart-color) 0 62%,var(--fair-chart-color) 62% 81%,var(--poor-chart-color) 81% 100%);flex-shrink:0;
+  -webkit-mask:radial-gradient(circle,transparent 37px,#000 37.5px);mask:radial-gradient(circle,transparent 37px,#000 37.5px)}
+.leg{flex:1;display:flex;flex-direction:column;gap:9px;font-size:13px}
+.leg div{display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:2px;flex-shrink:0}
+</style></head>
+<body><div class="card">
+  <div class="widget">
+    <div class="wtitle"><i class="pi pi-chart-line"></i> CPU Experience</div>
+    <div class="row" style="margin-top:14px;gap:20px;align-items:center">
+      <div class="donut"></div>
+      <div class="leg">
+        <div><span class="dot" style="background:var(--good-chart-color)"></span> Good <b style="margin-left:auto;color:var(--good-color)">1,284</b></div>
+        <div><span class="dot" style="background:var(--fair-chart-color)"></span> Fair <b style="margin-left:auto;color:var(--fair-color)">394</b></div>
+        <div><span class="dot" style="background:var(--poor-chart-color)"></span> Poor <b style="margin-left:auto;color:var(--poor-color)">389</b></div>
+      </div>
+    </div>
+  </div>
+  <div class="label" style="margin-top:13px">GFP donut widget — the signature data viz. A flat card with a Good/Fair/Poor doughnut + legend; counts colored to match.</div>
+</div></body></html>

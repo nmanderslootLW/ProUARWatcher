@@ -1,0 +1,16 @@
+# Normalize text in the repo, check out native on Windows
+* text=auto
+
+*.md   text
+*.css  text
+*.js   text
+*.json text
+*.svg  text
+*.html text
+
+# Binaries — never touch line endings
+*.pdf   binary
+*.ico   binary
+*.png   binary
+*.woff2 binary
+.thumbnail binary

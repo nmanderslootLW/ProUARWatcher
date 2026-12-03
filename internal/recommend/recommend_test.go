@@ -113,3 +113,38 @@ func TestWinner(t *testing.T) {
 		t.Fatal("glob")
 	}
 }
+
+func TestEvaluate(t *testing.T) {
+	d, err := Read([]string{fixture(t)}, Options{Name: "Contoso", Now: time.Unix(0, 0)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	k := knowledgeFile(t)
+	rules := []Rule{{Action: ActionAllow, Match: MatchSigned, Value: "Contoso Ltd"},
+		{Action: ActionAllow, Match: MatchStartsWith, Value: `C:\Tools\`},
+		{Action: ActionDeny, Match: MatchEquals, Value: `C:\Program Files\Contoso\Ledger\report.exe`}}
+	ev := d.Evaluate(rules, []bool{true, true, true}, k)
+	if ev.Mode != "denyAllExcept" {
+		t.Fatal(ev.Mode)
+	}
+	res := map[string]string{}
+	for _, o := range ev.Programs {
+		res[o.Image[strings.LastIndex(o.Image, `\`)+1:]] = o.Result
+	}
+	want := map[string]string{"ledger.exe": "allowed", "report.exe": "denied", "orders.exe": "blocked", "nw.exe": "blocked", "unsigned.exe": "allowed"}
+	for k, v := range want {
+		if res[k] != v {
+			t.Errorf("%s: %s, want %s", k, res[k], v)
+		}
+	}
+	if len(ev.Rules[1].Warnings) == 0 {
+		t.Error("an Allow Starts With on a user-writable folder needs a warning")
+	}
+	// Switching the first rule off: the Allow on C:\Tools still sets deny-all mode; ledger.exe is now blocked.
+	ev = d.Evaluate(rules, []bool{false, true, true}, k)
+	for _, o := range ev.Programs {
+		if strings.HasSuffix(o.Image, "ledger.exe") && o.Result != "blocked" {
+			t.Errorf("ledger.exe %s with its rule off", o.Result)
+		}
+	}
+}
