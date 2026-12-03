@@ -34,7 +34,8 @@ type analysis struct {
 	k         *knowledge.Set
 	excl      multi
 	session0  bool
-	noOpen    bool // view: print the start link instead of opening the browser
+	noOpen    bool   // view: print the start link instead of opening the browser
+	listen    string // view: loopback address (the desktop window picks the port)
 }
 
 func parseAnalysis(cmd string, args []string) (*analysis, error) {
@@ -47,6 +48,7 @@ func parseAnalysis(cmd string, args []string) (*analysis, error) {
 	fs.BoolVar(&a.session0, "include-session0", false, "keep starts by the system and services")
 	if cmd == "view" {
 		fs.BoolVar(&a.noOpen, "no-open", false, "print the start link instead of opening the browser")
+		fs.StringVar(&a.listen, "listen", "", "loopback address to listen on (default: a free port on 127.0.0.1)")
 	}
 	rest := args // flags may come after the inputs
 	for len(rest) > 0 {

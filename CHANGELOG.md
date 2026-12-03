@@ -15,8 +15,12 @@ single source of truth.
   Save and open the rule set (`arwatcher-ruleset-<NAME>.json`), export `recommendation.json`, `report.html` and the
   Console configuration from the chosen set. Frontend in Angular 22 with PrimeNG and `@liquidware/spark-ui` (Spark
   Standards 2.0.0, vendored in `standards/`), embedded in arwatcher.exe; served on loopback only with a per-start
-  token (ticket link, HttpOnly cookie), an action header on changes and CSP `default-src 'self'`. The desktop window
-  (Wails) is not built yet: the viewer opens in the default browser.
+  token (ticket link, HttpOnly cookie), an action header on changes and CSP `default-src 'self'`.
+- 2026-12-03, 0.3.0: `arwatcher-viewer.exe`, the viewer in its own window (Wails, WebView2), own Go module in
+  `cmd/desktop` as SessionLab does it: starts `arwatcher.exe view` next to it on a free loopback port, proxies to it
+  with the token, stops it when the window closes. Takes the arguments of `view`; without arguments it opens the last
+  recording again. Log in `%LOCALAPPDATA%\ARWatcher\logs\viewer.log`. No own window icon yet (needs the file
+  properties resource of the release build). `view --listen` accepts loopback addresses only.
 - 2026-12-03, 0.2.0: `recommend <files or folders...> --name NAME [--out DIR] [--knowledge FILE] [--exclude PREFIX]`
   (proof of concept). Reads the collector's files (also a results share with one folder per computer), leaves out
   system and service starts and AR Watcher itself, and writes `recommendation.json`, `report.html` and

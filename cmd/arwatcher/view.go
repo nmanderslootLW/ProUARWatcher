@@ -38,7 +38,7 @@ func cmdView(args []string) error {
 	if err != nil {
 		return err
 	}
-	l, link, err := s.Listen("")
+	l, link, err := s.Listen(a.listen)
 	if err != nil {
 		return err
 	}

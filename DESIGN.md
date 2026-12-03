@@ -410,3 +410,9 @@ inputs and writes into `--out`.
    recording); export writes `recommendation.json`, `report.html` and the Console configuration from the chosen set.
 
 Rules resting on internal knowledge keep their Internal mark in the viewer and the outputs.
+
+Built 2026-12-03 (0.3.0): all of the above, `arwatcher-viewer.exe` included. Choices: the window takes the arguments
+of `view` and remembers the last ones (no folder picker yet); adding a rule from a program uses a dropdown per row
+(PrimeNG's popup menu did not render its items in the zoneless app); an Allow added from a program goes after the
+last Allow, so the list keeps starting with an Allow. Not yet: window icon and file properties (release build), the
+adherence lint run over the frontend, SBOM and Grype for the npm and Wails dependencies.

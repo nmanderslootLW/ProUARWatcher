@@ -16,9 +16,10 @@ ProfileUnity Management Console can import.
 3. On the admin machine (no elevation), either
    - `arwatcher.exe recommend <files or folders> --name <Name> [--exclude <path prefix>]` → `recommendation.json`,
      `report.html`, `Configuration-ARWatcher-<Name>.json`; or
-   - `arwatcher.exe view <files or folders> --name <Name> [--out <folder>]`: the rule viewer opens in the browser.
-     Start from the proposal, switch, edit and add rules, see per program what the set does, save the set and export
-     the same three files.
+   - `arwatcher-viewer.exe <files or folders> --name <Name> [--out <folder>]`: the rule viewer in its own window
+     (`arwatcher.exe view` with the same arguments opens it in the browser instead). Start from the proposal, switch,
+     edit and add rules, see per program what the set does, save the set and export the same three files. Without
+     arguments the window opens the last recording again.
 4. Review the report, then import the configuration in the Console and try it on a test user first.
 5. `arwatcher.exe uninstall` on the clients when the learning period is over.
 

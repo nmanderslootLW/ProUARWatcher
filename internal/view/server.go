@@ -85,6 +85,9 @@ func (s *Server) Listen(addr string) (net.Listener, string, error) {
 	if addr == "" {
 		addr = "127.0.0.1:0"
 	}
+	if !loopbackHost(addr) {
+		return nil, "", fmt.Errorf("the viewer listens on loopback only, not %s", addr)
+	}
 	l, err := net.Listen("tcp", addr)
 	if err != nil {
 		return nil, "", err

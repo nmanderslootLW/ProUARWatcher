@@ -21,4 +21,13 @@ try {
   if ($shown -notlike "AR Watcher $version *") { throw "version check: '$shown'" }
   $hash = (Get-FileHash -LiteralPath 'bin\arwatcher.exe' -Algorithm SHA256).Hash
   Write-Host "$shown`nbin\arwatcher.exe SHA-256 $hash (unsigned)"
+  # Desktop window (own module, Wails): never part of arwatcher.exe, which is also the collector on the clients.
+  Push-Location 'cmd\desktop'
+  try {
+    go vet .; if ($LASTEXITCODE) { throw 'go vet (desktop) failed' }
+    go build -trimpath -tags production -ldflags '-s -w -H=windowsgui' -o '..\..\bin\arwatcher-viewer.exe' .
+    if ($LASTEXITCODE) { throw 'go build (desktop) failed' }
+  } finally { Pop-Location }
+  $hash = (Get-FileHash -LiteralPath 'bin\arwatcher-viewer.exe' -Algorithm SHA256).Hash
+  Write-Host "bin\arwatcher-viewer.exe SHA-256 $hash (unsigned)"
 } finally { Pop-Location }
