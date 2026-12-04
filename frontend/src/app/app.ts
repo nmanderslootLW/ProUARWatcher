@@ -372,7 +372,9 @@ export class App implements OnInit {
 
   run(what: 'reset' | 'save' | 'load' | 'export' | 'reload'): void {
     const s = this.state();
-    if (what === 'reload' && s) {
+    // A Refresh that found nothing new keeps the earlier baseline, so a Refresh pressed before the share was updated
+    // does not hide what arrives with the next one.
+    if (what === 'reload' && s && (!this.before() || this.newsText() !== 'nothing new')) {
       this.before.set({
         at: new Date().toTimeString().slice(0, 5),
         starts: new Map(s.evaluation.programs.map((o) => [o.image.toLowerCase(), o.starts])),
