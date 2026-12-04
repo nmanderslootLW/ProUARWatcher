@@ -61,7 +61,8 @@ if ($goHave -ne $goWant) { throw "Go is $goHave, go.mod pins ${goWant}: install 
 if (-not (Test-Path -LiteralPath (Join-Path $root 'frontend\src\app\core\primeui-license.ts'))) {
   throw 'frontend\src\app\core\primeui-license.ts is missing (PrimeUI key; see the .example.ts next to it)'
 }
-$dirty = (& git -C $root status --porcelain) -join "`n"
+# the files this build writes itself (SBOM, notices, evidence) may differ from git: a rebuild regenerates them
+$dirty = (& git -C $root status --porcelain | Where-Object { $_ -notmatch ' (legal/bom\.cdx\.json|legal/THIRD-PARTY-NOTICES\.txt|audit-evidence/)' }) -join "`n"
 if ($dirty) { throw "uncommitted changes: commit first, the release is built from what is in git`n$dirty" }
 $commit = (& git -C $root rev-parse --short HEAD).Trim()
 $name = "ARWatcher-v$version"
