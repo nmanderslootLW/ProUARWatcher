@@ -13,7 +13,10 @@ import { TagModule } from 'primeng/tag';
 import { ToastModule } from 'primeng/toast';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { TooltipModule } from 'primeng/tooltip';
+import { TreeModule } from 'primeng/tree';
+import { TreeNode } from 'primeng/api';
 import { Api, Choice, ChoiceOption, Outcome, Rule, State } from './core/api';
+import { allItems, buildPathTree, PathTreeNode } from './core/path-tree';
 import { ThemeService } from './core/theme.service';
 
 type Filter = 'all' | 'allowed' | 'denied' | 'blocked' | 'writable' | 'client' | 'new';
@@ -25,11 +28,47 @@ interface Before {
   blocks: Map<string, number>;
 }
 
+/** One entry of the Folders tab: a program (recorded, or only seen in a block event), or a Starts With rule on a folder. */
+interface FolderItem {
+  kind: 'program' | 'rule';
+  image: string; // program path, or the rule's value
+  o?: Outcome;
+  blocks?: number;
+  rule?: number; // index in the rule list
+  folder?: string; // the rule's folder, lower case, no trailing backslash
+}
+
+/** What a folder node shows: counts for everything below it. */
+interface FolderData {
+  allowed: number;
+  blocked: number;
+  denied: number;
+  arBlocks: number;
+  writable: boolean;
+  isNew: boolean;
+  rules: number[];
+}
+
+/** Path segments; a UNC path keeps \\server as its first segment. */
+function folderSegments(p: string): string[] {
+  const unc = p.startsWith('\\\\');
+  const parts = p.split('\\').filter(Boolean);
+  if (unc && parts.length) parts[0] = '\\\\' + parts[0];
+  return parts;
+}
+
+/** The folder of a Starts With rule that is switched on and names a plain folder (no variables or wildcards). */
+function folderRuleKey(r: Rule): string | null {
+  if (!r.on || r.match !== 3 || !r.value.endsWith('\\') || /[%*?]/.test(r.value)) return null;
+  if (!/^([a-z]:\\|\\\\)/i.test(r.value)) return null;
+  return folderSegments(r.value).join('\\').toLowerCase();
+}
+
 @Component({
   selector: 'arw-root',
   imports: [
     FormsModule, ButtonModule, InputTextModule, MessageModule, SelectModule, SelectButtonModule, TableModule,
-    TabsModule, TagModule, ToastModule, ToggleSwitchModule, TooltipModule,
+    TabsModule, TagModule, ToastModule, ToggleSwitchModule, TooltipModule, TreeModule,
   ],
   templateUrl: './app.html',
   styleUrl: './app.css',
@@ -354,6 +393,150 @@ export class App implements OnInit {
       return !q || o.image.toLowerCase().includes(q) || (o.signer ?? '').toLowerCase().includes(q) || o.users.some((u) => u.toLowerCase().includes(q));
     });
   });
+
+  // ---- Folders tab: the recorded programs and the folder rules in one tree (idea from the ProfileUnity Visualizer)
+
+  readonly folderSearchSig = signal('');
+  get folderSearch(): string { return this.folderSearchSig(); }
+  set folderSearch(v: string) { this.folderSearchSig.set(v); }
+  readonly folderExpandAllSig = signal(false);
+  get folderExpandAll(): boolean { return this.folderExpandAllSig(); }
+  set folderExpandAll(v: boolean) { this.folderExpandAllSig.set(v); }
+  readonly folderProblemsSig = signal(false);
+  get folderProblems(): boolean { return this.folderProblemsSig(); }
+  set folderProblems(v: boolean) { this.folderProblemsSig.set(v); }
+  readonly folderExpanded = signal<Record<string, boolean>>({});
+  readonly folderKey = signal<string | null>(null);
+
+  /** Programs (recorded or only seen in a block event) and Starts With rules, each placed in its folder. */
+  private readonly folderItems = computed((): FolderItem[] => {
+    const s = this.state();
+    if (!s) return [];
+    const blocks = new Map((s.recording.blockedByAR ?? []).map((b) => [b.image.toLowerCase(), b.events]));
+    const items: FolderItem[] = s.evaluation.programs.map((o) => ({ kind: 'program', image: o.image, o, blocks: blocks.get(o.image.toLowerCase()) ?? 0 }));
+    const recorded = new Set(items.map((i) => i.image.toLowerCase()));
+    for (const b of s.recording.blockedByAR ?? []) {
+      if (!recorded.has(b.image.toLowerCase())) items.push({ kind: 'program', image: b.image, blocks: b.events });
+    }
+    s.rules.forEach((r, i) => {
+      const f = folderRuleKey(r);
+      if (f) items.push({ kind: 'rule', image: r.value, rule: i, folder: f });
+    });
+    return items;
+  });
+
+  private readonly folderTree = computed(() => {
+    const rows = this.folderShown();
+    // a rule's own folder gets the rule; a program's folder is its path without the file name
+    return buildPathTree(rows, (it) => {
+      const parts = folderSegments(it.image);
+      return it.kind === 'rule' ? parts : parts.slice(0, -1);
+    });
+  });
+
+  /** The items the search and "only blocked or denied" leave; folder rules only show without either. */
+  private readonly folderShown = computed((): FolderItem[] => {
+    const q = this.folderSearch.trim().toLowerCase();
+    const only = this.folderProblems;
+    return this.folderItems().filter((it) => {
+      if (it.kind === 'rule') return !q && !only;
+      if (only && !((it.blocks ?? 0) > 0 ||(it.o && it.o.result !== 'allowed'))) return false;
+      return !q || it.image.toLowerCase().includes(q) || (it.o?.signer ?? '').toLowerCase().includes(q);
+    });
+  });
+
+  readonly folderNodes = computed((): TreeNode[] => {
+    const exp = this.folderExpanded();
+    const auto = this.folderExpandAll || !!this.folderSearch.trim() || this.folderProblems;
+    const news = this.news().programs;
+    const newBlocks = this.news().blocks;
+    const walk = (map: Map<string, PathTreeNode<FolderItem>>, parent: string, depth: number): TreeNode[] =>
+      [...map.values()]
+        .sort((a, b) => a.displaySegment.localeCompare(b.displaySegment))
+        .map((n) => {
+          const key = (parent ? parent + '\\' : '') + n.displaySegment.toLowerCase();
+          const all = allItems(n);
+          const progs = all.filter((i) => i.kind === 'program');
+          const data: FolderData = {
+            allowed: progs.filter((i) => i.o?.result === 'allowed').length,
+            blocked: progs.filter((i) => i.o?.result === 'blocked').length,
+            denied: progs.filter((i) => i.o?.result === 'denied').length,
+            arBlocks: progs.reduce((t, i) => t + (i.blocks ?? 0), 0),
+            writable: n.ownItems.some((i) => i.o?.userWritable),
+            isNew: progs.some((i) => news.has(i.image.toLowerCase()) || newBlocks.has(i.image.toLowerCase())),
+            rules: n.ownItems.filter((i) => i.kind === 'rule').map((i) => i.rule!),
+          };
+          return {
+            key,
+            label: n.displaySegment,
+            data,
+            icon: 'pi pi-folder',
+            expanded: auto || depth === 0 || !!exp[key],
+            leaf: n.children.size === 0,
+            children: n.children.size ? walk(n.children, key, depth + 1) : undefined,
+          };
+        });
+    return walk(this.folderTree(), '', 0);
+  });
+
+  readonly folderSelection = computed((): TreeNode | null => {
+    const k = this.folderKey();
+    if (!k) return null;
+    const find = (l: TreeNode[]): TreeNode | null => {
+      for (const n of l) {
+        if (n.key === k) return n;
+        const f = n.children ? find(n.children) : null;
+        if (f) return f;
+      }
+      return null;
+    };
+    return find(this.folderNodes());
+  });
+
+  /** The programs at and below the selected folder, and the folder rules that concern it. */
+  readonly folderDetail = computed(() => {
+    const k = this.folderKey();
+    const s = this.state();
+    if (!k || !s) return null;
+    const under = (p: string) => p.toLowerCase().startsWith(k + '\\');
+    const programs = this.folderShown().filter((i) => i.kind === 'program' && under(i.image));
+    const rules = this.folderItems()
+      .filter((i) => i.kind === 'rule' && (k + '\\').startsWith(i.folder! + '\\'))
+      .map((i) => ({ i: i.rule!, r: s.rules[i.rule!], scope: i.folder === k ? 'this folder' : 'a parent folder' }));
+    const below = this.folderItems()
+      .filter((i) => i.kind === 'rule' && i.folder!.startsWith(k + '\\'))
+      .map((i) => ({ i: i.rule!, r: s.rules[i.rule!], scope: 'a subfolder' }));
+    return { path: this.folderPath(k), programs, rules: [...rules, ...below] };
+  });
+
+  /** The selected folder as written in the recording (the key is lower case). */
+  private folderPath(k: string): string {
+    const hit = this.folderItems().find((i) => i.image.toLowerCase().startsWith(k + '\\'));
+    return hit ? hit.image.slice(0, k.length) : k;
+  }
+
+  folderSelect(e: { node: TreeNode }): void {
+    this.folderKey.set((e.node.key as string) ?? null);
+  }
+
+  folderToggle(e: { node: TreeNode }, open: boolean): void {
+    const k = e.node.key as string;
+    this.folderExpanded.update((cur) => {
+      const next = { ...cur };
+      if (open) next[k] = true;
+      else delete next[k];
+      return next;
+    });
+  }
+
+  ruleNumbers(l: number[]): string {
+    return l.map((i) => i + 1).join(', ');
+  }
+
+  relative(image: string): string {
+    const k = this.folderKey();
+    return k ? image.slice(k.length + 1) : image;
+  }
 
   resultSeverity(r: string): 'success' | 'danger' | 'warn' {
     return r === 'allowed' ? 'success' : r === 'denied' ? 'danger' : 'warn';

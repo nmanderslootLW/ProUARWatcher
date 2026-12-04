@@ -46,6 +46,7 @@
       <p-tab value="rules">Rules ({{ rules().length }})</p-tab>
       <p-tab value="choices">Choices ({{ s.choices.length }})</p-tab>
       <p-tab value="programs">Programs ({{ s.evaluation.programs.length }})</p-tab>
+      <p-tab value="folders">Folders</p-tab>
       <p-tab value="blocked">Blocked by AR ({{ blocked().length }})</p-tab>
       <p-tab value="recording">Recording</p-tab>
     </p-tablist>
@@ -162,6 +163,91 @@
           </ng-template>
           <ng-template #emptymessage><tr><td colspan="7" class="muted">No programs match.</td></tr></ng-template>
         </p-table>
+      </p-tabpanel>
+
+      <p-tabpanel value="folders">
+        <div class="folders">
+          <div class="folder-side">
+            <input pInputText pSize="small" class="search" [(ngModel)]="folderSearch" placeholder="Search program or signer" aria-label="Search folders" />
+            <label class="switch"><p-toggleswitch [(ngModel)]="folderProblems" /> Only blocked or denied</label>
+            <label class="switch"><p-toggleswitch [(ngModel)]="folderExpandAll" /> Expand all</label>
+            <p class="legend">
+              <span class="pi pi-check-circle ok"></span> allowed · <span class="pi pi-ban warn"></span> blocked (no rule) ·
+              <span class="pi pi-times-circle bad"></span> denied · <span class="pi pi-lock bad"></span> blocked by AR ·
+              <span class="pi pi-bookmark"></span> folder rule · <span class="pi pi-pencil warn"></span> users can write here
+            </p>
+            <p-tree [value]="folderNodes()" selectionMode="single" [selection]="folderSelection()" (onNodeSelect)="folderSelect($event)"
+              (onNodeExpand)="folderToggle($event, true)" (onNodeCollapse)="folderToggle($event, false)">
+              <ng-template #node let-node>
+                <span class="fnode">
+                  <span>{{ node.label }}</span>
+                  @if (node.data.allowed) { <span class="cnt ok" [pTooltip]="node.data.allowed + ' allowed'"><span class="pi pi-check-circle"></span>{{ node.data.allowed }}</span> }
+                  @if (node.data.blocked) { <span class="cnt warn" [pTooltip]="node.data.blocked + ' blocked, no rule applies'"><span class="pi pi-ban"></span>{{ node.data.blocked }}</span> }
+                  @if (node.data.denied) { <span class="cnt bad" [pTooltip]="node.data.denied + ' denied by a rule'"><span class="pi pi-times-circle"></span>{{ node.data.denied }}</span> }
+                  @if (node.data.arBlocks) { <span class="cnt bad" [pTooltip]="node.data.arBlocks + ' block event(s) from Application Restrictions'"><span class="pi pi-lock"></span>{{ node.data.arBlocks }}</span> }
+                  @if (node.data.rules.length) { <span class="cnt" [pTooltip]="'Starts With rule ' + ruleNumbers(node.data.rules)"><span class="pi pi-bookmark"></span></span> }
+                  @if (node.data.writable) { <span class="cnt warn" pTooltip="Users can write here"><span class="pi pi-pencil"></span></span> }
+                  @if (node.data.isNew) { <p-tag value="new" severity="info" /> }
+                </span>
+              </ng-template>
+            </p-tree>
+            @if (!folderNodes().length) { <p class="muted">No folders match.</p> }
+          </div>
+          <div class="folder-detail">
+            @if (folderDetail(); as d) {
+              <h3 class="mono">{{ d.path }}</h3>
+              @if (d.rules.length) {
+                <ul class="folder-rules">
+                  @for (x of d.rules; track x.i) {
+                    <li>
+                      <a class="link" (click)="showRule(x.i)" (keydown.enter)="showRule(x.i)" tabindex="0">rule {{ x.i + 1 }}</a>
+                      <p-tag [value]="x.r.action ? 'Deny' : 'Allow'" [severity]="x.r.action ? 'danger' : 'success'" />
+                      <span class="mono">{{ matchName(x.r.match) }} {{ x.r.value }}</span>
+                      <span class="muted">on {{ x.scope }}</span>
+                    </li>
+                  }
+                </ul>
+              } @else {
+                <p class="muted">No Starts With rule on this folder or a parent folder; signer, hash or file rules decide here.</p>
+              }
+              <p-table [value]="d.programs" sortField="o.starts" [sortOrder]="-1" styleClass="p-datatable-sm" [tableStyle]="{ 'min-width': '40rem' }">
+                <ng-template #header>
+                  <tr><th>Program</th><th>Signer</th><th>Starts</th><th>With these rules</th><th class="narrow">Rule</th></tr>
+                </ng-template>
+                <ng-template #body let-i>
+                  <tr>
+                    <td class="mono">{{ relative(i.image) }}
+                      @if (newOf(i.image)?.isNew || newBlockOf(i.image)?.isNew) { <p-tag value="new" severity="info" /> }
+                      @if (i.o?.userWritable) { <p-tag value="user-writable" severity="warn" /> }
+                    </td>
+                    <td>{{ i.o?.signer }}</td>
+                    <td>{{ i.o?.starts ?? 0 }}</td>
+                    <td>
+                      @if (i.o) {
+                        <p-tag [value]="i.o.result" [severity]="resultSeverity(i.o.result)" />
+                        @if (i.o.by >= 0) {
+                          <a class="link" (click)="showRule(i.o.by)" (keydown.enter)="showRule(i.o.by)" tabindex="0">{{ decided(i.o) }}</a>
+                        } @else { <span class="muted"> {{ decided(i.o) }}</span> }
+                      } @else { <span class="muted">start not recorded</span> }
+                      @if (i.blocks) { <span class="more spaced">{{ i.blocks }}× blocked by AR</span> }
+                    </td>
+                    <td>
+                      @if (i.o) {
+                        <p-select [options]="ruleOptions().get(i.o.image) ?? []" optionLabel="label" optionValue="value" placeholder="Add rule" [ngModel]="null"
+                          (ngModelChange)="pick(i.o, $event)" appendTo="body" size="small" [ariaLabel]="'Add a rule for ' + i.image" styleClass="add-rule" />
+                      }
+                    </td>
+                  </tr>
+                </ng-template>
+                <ng-template #emptymessage><tr><td colspan="5" class="muted">No recorded programs in this folder.</td></tr></ng-template>
+              </p-table>
+            } @else {
+              <p class="hint">Pick a folder. Each folder counts the programs below it: allowed, blocked because no rule applies, denied, and
+                blocked by Application Restrictions during the recording. A bookmark marks a folder with its own Starts With rule, a pencil a
+                folder users can write in.</p>
+            }
+          </div>
+        </div>
       </p-tabpanel>
 
       <p-tabpanel value="choices">

@@ -19,7 +19,8 @@ ProfileUnity Management Console can import.
    - `arwatcher-viewer.exe <files or folders> --name <Name> [--out <folder>]`: the rule viewer in its own window
      (`arwatcher.exe view` with the same arguments opens it in the browser instead). Start from the proposal, switch,
      edit and add rules, see per program what the set does, save the set and export the same three files. Without
-     arguments the window opens the last recording again; *Refresh* reads it again while the window stays open and marks what came in since.
+     arguments the window opens the last recording again; *Refresh* reads it again while the window stays open and marks what came in since. The *Folders* tab shows the
+     programs and folder rules as a folder tree.
 4. Import the configuration in the Console and try it on a test user first. `report.html` is the read-only copy of
    the exported set, for people without the tool.
 5. `arwatcher.exe uninstall` on the clients when the learning period is over.

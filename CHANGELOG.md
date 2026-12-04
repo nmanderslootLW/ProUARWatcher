@@ -6,6 +6,10 @@ single source of truth.
 ## [Unreleased]
 
 ### Added
+- 2026-12-04, 0.3.0: viewer tab *Folders*: the recorded programs and the Starts With folder rules in one folder tree
+  (idea and tree code from the ProfileUnity Visualizer). Each folder counts what is below it (allowed, blocked with no
+  rule, denied, blocked by Application Restrictions), marks its own folder rule, user-writable folders and what is new
+  since Refresh; picking a folder lists its programs, the deciding rule and the folder rules that concern it.
 - 2026-12-04, 0.3.0: after *Refresh* the viewer shows what came in since: a line "Since Refresh at HH:MM" with the
   number of new programs, extra starts and block events, a *new* tag or "+N starts" / "+N blocked" on the rows, and a
   Programs filter *New since Refresh*.
