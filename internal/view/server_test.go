@@ -118,4 +118,16 @@ func TestEditSaveExport(t *testing.T) {
 			t.Error(err)
 		}
 	}
+	// The exported report is the read-only copy of the chosen set, and says so.
+	if b, err := os.ReadFile(filepath.Join(out, "report.html")); err != nil || !strings.Contains(string(b), "AR Watcher rule set: Contoso") ||
+		!strings.Contains(string(b), "read-only copy") {
+		t.Errorf("report.html does not name the chosen set (%v)", err)
+	}
+	if b, _ := os.ReadFile(filepath.Join(out, "recommendation.json")); !strings.Contains(string(b), `"source": "viewer"`) &&
+		!strings.Contains(string(b), `"source":"viewer"`) {
+		t.Error("recommendation.json has no source viewer")
+	}
+	if st.Notes == nil {
+		t.Error("state has no notes list")
+	}
 }

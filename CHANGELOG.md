@@ -5,6 +5,13 @@ single source of truth.
 
 ## [Unreleased]
 
+### Changed
+- 2026-12-04, 0.3.0: the viewer is the one screen; `report.html` is the read-only copy of a rule set for people without
+  the tool (from the viewer's Export, or the proposal from `recommend`). It says which of the two it shows
+  (`source` in `recommendation.json`: `proposal` or `viewer`). The viewer now also shows the notes (collapsed, above the
+  rules) and a filter for programs the client allows by its own built-in rules, so nothing is only in the report. The
+  program list's pager hides when there is one page.
+
 ### Added
 - 2026-12-03, 0.3.0: rule viewer, `view <files or folders...> --name NAME [--out DIR] [--knowledge FILE]
   [--exclude PREFIX] [--no-open]`. Starts from the proposal; rules can be switched on and off, edited (action, match

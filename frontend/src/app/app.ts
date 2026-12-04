@@ -16,7 +16,7 @@ import { TooltipModule } from 'primeng/tooltip';
 import { Api, Outcome, Rule, State } from './core/api';
 import { ThemeService } from './core/theme.service';
 
-type Filter = 'all' | 'allowed' | 'denied' | 'blocked' | 'writable';
+type Filter = 'all' | 'allowed' | 'denied' | 'blocked' | 'writable' | 'client';
 
 @Component({
   selector: 'arw-root',
@@ -54,6 +54,7 @@ export class App implements OnInit {
   readonly filters = [
     { label: 'All', value: 'all' }, { label: 'Allowed', value: 'allowed' }, { label: 'Blocked', value: 'blocked' },
     { label: 'Denied', value: 'denied' }, { label: 'User-writable', value: 'writable' },
+    { label: 'By the client', value: 'client' },
   ];
 
   readonly ev = computed(() => this.state()?.evaluation);
@@ -179,15 +180,16 @@ export class App implements OnInit {
     return v.length > 64 ? v.slice(0, 30) + '…' + v.slice(-30) : v;
   }
 
-  programs(): Outcome[] {
+  /** A computed, not a method: the table gets a new array only when the filter, the search or the evaluation changes. */
+  readonly programs = computed((): Outcome[] => {
     const ev = this.ev();
     if (!ev) return [];
     const q = this.search.trim().toLowerCase();
     return ev.programs.filter((o) => {
-      if (this.filter === 'writable' ? !o.userWritable : this.filter !== 'all' && o.result !== this.filter) return false;
+      if (this.filter === 'writable' ? !o.userWritable : this.filter === 'client' ? !o.byBuiltIn : this.filter !== 'all' && o.result !== this.filter) return false;
       return !q || o.image.toLowerCase().includes(q) || (o.signer ?? '').toLowerCase().includes(q) || o.users.some((u) => u.toLowerCase().includes(q));
     });
-  }
+  });
 
   resultSeverity(r: string): 'success' | 'danger' | 'warn' {
     return r === 'allowed' ? 'success' : r === 'denied' ? 'danger' : 'warn';

@@ -41,7 +41,7 @@ var funcs = template.FuncMap{
 
 var page = template.Must(template.New("r").Funcs(funcs).Parse(`<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AR Watcher recommendation {{.Name}}</title>
+<title>AR Watcher {{if eq .Source "viewer"}}rule set{{else}}recommendation{{end}} {{.Name}}</title>
 <style>
 :root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--muted:#5d6675;--line:#dde1e7;--accent:#0b6e99;--allow:#1f7a3d;--deny:#a3302b;--int:#7a4b00;--intbg:#fff3d6}
 @media (prefers-color-scheme:dark){:root{--bg:#14171c;--card:#1d2128;--ink:#e6e9ee;--muted:#9aa3b2;--line:#323844;--accent:#5bb5e0;--allow:#5cc07d;--deny:#e57b74;--int:#f0c36a;--intbg:#3a2f17}}
@@ -59,17 +59,19 @@ th{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}td.v{fon
 details summary{cursor:pointer;color:var(--accent)}ul.p{margin:4px 0 0;padding-left:18px;font-family:Consolas,monospace;font-size:12px;word-break:break-all}
 .small{font-size:12px;color:var(--muted)}
 </style></head><body><main>
-<h1>AR Watcher recommendation: {{.Name}}</h1>
+<h1>AR Watcher {{if eq .Source "viewer"}}rule set{{else}}recommendation{{end}}: {{.Name}}</h1>
 <div class="sub">{{.Tool}} {{.Version}} · <span class="tag int">Internal - Liquidware only</span> · generated {{short .Generated}} UTC ·
 recorded {{short (index .Period 0)}} to {{short (index .Period 1)}} UTC</div>
 <div class="cards">
-<div class="card"><b>{{len .Rules}}</b>proposed rules</div>
+<div class="card"><b>{{len .Rules}}</b>{{if eq .Source "viewer"}}rules{{else}}proposed rules{{end}}</div>
 <div class="card"><b>{{len .Review}}</b>programs to review</div>
 <div class="card"><b>{{len .Covered}}</b>allowed by the client itself</div>
 <div class="card"><b>{{.Counted}}</b>user starts counted</div>
 <div class="card"><b>{{len .Inputs}}</b>files read</div>
 </div>
-<div class="box"><b>How to read this.</b> The rules are a proposal for "deny all, except": the list starts with an Allow
+<div class="box"><b>How to read this.</b> A read-only copy for people without the tool; the rules are composed and
+changed in the AR Watcher viewer (<code>arwatcher-viewer.exe</code>). {{if eq .Source "viewer"}}These are the rules an
+admin chose in the viewer{{else}}These rules are the proposal{{end}} for "deny all, except": the list starts with an Allow
 rule, and the first rule that applies to a user sets the mode, so the order matters. Every rule says why it was chosen.
 Programs no rule should cover by its location (places users can write to) are listed under <i>Review</i> with a rule
 you could add for that one program. The Console configuration <code>Configuration-ARWatcher-{{.Name}}.json</code> holds
@@ -77,7 +79,7 @@ the same rules, with no configuration filter: set the filter in the Console befo
 user first.{{if .Unreviewed}} <span class="tag int">Internal</span> marks rules and remarks that rest on lab knowledge not
 yet cleared by product management.{{end}}</div>
 
-<h2>Proposed rules</h2>
+<h2>{{if eq .Source "viewer"}}Rules{{else}}Proposed rules{{end}}</h2>
 <div class="wrap"><table><tr><th>#</th><th>Action</th><th>Match</th><th>Value</th><th>Why</th><th>Covers</th></tr>
 {{range .Rules}}<tr><td>{{.Seq}}</td><td class="{{if eq .Action 1}}deny{{else}}allow{{end}}">{{action .Action}}</td>
 <td>{{match .Match}}</td><td class="v">{{.Value}}</td>
@@ -88,7 +90,7 @@ yet cleared by product management.{{end}}</div>
 {{end}}</table></div>
 
 <h2>Review</h2>
-<p class="small">Programs no rule is proposed for. Add the suggested rule only for programs that are meant to run.</p>
+<p class="small">{{if eq .Source "viewer"}}Programs the set does not allow.{{else}}Programs no rule is proposed for.{{end}} Add the suggested rule only for programs that are meant to run.</p>
 <div class="wrap"><table><tr><th>Program</th><th>Place</th><th>Signer</th><th>Why no rule</th><th>Rule you could add</th><th>Starts</th><th>Users</th></tr>
 {{range .Review}}<tr><td class="v">{{.Image}}</td><td>{{.Class}}{{if .UserWritable}}, user-writable{{end}}</td><td>{{.Signer}}</td>
 <td>{{.Reason}}{{if .Internal}} <span class="tag int">Internal</span>{{end}}</td><td class="v">{{.Suggestion}}</td>

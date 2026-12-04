@@ -136,6 +136,7 @@ type Result struct {
 	Classification   string    `json:"classification"`
 	Generated        string    `json:"generated"`
 	Name             string    `json:"name"`
+	Source           string    `json:"source"` // proposal (recommend) or viewer (the set an admin chose)
 	KnowledgeVersion string    `json:"knowledgeVersion"`
 	KnowledgeFiles   []string  `json:"knowledgeFiles"`
 	Unreviewed       []string  `json:"knowledgeNotReviewed,omitempty"`
@@ -582,12 +583,12 @@ func propose(r *Result, progs map[string]*prog, k *knowledge.Set) {
 		r.Rules = append(r.Rules, p.rule)
 	}
 	sort.Slice(r.Review, func(i, j int) bool { return r.Review[i].Covers.Starts > r.Review[j].Covers.Starts })
-	for _, e := range k.Of("note") {
-		r.Notes = append(r.Notes, Note{Text: e.Effect.Text, Label: e.Label, Knowledge: e.ID, Internal: e.Internal})
-	}
+	mode := "denyAllExcept"
 	if len(r.Rules) == 0 || r.Rules[0].Action != ActionAllow {
-		r.Notes = append(r.Notes, Note{Text: "The list does not start with an Allow rule, so it does not switch users to deny all, except."})
+		mode = "other"
 	}
+	r.Source = "proposal"
+	r.Notes = Notes(mode, k)
 }
 
 // cand is a fixed rule that matches a program.

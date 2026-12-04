@@ -90,6 +90,23 @@
   color: var(--p-text-muted-color);
   font-size: var(--text-sm);
 }
+.notes-box {
+  margin: 0 0 0.75rem;
+  font-size: var(--text-sm);
+}
+.notes-box summary {
+  cursor: pointer;
+  color: var(--p-primary-color);
+}
+.notes {
+  list-style: none;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  font-size: var(--text-sm);
+}
+.notes li {
+  margin-bottom: 0.25rem;
+}
 .muted {
   color: var(--p-text-muted-color);
 }

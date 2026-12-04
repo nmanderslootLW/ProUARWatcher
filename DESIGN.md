@@ -413,6 +413,11 @@ inputs and writes into `--out`.
 
 Rules resting on internal knowledge keep their Internal mark in the viewer and the outputs.
 
+Nico, 2026-12-04: the report may become part of the viewer. So the viewer is the one screen, and everything the report
+shows is also in the viewer (notes; programs allowed by the client's built-in rules as a filter). `report.html` stays
+as the read-only copy of a rule set for people without the tool and as a record next to the imported configuration;
+it is written by the viewer's Export (the chosen set) and by `recommend` (the proposal), and says which.
+
 Built 2026-12-03 (0.3.0): all of the above, `arwatcher-viewer.exe` included. Choices: the window takes the arguments
 of `view` and remembers the last ones (no folder picker yet); adding a rule from a program uses a dropdown per row
 (PrimeNG's popup menu did not render its items in the zoneless app); an Allow added from a program goes after the

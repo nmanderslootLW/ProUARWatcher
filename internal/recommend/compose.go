@@ -35,13 +35,21 @@ func (d *Data) Compose(rules []Rule, on []bool, k *knowledge.Set) *Result {
 				Reason: "a Deny rule in the set blocks it", Covers: c.done()})
 		}
 	}
-	for _, e := range k.Of("note") {
-		r.Notes = append(r.Notes, Note{Text: e.Effect.Text, Label: e.Label, Knowledge: e.ID, Internal: e.Internal})
-	}
-	if ev.Mode != "denyAllExcept" {
-		r.Notes = append(r.Notes, Note{Text: "The list does not start with an Allow rule, so it does not switch users to deny all, except."})
-	}
+	r.Source = "viewer"
+	r.Notes = Notes(ev.Mode, k)
 	return r
+}
+
+// Notes: the remarks for a rule set, the knowledge file's notes first. mode is Evaluation.Mode.
+func Notes(mode string, k *knowledge.Set) []Note {
+	n := []Note{}
+	for _, e := range k.Of("note") {
+		n = append(n, Note{Text: e.Effect.Text, Label: e.Label, Knowledge: e.ID, Internal: e.Internal})
+	}
+	if mode != "denyAllExcept" {
+		n = append(n, Note{Text: "The list does not start with an Allow rule, so it does not switch users to deny all, except."})
+	}
+	return n
 }
 
 func suggestion(o Outcome) string {

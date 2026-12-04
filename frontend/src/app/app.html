@@ -25,7 +25,7 @@
     <div class="metric poor"><span class="label">Denied</span><b>{{ s.evaluation.counts.denied }}</b><span class="muted">programs · {{ s.evaluation.counts.deniedStarts }} starts</span></div>
     <div class="actions">
       <p-button label="Export" icon="pi pi-download" (onClick)="run('export')" [disabled]="busy()"
-        pTooltip="Writes recommendation.json, report.html and the Console configuration with the rules that are on" tooltipPosition="bottom" />
+        pTooltip="Writes the Console configuration, recommendation.json and report.html (a read-only copy of this set, for people without the tool) with the rules that are on" tooltipPosition="bottom" />
       <p-button label="Save set" icon="pi pi-save" severity="secondary" (onClick)="run('save')" [disabled]="busy()" />
       <p-button label="Open saved" icon="pi pi-folder-open" severity="secondary" (onClick)="run('load')" [disabled]="busy()" />
       <p-button label="Start again" icon="pi pi-replay" severity="secondary" [text]="true" (onClick)="run('reset')" [disabled]="busy()"
@@ -45,6 +45,20 @@
           The first rule that is on sets the mode: an Allow first gives <i>deny all, except</i>. When several rules match
           a program, the most specific one decides (match type, then the longer value, then Deny). Drag rows to reorder.
         </p>
+        @if (s.notes.length) {
+          <details class="notes-box">
+          <summary>Notes ({{ s.notes.length }})</summary>
+          <ul class="notes" aria-label="Notes">
+            @for (n of s.notes; track $index) {
+              <li>
+                <span class="pi pi-info-circle"></span> {{ n.text }}
+                @if (n.internal) { <p-tag value="Internal" severity="warn" /> }
+                @if (n.label) { <p-tag [value]="n.label" severity="secondary" /> }
+              </li>
+            }
+          </ul>
+          </details>
+        }
         <p-table [value]="rules()" (onRowReorder)="reorder()" dataKey="id" styleClass="p-datatable-sm" [tableStyle]="{ 'min-width': '60rem' }">
           <ng-template #header>
             <tr>
@@ -94,7 +108,7 @@
           <p-selectbutton [options]="filters" optionLabel="label" optionValue="value" [(ngModel)]="filter" [allowEmpty]="false" size="small" />
           <input pInputText pSize="small" class="search" [(ngModel)]="search" placeholder="Search program, signer or user" aria-label="Search" />
         </div>
-        <p-table [value]="programs()" [paginator]="true" [rows]="50" sortField="starts" [sortOrder]="-1" styleClass="p-datatable-sm"
+        <p-table [value]="programs()" [paginator]="programs().length > 50" [rows]="50" sortField="starts" [sortOrder]="-1" styleClass="p-datatable-sm"
           [tableStyle]="{ 'min-width': '60rem' }">
           <ng-template #header>
             <tr>

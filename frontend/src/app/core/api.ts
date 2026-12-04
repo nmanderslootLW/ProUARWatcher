@@ -91,6 +91,7 @@ export interface State {
   knowledge: { version: string; files: string[]; counts: string; unreviewed: number };
   rules: Rule[];
   evaluation: Evaluation;
+  notes: { text: string; label?: string; knowledge?: string; internal?: boolean }[];
   matchNames: Record<string, string>;
   saved?: string;
   files?: string[];

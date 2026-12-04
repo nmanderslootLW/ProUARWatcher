@@ -164,6 +164,7 @@ type stateOut struct {
 	Knowledge  knowledgeOut         `json:"knowledge"`
 	Rules      []Rule               `json:"rules"`
 	Evaluation recommend.Evaluation `json:"evaluation"`
+	Notes      []recommend.Note     `json:"notes"`
 	MatchNames map[int]string       `json:"matchNames"`
 	Saved      string               `json:"saved,omitempty"`
 	Files      []string             `json:"files,omitempty"`
@@ -180,10 +181,11 @@ type knowledgeOut struct {
 func (s *Server) snapshot() stateOut {
 	k := s.cfg.Knowledge
 	rules, on := s.recRules()
+	ev := s.cfg.Data.Evaluate(rules, on, k)
 	return stateOut{Tool: s.cfg.Tool, Version: s.cfg.Version, Name: s.cfg.Name, Out: s.cfg.Out,
 		Header: s.cfg.Data.Header(k), Rules: append([]Rule{}, s.rules...),
 		Knowledge:  knowledgeOut{Version: k.Version, Files: k.Files, Counts: k.Counts(), Unreviewed: len(k.Unreviewed())},
-		Evaluation: s.cfg.Data.Evaluate(rules, on, k), MatchNames: recommend.MatchName}
+		Evaluation: ev, Notes: recommend.Notes(ev.Mode, k), MatchNames: recommend.MatchName}
 }
 
 func (s *Server) recRules() ([]recommend.Rule, []bool) {
