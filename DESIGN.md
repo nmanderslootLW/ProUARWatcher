@@ -351,17 +351,22 @@ has them VERIFIED on 6.9.5.9783 (cleared for use). Worth passing to its maintain
 
 1. ~~Console reference export~~: answered 2026-12-03, the fields come from SessionLab's generated configurations
    (section 7).
-2. **Code-signing certificate**: SessionLab signs with its self-signed lab certificate
+2. ~~Code-signing certificate~~: answered 2026-12-04, an own self-signed lab certificate for AR Watcher only (not
+   SessionLab's, so a Signed rule on SessionLab's certificate does not allow AR Watcher too). Made with the release
+   build. Was: SessionLab signs with its self-signed lab certificate
    (`CN=SessionLab Lab Code Signing (Internal - Liquidware only)`); same certificate, a new one for AR Watcher, or a
    company certificate? Note: if AR Watcher is signed with the SessionLab lab certificate, a SessionLab plan with a
    Signed rule on that CN would also allow AR Watcher.
 3. **Test clients**: may AR Watcher use the SessionLab client `MANCL695-01` / Console `manpu695-01`, or own VMs?
    Collecting on a client that runs SessionLab plans would record the lab's probes.
-4. **Overlap** with ProUAppRestrictionsCreator / AppRestrictionRulebuilder (section 13): build AR Watcher as its
+4. ~~Overlap~~: answered 2026-12-04, AR Watcher does the tuning once AR is on (section 17, a *Blocked by AR* tab);
+   ARCreator stays the tool for clients where no collector may be installed; no `arcreator.csv` for now. Was: overlap
+   with ProUAppRestrictionsCreator / AppRestrictionRulebuilder (section 13): build AR Watcher as its
    own tool, and/or add the `arcreator.csv` output? Since 2026-12-03 also: does AR Watcher take on tuning after AR is
    on (section 17), leaving ARCreator for clients without a collector?
 5. **Git**: may a local repository be created in `C:\ProUARWatcher` (no remote)?
-6. **Internal knowledge**: a draft `rules-knowledge.json` has been prepared from SessionLab (gitignored); Nico to
+6. **Internal knowledge**: 2026-12-04, Nico reviews the unreviewed entries on a local checklist page
+   (`lab/knowledge-review.html`, gitignored: it shows internal knowledge). Was: a draft `rules-knowledge.json` has been prepared from SessionLab (gitignored); Nico to
    review which entries may be used.
 
 ## 15. Plan after the start
@@ -460,6 +465,8 @@ To avoid a third rule generator, AR Watcher could also write `arcreator.csv` (se
 3. Per blocked program: add a rule from the same suggestions as today, or mark it *keep blocked* (stored in the rule
    set file, so it does not come back on the next recording).
 4. Export as today: the changed set as Console configuration, with the added rules marked as added in phase 3.
+
+Decided 2026-12-04 (Nico): AR Watcher does this; ARCreator stays for clients without a collector.
 
 **Lab questions (SessionLab, before building).**
 
