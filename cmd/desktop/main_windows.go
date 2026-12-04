@@ -164,6 +164,7 @@ func main() {
 		Height:      h,
 		AssetServer: &assetserver.Options{Handler: proxy},
 		OnStartup:   func(ctx context.Context) { appCtx = ctx },
+		OnDomReady:  func(ctx context.Context) { setWindowIcon() },
 		OnShutdown:  func(ctx context.Context) { stopServer() },
 	})
 	if err != nil {

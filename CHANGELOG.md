@@ -6,6 +6,9 @@ single source of truth.
 ## [Unreleased]
 
 ### Added
+- 2026-12-04, 0.3.0: icon and file properties for `arwatcher.exe` and `arwatcher-viewer.exe` (`assets/arwatcher.ico`:
+  the Application Restrictions module icon with binoculars and the Spark logo small, simplified at 16 and 24 px;
+  made by `assets/icon/make_icon.py`); the viewer window and its taskbar button show it too.
 - 2026-12-04, 0.3.0: viewer tab *Folders*: the recorded programs and the Starts With folder rules in one folder tree
   (idea and tree code from the ProfileUnity Visualizer). Each folder counts what is below it (allowed, blocked with no
   rule, denied, blocked by Application Restrictions), marks its own folder rule, user-writable folders and what is new

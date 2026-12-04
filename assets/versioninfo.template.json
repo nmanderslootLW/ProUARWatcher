@@ -1,0 +1,27 @@
+{
+  "FixedFileInfo": {
+    "FileVersion": { "Major": __MAJOR__, "Minor": __MINOR__, "Patch": __PATCH__, "Build": 0 },
+    "ProductVersion": { "Major": __MAJOR__, "Minor": __MINOR__, "Patch": __PATCH__, "Build": 0 },
+    "FileFlagsMask": "3f",
+    "FileFlags ": "00",
+    "FileOS": "040004",
+    "FileType": "01",
+    "FileSubType": "00"
+  },
+  "StringFileInfo": {
+    "Comments": "Liquidware Sparks Tool: community/field-contributed, not a Liquidware commercial product. Provided AS IS. Internal - Liquidware only.",
+    "CompanyName": "Nico Mandersloot",
+    "FileDescription": "__DESCRIPTION__",
+    "FileVersion": "__VERSION__",
+    "InternalName": "__NAME__",
+    "LegalCopyright": "Nico Mandersloot",
+    "LegalTrademarks": "",
+    "OriginalFilename": "__NAME__.exe",
+    "PrivateBuild": "",
+    "ProductName": "AR Watcher",
+    "ProductVersion": "__VERSION__",
+    "SpecialBuild": ""
+  },
+  "VarFileInfo": { "Translation": { "LangID": "0409", "CharsetID": "04B0" } },
+  "IconPath": "../../assets/arwatcher.ico"
+}
