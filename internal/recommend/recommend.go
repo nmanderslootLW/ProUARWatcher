@@ -148,6 +148,7 @@ type Result struct {
 	Review           []Review  `json:"review"`
 	Covered          []Covered `json:"coveredByClient"`
 	AREvents         []AREvent `json:"arEvents"`
+	Blocked          []Blocked `json:"blockedByAR"`
 	Notes            []Note    `json:"notes"`
 }
 
@@ -239,6 +240,7 @@ func Read(paths []string, o Options) (*Data, error) {
 			r.Period[1] = in.To
 		}
 	}
+	r.Blocked = blockEvents(r.AREvents, progs, o.Exclude)
 	return &Data{base: *r, progs: progs}, nil
 }
 

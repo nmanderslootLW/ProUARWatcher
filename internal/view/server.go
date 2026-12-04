@@ -14,6 +14,7 @@ import (
 	"os"
 	"path"
 	"path/filepath"
+	"sort"
 	"strings"
 	"sync"
 	"time"
@@ -55,6 +56,7 @@ type Server struct {
 	sess  *session
 	mu    sync.Mutex
 	rules []Rule
+	kept  map[string]bool // programs (lower case path) kept blocked: blocked by AR and meant to stay so
 	seq   int
 	stop  chan struct{}
 }
@@ -111,6 +113,7 @@ func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /api/state", s.state)
 	mux.HandleFunc("PUT /api/rules", s.putRules)
+	mux.HandleFunc("PUT /api/kept", s.putKept)
 	mux.HandleFunc("POST /api/reset", s.reset)
 	mux.HandleFunc("POST /api/save", s.save)
 	mux.HandleFunc("POST /api/load", s.load)
@@ -165,6 +168,7 @@ type stateOut struct {
 	Rules      []Rule               `json:"rules"`
 	Evaluation recommend.Evaluation `json:"evaluation"`
 	Notes      []recommend.Note     `json:"notes"`
+	Kept       []string             `json:"kept"`
 	MatchNames map[int]string       `json:"matchNames"`
 	Saved      string               `json:"saved,omitempty"`
 	Files      []string             `json:"files,omitempty"`
@@ -185,7 +189,7 @@ func (s *Server) snapshot() stateOut {
 	return stateOut{Tool: s.cfg.Tool, Version: s.cfg.Version, Name: s.cfg.Name, Out: s.cfg.Out,
 		Header: s.cfg.Data.Header(k), Rules: append([]Rule{}, s.rules...),
 		Knowledge:  knowledgeOut{Version: k.Version, Files: k.Files, Counts: k.Counts(), Unreviewed: len(k.Unreviewed())},
-		Evaluation: ev, Notes: recommend.Notes(ev.Mode, k), MatchNames: recommend.MatchName}
+		Evaluation: ev, Notes: recommend.Notes(ev.Mode, k), Kept: s.keptList(), MatchNames: recommend.MatchName}
 }
 
 func (s *Server) recRules() ([]recommend.Rule, []bool) {
@@ -229,6 +233,54 @@ func (s *Server) putRules(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, s.snapshot())
 }
 
+// putKept replaces the list of programs kept blocked (paths as shown in the Blocked by AR tab).
+func (s *Server) putKept(w http.ResponseWriter, r *http.Request) {
+	var in struct {
+		Kept []string `json:"kept"`
+	}
+	if err := json.NewDecoder(io.LimitReader(r.Body, 1<<20)).Decode(&in); err != nil {
+		writeErr(w, http.StatusBadRequest, "kept: "+err.Error())
+		return
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.kept = keptSet(in.Kept)
+	writeJSON(w, s.snapshot())
+}
+
+func keptSet(l []string) map[string]bool {
+	m := map[string]bool{}
+	for _, p := range l {
+		if p = strings.TrimSpace(p); p != "" && len(p) <= 1024 {
+			m[strings.ToLower(p)] = true
+		}
+	}
+	return m
+}
+
+// keptList: the kept programs as their paths appear in the recording, sorted.
+func (s *Server) keptList() []string {
+	out := []string{}
+	for _, b := range s.cfg.Data.Header(s.cfg.Knowledge).Blocked {
+		if s.kept[strings.ToLower(b.Image)] {
+			out = append(out, b.Image)
+		}
+	}
+	for p := range s.kept { // kept in a saved set but not blocked in this recording: keep them in the file
+		found := false
+		for _, k := range out {
+			if strings.EqualFold(k, p) {
+				found = true
+			}
+		}
+		if !found {
+			out = append(out, p)
+		}
+	}
+	sort.Strings(out)
+	return out
+}
+
 func validate(rules []Rule) error {
 	for i, r := range rules {
 		if r.Action != recommend.ActionAllow && r.Action != recommend.ActionDeny {
@@ -251,6 +303,7 @@ func (s *Server) reset(w http.ResponseWriter, r *http.Request) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.rules = s.fromProposal()
+	s.kept = nil
 	st := s.snapshot()
 	st.Message = "Started again from the proposal."
 	writeJSON(w, st)
@@ -258,11 +311,12 @@ func (s *Server) reset(w http.ResponseWriter, r *http.Request) {
 
 // ruleSet is the saved file: the rules only, so it can be opened on a newer recording.
 type ruleSet struct {
-	Tool    string `json:"tool"`
-	Version string `json:"version"`
-	Saved   string `json:"saved"`
-	Name    string `json:"name"`
-	Rules   []Rule `json:"rules"`
+	Tool    string   `json:"tool"`
+	Version string   `json:"version"`
+	Saved   string   `json:"saved"`
+	Name    string   `json:"name"`
+	Rules   []Rule   `json:"rules"`
+	Kept    []string `json:"keepBlocked,omitempty"` // programs blocked by AR that are meant to stay blocked
 }
 
 func (s *Server) setPath() string {
@@ -273,7 +327,7 @@ func (s *Server) save(w http.ResponseWriter, r *http.Request) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	b, _ := json.MarshalIndent(ruleSet{Tool: s.cfg.Tool, Version: s.cfg.Version, Saved: time.Now().UTC().Format(time.RFC3339),
-		Name: s.cfg.Name, Rules: s.rules}, "", "  ")
+		Name: s.cfg.Name, Rules: s.rules, Kept: s.keptList()}, "", "  ")
 	if err := os.MkdirAll(s.cfg.Out, 0o755); err != nil {
 		writeErr(w, http.StatusInternalServerError, err.Error())
 		return
@@ -309,6 +363,7 @@ func (s *Server) load(w http.ResponseWriter, r *http.Request) {
 		rs.Rules[i].ID = fmt.Sprintf("r%d", s.seq)
 	}
 	s.rules = rs.Rules
+	s.kept = keptSet(rs.Kept)
 	st := s.snapshot()
 	st.Message = "Rule set of " + rs.Saved + " opened."
 	writeJSON(w, st)
@@ -319,7 +374,7 @@ func (s *Server) export(w http.ResponseWriter, r *http.Request) {
 	defer s.mu.Unlock()
 	rules, on := s.recRules()
 	now := time.Now()
-	res := s.cfg.Data.Compose(rules, on, s.cfg.Knowledge)
+	res := s.cfg.Data.Compose(rules, on, s.kept, s.cfg.Knowledge)
 	res.Generated = now.UTC().Format(time.RFC3339)
 	jb, _ := json.MarshalIndent(res, "", "  ")
 	hb, err := report.Build(res)

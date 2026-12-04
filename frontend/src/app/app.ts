@@ -176,6 +176,47 @@ export class App implements OnInit {
     else this.addRule(0, o.suggest[v].match, o.suggest[v].value, o.suggest[v].reason);
   }
 
+  /** Blocked by AR: each blocked program with what the current set does to it (when its start was recorded). */
+  readonly blocked = computed(() => {
+    const s = this.state();
+    if (!s) return [];
+    const by = new Map((s.evaluation.programs ?? []).map((o) => [o.image.toLowerCase(), o]));
+    const kept = new Set((s.kept ?? []).map((k) => k.toLowerCase()));
+    return (s.recording.blockedByAR ?? []).map((b) => ({ ...b, o: by.get(b.image.toLowerCase()), kept: kept.has(b.image.toLowerCase()) }));
+  });
+
+  /** Rule choices for a blocked program; one whose start was not recorded gets Equals and, when known, Hash. */
+  readonly blockedOptions = computed(() => {
+    const m = new Map<string, { label: string; value: number }[]>();
+    const opts = this.ruleOptions();
+    for (const b of this.blocked()) {
+      if (b.o) {
+        m.set(b.image, opts.get(b.o.image) ?? []);
+        continue;
+      }
+      const l = [{ label: `Allow Equals ${this.short(b.image)}`, value: -10 }];
+      if (b.hash) l.push({ label: `Allow Hash ${this.short(b.hash)}`, value: -11 });
+      m.set(b.image, l);
+    }
+    return m;
+  });
+
+  pickBlocked(b: { image: string; hash?: string; o?: Outcome }, v: number | null): void {
+    if (v === null || v === undefined) return;
+    if (b.o) return this.pick(b.o, v);
+    if (v === -10) this.addRule(0, 1, b.image, 'blocked by AR; allowed by hand (start not recorded)', 'blocked');
+    if (v === -11 && b.hash) this.addRule(0, 2, b.hash, 'blocked by AR; allowed by hand on its hash: ' + b.image, 'blocked');
+  }
+
+  keep(image: string, on: boolean): void {
+    const s = this.state();
+    if (!s) return;
+    const l = (s.kept ?? []).filter((k) => k.toLowerCase() !== image.toLowerCase());
+    if (on) l.push(image);
+    this.busy.set(true);
+    this.api.putKept(l).subscribe({ next: (st) => this.take(st, true), error: (e) => this.fail(e) });
+  }
+
   short(v: string): string {
     return v.length > 64 ? v.slice(0, 30) + '…' + v.slice(-30) : v;
   }

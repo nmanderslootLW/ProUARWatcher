@@ -7,8 +7,9 @@ import (
 )
 
 // Compose builds the outputs (recommendation.json, report, Console configuration) from a rule set an admin chose in
-// the viewer: the rules that are on, renumbered; programs no rule allows go to review.
-func (d *Data) Compose(rules []Rule, on []bool, k *knowledge.Set) *Result {
+// the viewer: the rules that are on, renumbered; programs no rule allows go to review. kept holds the programs (lower
+// case path) the admin chose to keep blocked.
+func (d *Data) Compose(rules []Rule, on []bool, kept map[string]bool, k *knowledge.Set) *Result {
 	r := d.Header(k)
 	ev := d.Evaluate(rules, on, k)
 	for i, rule := range rules {
@@ -27,6 +28,9 @@ func (d *Data) Compose(rules []Rule, on []bool, k *knowledge.Set) *Result {
 		switch {
 		case o.ByBuiltIn != "":
 			r.Covered = append(r.Covered, Covered{Image: o.Image, By: "client built-in rule: " + o.ByBuiltIn, Internal: o.ByInternal, Starts: o.Starts})
+		case o.Result == "blocked" && kept[strings.ToLower(o.Image)]:
+			r.Review = append(r.Review, Review{Image: o.Image, Class: o.Class, UserWritable: o.UserWritable, Signer: o.Signer,
+				Reason: "kept blocked: chosen in the viewer", Covers: c.done()})
 		case o.Result == "blocked":
 			r.Review = append(r.Review, Review{Image: o.Image, Class: o.Class, UserWritable: o.UserWritable, Signer: o.Signer,
 				Reason: "no rule in the set allows it: it would be blocked", Suggestion: suggestion(o), Covers: c.done()})

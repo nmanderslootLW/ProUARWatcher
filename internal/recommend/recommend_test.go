@@ -148,3 +148,47 @@ func TestEvaluate(t *testing.T) {
 		}
 	}
 }
+
+func TestBlocked(t *testing.T) {
+	d, err := Read([]string{fixture(t)}, Options{Name: "Contoso", Now: time.Now(), Exclude: []string{`C:\Excluded\`}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	hash := strings.Repeat("AB", 32)
+	events := []AREvent{
+		// linked: a data string equals a program of the recording (any position, any case)
+		{Time: "2026-12-01T09:01:00Z", Host: "CONTOSO-CL01", ID: 5002, Data: []string{"x", `c:\tools\UNSIGNED.exe`, hash}},
+		{Time: "2026-12-01T09:02:00Z", Host: "CONTOSO-CL02", ID: 5002, Data: []string{`C:\Tools\unsigned.exe`}},
+		// not linked: start not recorded; path and hash from the data
+		{Time: "2026-12-01T09:03:00Z", Host: "CONTOSO-CL01", ID: 5003, Data: []string{"bob", `C:\Users\bob\Downloads\setup.exe`, hash}},
+		// excluded path, policy loaded, and an event without a program path: left out
+		{Time: "2026-12-01T09:04:00Z", ID: 5002, Data: []string{`C:\Excluded\tool.exe`}},
+		{Time: "2026-12-01T09:05:00Z", ID: 5004, Data: []string{`C:\Tools\unsigned.exe`}},
+		{Time: "2026-12-01T09:06:00Z", ID: 5002, Data: []string{"no path here"}},
+	}
+	b := blockEvents(events, d.progs, []string{`C:\Excluded\`})
+	if len(b) != 2 {
+		t.Fatalf("got %d blocked programs: %+v", len(b), b)
+	}
+	if b[0].Image != `C:\Tools\unsigned.exe` || !b[0].Linked || b[0].Events != 2 || len(b[0].Hosts) != 2 || b[0].Hash != "" ||
+		b[0].First != "2026-12-01T09:01:00Z" || b[0].Last != "2026-12-01T09:02:00Z" {
+		t.Errorf("linked: %+v", b[0])
+	}
+	if b[1].Image != `C:\Users\bob\Downloads\setup.exe` || b[1].Linked || b[1].Hash != strings.ToLower(hash) || b[1].IDs[0] != 5003 {
+		t.Errorf("not linked: %+v", b[1])
+	}
+
+	// Kept blocked: the program stays in review with the admin's reason.
+	k := knowledgeFile(t)
+	res := d.Compose([]Rule{{Action: ActionAllow, Match: MatchStartsWith, Value: `C:\Program Files\`}}, []bool{true},
+		map[string]bool{`c:\tools\unsigned.exe`: true}, k)
+	found := false
+	for _, r := range res.Review {
+		if r.Image == `C:\Tools\unsigned.exe` {
+			found = strings.HasPrefix(r.Reason, "kept blocked")
+		}
+	}
+	if !found {
+		t.Errorf("kept program not in review as kept: %+v", res.Review)
+	}
+}

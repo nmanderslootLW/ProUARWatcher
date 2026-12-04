@@ -102,6 +102,12 @@ yet cleared by product management.{{end}}</div>
 {{range .Covered}}<tr><td class="v">{{.Image}}</td><td>{{.By}}{{if .Internal}} <span class="tag int">Internal</span>{{end}}</td><td>{{.Starts}}</td></tr>{{end}}
 </table></div></details>{{end}}
 
+{{if .Blocked}}<h2>Blocked by Application Restrictions during the recording</h2>
+<div class="wrap"><table><tr><th>Program</th><th>Blocked</th><th>Events</th><th>Last (UTC)</th><th>Computers</th></tr>
+{{range .Blocked}}<tr><td class="v">{{.Image}}{{if not .Linked}} <span class="small">(start not recorded)</span>{{end}}</td><td>{{.Events}}×</td>
+<td>{{range $i, $id := .IDs}}{{if $i}}, {{end}}{{$id}}{{end}}</td><td>{{short .Last}}</td><td>{{join .Hosts ", "}}</td></tr>{{end}}</table></div>
+<p class="small">What the rules above do to each of them is in the review list (blocked, denied or kept blocked) or in the rule that covers it.</p>{{end}}
+
 <h2>Application Restrictions events during the recording</h2>
 {{if .AREvents}}<div class="wrap"><table><tr><th>Time (UTC)</th><th>Computer</th><th>Event</th><th>Data</th></tr>
 {{range .AREvents}}<tr><td>{{short .Time}}</td><td>{{.Host}}</td><td>{{.ID}}</td><td class="v">{{join .Data " · "}}</td></tr>{{end}}</table></div>

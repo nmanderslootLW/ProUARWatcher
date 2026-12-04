@@ -5,6 +5,15 @@ single source of truth.
 
 ## [Unreleased]
 
+### Added
+- 2026-12-04, 0.3.0: tuning once AR is on (DESIGN.md section 17). The viewer has a tab *Blocked by AR*: every program
+  ProfileUnity Application Restrictions blocked during the recording (events 5002/5003), linked to its recorded start
+  by its path in the event data (no position in the event data is assumed), with what the current rule set does to
+  it. Per program: add a rule (the same suggestions as in Programs; Equals or Hash from the event when the start was
+  not recorded) or keep it blocked. Kept programs are saved with the rule set (`keepBlocked`) and go to the review
+  list as "kept blocked". `recommendation.json` (`blockedByAR`) and the report list the blocked programs. Events for
+  an excluded path are left out, as their starts are.
+
 ### Changed
 - 2026-12-04, 0.3.0: the viewer is the one screen; `report.html` is the read-only copy of a rule set for people without
   the tool (from the viewer's Export, or the proposal from `recommend`). It says which of the two it shows

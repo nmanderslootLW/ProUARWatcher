@@ -67,6 +67,18 @@ export interface Evaluation {
   counts: { allowed: number; denied: number; blocked: number; allowedStarts: number; deniedStarts: number; blockedStarts: number };
 }
 
+/** A program Application Restrictions blocked during the recording (events 5002/5003). */
+export interface Blocked {
+  image: string;
+  events: number;
+  ids: number[];
+  hosts: string[];
+  first: string;
+  last: string;
+  linked: boolean;
+  hash?: string;
+}
+
 export interface Input {
   file: string;
   host: string;
@@ -87,10 +99,12 @@ export interface State {
     startsCounted: number;
     startsSkipped: { systemOrService: number; arWatcher: number; excluded: number; duplicate: number };
     arEvents: { time: string; host: string; id: number; data: string[] }[];
+    blockedByAR: Blocked[];
   };
   knowledge: { version: string; files: string[]; counts: string; unreviewed: number };
   rules: Rule[];
   evaluation: Evaluation;
+  kept: string[];
   notes: { text: string; label?: string; knowledge?: string; internal?: boolean }[];
   matchNames: Record<string, string>;
   saved?: string;
@@ -107,6 +121,9 @@ export class Api {
   }
   putRules(rules: Rule[]): Observable<State> {
     return this.http.put<State>('/api/rules', { rules });
+  }
+  putKept(kept: string[]): Observable<State> {
+    return this.http.put<State>('/api/kept', { kept });
   }
   post(what: 'reset' | 'save' | 'load' | 'export'): Observable<State> {
     return this.http.post<State>('/api/' + what, {});

@@ -37,6 +37,7 @@
     <p-tablist>
       <p-tab value="rules">Rules ({{ rules().length }})</p-tab>
       <p-tab value="programs">Programs ({{ s.evaluation.programs.length }})</p-tab>
+      <p-tab value="blocked">Blocked by AR ({{ blocked().length }})</p-tab>
       <p-tab value="recording">Recording</p-tab>
     </p-tablist>
     <p-tabpanels>
@@ -146,6 +147,48 @@
             </tr>
           </ng-template>
           <ng-template #emptymessage><tr><td colspan="7" class="muted">No programs match.</td></tr></ng-template>
+        </p-table>
+      </p-tabpanel>
+
+      <p-tabpanel value="blocked">
+        <p class="hint">
+          Programs ProfileUnity Application Restrictions blocked while the recording ran (events 5002 and 5003). Allow one
+          with a rule, or keep it blocked: that choice is saved with the rule set, so the program does not come back as
+          a question on a newer recording. "With these rules" shows what the set in the Rules tab does to it now.
+        </p>
+        <p-table [value]="blocked()" styleClass="p-datatable-sm" [tableStyle]="{ 'min-width': '60rem' }">
+          <ng-template #header>
+            <tr>
+              <th>Program</th><th>Blocked</th><th>Last (UTC)</th><th>Place</th><th>Signer</th>
+              <th>With these rules</th><th class="narrow">Rule</th><th class="narrow">Keep blocked</th>
+            </tr>
+          </ng-template>
+          <ng-template #body let-b>
+            <tr>
+              <td class="mono">{{ b.image }}
+                @if (!b.linked) { <div class="muted">start not recorded; from the event only</div> }
+              </td>
+              <td>{{ b.events }}× <span class="muted">({{ b.ids.join(', ') }})</span></td>
+              <td>{{ day(b.last) }}</td>
+              <td>@if (b.o) { {{ b.o.class }} @if (b.o.userWritable) { <p-tag value="user-writable" severity="warn" /> } }</td>
+              <td>@if (b.o) { {{ b.o.signer }} @if (b.o.signer && !b.o.trusted) { <span class="muted">(not trusted)</span> } }
+                @else if (b.hash) { <span class="muted mono">{{ short(b.hash) }}</span> }</td>
+              <td>
+                @if (b.o) {
+                  <p-tag [value]="b.o.result" [severity]="resultSeverity(b.o.result)" />
+                  @if (b.o.by >= 0) {
+                    <a class="link" (click)="showRule(b.o.by)" (keydown.enter)="showRule(b.o.by)" tabindex="0">{{ decided(b.o) }}</a>
+                  } @else {
+                    <span class="muted"> {{ decided(b.o) }}</span>
+                  }
+                } @else { <span class="muted">not known</span> }
+              </td>
+              <td><p-select [options]="blockedOptions().get(b.image) ?? []" optionLabel="label" optionValue="value" placeholder="Add rule" [ngModel]="null"
+                (ngModelChange)="pickBlocked(b, $event)" appendTo="body" size="small" [ariaLabel]="'Add a rule for ' + b.image" styleClass="add-rule" /></td>
+              <td><p-toggleswitch [ngModel]="b.kept" (ngModelChange)="keep(b.image, $event)" [disabled]="busy()" [ariaLabel]="'Keep ' + b.image + ' blocked'" /></td>
+            </tr>
+          </ng-template>
+          <ng-template #emptymessage><tr><td colspan="8" class="muted">No program was blocked by Application Restrictions in this recording (events 5002, 5003).</td></tr></ng-template>
         </p-table>
       </p-tabpanel>
 

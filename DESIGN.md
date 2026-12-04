@@ -470,6 +470,11 @@ To avoid a third rule generator, AR Watcher could also write `arcreator.csv` (se
 
 Decided 2026-12-04 (Nico): AR Watcher does this; ARCreator stays for clients without a collector.
 
+Built 2026-12-04 (0.3.0): the *Blocked by AR* tab, steps 2-4 below. An event is linked to a program by a data string
+equal to the program's path; without a recorded start the path and a SHA-256 are taken from the data by their form.
+Not yet: loading the active set from a Console configuration export (step 1 uses a saved rule set), and the check of
+the 5004 time against the configuration's date.
+
 **Lab questions (SessionLab, before building).** Both answered 2026-12-04 by the block test in `lab/runbook.html`;
 the answers are internal and live in `rules-knowledge.json` (`record` entries).
 

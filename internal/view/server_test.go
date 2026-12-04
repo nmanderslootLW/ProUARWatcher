@@ -131,3 +131,25 @@ func TestEditSaveExport(t *testing.T) {
 		t.Error("state has no notes list")
 	}
 }
+
+func TestKeptBlocked(t *testing.T) {
+	s, _ := testServer(t)
+	h := s.Handler()
+	var st stateOut
+	if w := do(t, h, "PUT", "/api/kept", `{"kept":["C:\\Users\\bob\\Downloads\\setup.exe"]}`, true, false); w.Code == 200 {
+		t.Fatal("change without the action header accepted")
+	}
+	json.Unmarshal(do(t, h, "PUT", "/api/kept", `{"kept":["C:\\Users\\bob\\Downloads\\setup.exe"," "]}`, true, true).Body.Bytes(), &st)
+	if len(st.Kept) != 1 {
+		t.Fatalf("kept: %v", st.Kept)
+	}
+	do(t, h, "POST", "/api/save", "", true, true)
+	json.Unmarshal(do(t, h, "POST", "/api/reset", "", true, true).Body.Bytes(), &st)
+	if len(st.Kept) != 0 {
+		t.Fatalf("reset kept: %v", st.Kept)
+	}
+	json.Unmarshal(do(t, h, "POST", "/api/load", "", true, true).Body.Bytes(), &st)
+	if len(st.Kept) != 1 || !strings.EqualFold(st.Kept[0], `C:\Users\bob\Downloads\setup.exe`) {
+		t.Fatalf("load kept: %v", st.Kept)
+	}
+}
