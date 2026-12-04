@@ -1,0 +1,3 @@
+AR Watcher 0.3.0 (Internal - Liquidware only)
+file properties ProductVersion: 0.3.0 (arwatcher.exe, arwatcher-viewer.exe)
+signed with CN=AR Watcher Lab Code Signing (Internal - Liquidware only) (45AB88BA4B88A0F06630F94FDFF2AB2C5A03EA76)

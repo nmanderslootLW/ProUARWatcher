@@ -1,0 +1,39 @@
+{
+    "product":  "AR Watcher",
+    "version":  "0.3.0",
+    "commit":  "a5ea970",
+    "built":  "2026-12-04T12:37:57.7226240Z",
+    "go":  "go1.26.5",
+    "node":  "v24.19.0",
+    "syft":  "1.51.0",
+    "grype":  "0.116.1",
+    "grypeDb":  {
+                    "schema":  "v6.1.10",
+                    "built":  "2026-12-04T06:21:49Z",
+                    "ageDays":  0.26
+                },
+    "findings":  {
+                     "critical":  0,
+                     "high":  0,
+                     "all":  3
+                 },
+    "adherence":  "scripts\\adherence-check.js: the restricted-syntax rules of spark-ui/lint/adherence.oxlintrc.json on frontend/src/**/*.ts, 0 findings",
+    "signed":  true,
+    "sbomComponents":  55,
+    "sbomValidation":  "structural: name, version, purl and licence present per component (merge-sbom.js, gaps in sbom-gaps.txt); full CycloneDX 1.6 JSON-schema validation not run yet",
+    "zip":  "dist/ARWatcher-v0.3.0.zip",
+    "zipSha256":  "aa3aa0fd3b6f1028ddf4cff51b61ad449a241fb10449f9bb1c04dd334ea8dd14",
+    "zipFiles":  [
+                     "arwatcher.exe",
+                     "arwatcher-lab-codesign.cer",
+                     "arwatcher-viewer.exe",
+                     "bom.cdx.json",
+                     "CHANGELOG.md",
+                     "INTERNAL.txt",
+                     "README.md",
+                     "rules-knowledge.example.json",
+                     "SHA256SUMS.txt",
+                     "Spark_License.pdf",
+                     "THIRD-PARTY-NOTICES.txt"
+                 ]
+}

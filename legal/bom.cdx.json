@@ -1,0 +1,2371 @@
+{
+  "$schema": "http://cyclonedx.org/schema/bom-1.6.schema.json",
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "serialNumber": "urn:uuid:9b98003e-ab0c-4660-aea7-5bdccebad3a2",
+  "version": 1,
+  "metadata": {
+    "timestamp": "2026-12-04T12:38:35.304Z",
+    "tools": {
+      "components": [
+        {
+          "type": "application",
+          "author": "anchore",
+          "name": "syft",
+          "version": "1.51.0"
+        }
+      ]
+    },
+    "component": {
+      "bom-ref": "arwatcher",
+      "type": "application",
+      "name": "AR Watcher",
+      "version": "0.3.0"
+    }
+  },
+  "components": [
+    {
+      "bom-ref": "pkg:golang/git.sr.ht/~jackmordaunt/go-toast/v2@v2.0.3?package-id=ab9e70b9291c16b2",
+      "type": "library",
+      "name": "git.sr.ht/~jackmordaunt/go-toast/v2",
+      "version": "v2.0.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/git.sr.ht/~jackmordaunt/go-toast/v2@v2.0.3/LICENSE"
+          }
+        },
+        {
+          "license": {
+            "id": "Unlicense",
+            "url": "file://$GOPATH/pkg/mod/git.sr.ht/~jackmordaunt/go-toast/v2@v2.0.3/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\~jackmordaunt:go-toast\\/v2:v2.0.3:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/git.sr.ht/~jackmordaunt/go-toast/v2@v2.0.3",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\~jackmordaunt:go_toast\\/v2:v2.0.3:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/bep/debounce@v1.2.1?package-id=ad4650b6b7e80d9d",
+      "type": "library",
+      "name": "github.com/bep/debounce",
+      "version": "v1.2.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/github.com/bep/debounce@v1.2.1/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:bep:debounce:v1.2.1:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/bep/debounce@v1.2.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/go-ole/go-ole@v1.3.0?package-id=d96ee48e1f096236",
+      "type": "library",
+      "name": "github.com/go-ole/go-ole",
+      "version": "v1.3.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/github.com/go-ole/go-ole@v1.3.0/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:go-ole:go-ole:v1.3.0:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/go-ole/go-ole@v1.3.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:go-ole:go_ole:v1.3.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:go_ole:go-ole:v1.3.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:go_ole:go_ole:v1.3.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:go:go-ole:v1.3.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:go:go_ole:v1.3.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/godbus/dbus/v5@v5.1.0?package-id=6e8a8088840a2255",
+      "type": "library",
+      "name": "github.com/godbus/dbus/v5",
+      "version": "v5.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause",
+            "url": "file://$GOPATH/pkg/mod/github.com/godbus/dbus/v5@v5.1.0/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:godbus:dbus\\/v5:v5.1.0:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/godbus/dbus/v5@v5.1.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/google/uuid@v1.6.0?package-id=8feda85d388e2a05",
+      "type": "library",
+      "name": "github.com/google/uuid",
+      "version": "v1.6.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "url": "file://$GOPATH/pkg/mod/github.com/google/uuid@v1.6.0/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:google:uuid:v1.6.0:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/google/uuid@v1.6.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/gorilla/websocket@v1.5.3?package-id=7c00ec628e7e3913",
+      "type": "library",
+      "name": "github.com/gorilla/websocket",
+      "version": "v1.5.3",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause",
+            "url": "file://$GOPATH/pkg/mod/github.com/gorilla/websocket@v1.5.3/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:gorilla:websocket:v1.5.3:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/gorilla/websocket@v1.5.3",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/jchv/go-winloader@v0.0.0-20210711035445-715c2860da7e?package-id=35f94b3c08e44510",
+      "type": "library",
+      "name": "github.com/jchv/go-winloader",
+      "version": "v0.0.0-20210711035445-715c2860da7e",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "url": "file://$GOPATH/pkg/mod/github.com/jchv/go-winloader@v0.0.0-20210711035445-715c2860da7e/LICENSE.md"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:jchv:go-winloader:v0.0.0-20210711035445-715c2860da7e:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/jchv/go-winloader@v0.0.0-20210711035445-715c2860da7e",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:jchv:go_winloader:v0.0.0-20210711035445-715c2860da7e:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/labstack/echo/v4@v4.16.2?package-id=674ca95011948ce1",
+      "type": "library",
+      "name": "github.com/labstack/echo/v4",
+      "version": "v4.16.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/github.com/labstack/echo/v4@v4.16.2/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:labstack:echo\\/v4:v4.16.2:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/labstack/echo/v4@v4.16.2",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/labstack/gommon@v0.5.0?package-id=e4a490e5ca6e3dfe",
+      "type": "library",
+      "name": "github.com/labstack/gommon",
+      "version": "v0.5.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/github.com/labstack/gommon@v0.5.0/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:labstack:gommon:v0.5.0:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/labstack/gommon@v0.5.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/leaanthony/go-ansi-parser@v1.6.1?package-id=3cd8a4d15a3f9050",
+      "type": "library",
+      "name": "github.com/leaanthony/go-ansi-parser",
+      "version": "v1.6.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/github.com/leaanthony/go-ansi-parser@v1.6.1/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:leaanthony:go-ansi-parser:v1.6.1:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/leaanthony/go-ansi-parser@v1.6.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:leaanthony:go_ansi_parser:v1.6.1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/leaanthony/gosod@v1.0.4?package-id=83533cf1131ce789",
+      "type": "library",
+      "name": "github.com/leaanthony/gosod",
+      "version": "v1.0.4",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/github.com/leaanthony/gosod@v1.0.4/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:leaanthony:gosod:v1.0.4:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/leaanthony/gosod@v1.0.4",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/leaanthony/slicer@v1.6.0?package-id=a89c2eb9fcd96f1b",
+      "type": "library",
+      "name": "github.com/leaanthony/slicer",
+      "version": "v1.6.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/github.com/leaanthony/slicer@v1.6.0/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:leaanthony:slicer:v1.6.0:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/leaanthony/slicer@v1.6.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/leaanthony/u@v1.1.1?package-id=0acca206b8fc2753",
+      "type": "library",
+      "name": "github.com/leaanthony/u",
+      "version": "v1.1.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/github.com/leaanthony/u@v1.1.1/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:leaanthony:u:v1.1.1:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/leaanthony/u@v1.1.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/mattn/go-colorable@v0.1.15?package-id=a03d274f5d90325e",
+      "type": "library",
+      "name": "github.com/mattn/go-colorable",
+      "version": "v0.1.15",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/github.com/mattn/go-colorable@v0.1.15/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:mattn:go-colorable:v0.1.15:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/mattn/go-colorable@v0.1.15",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:mattn:go_colorable:v0.1.15:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/mattn/go-isatty@v0.0.22?package-id=872627fa03e15b7c",
+      "type": "library",
+      "name": "github.com/mattn/go-isatty",
+      "version": "v0.0.22",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/github.com/mattn/go-isatty@v0.0.22/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:mattn:go-isatty:v0.0.22:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/mattn/go-isatty@v0.0.22",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:mattn:go_isatty:v0.0.22:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/pkg/browser@v0.0.0-20240102092130-5ac0b6a4141c?package-id=053ef74e66c24812",
+      "type": "library",
+      "name": "github.com/pkg/browser",
+      "version": "v0.0.0-20240102092130-5ac0b6a4141c",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause",
+            "url": "file://$GOPATH/pkg/mod/github.com/pkg/browser@v0.0.0-20240102092130-5ac0b6a4141c/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:pkg:browser:v0.0.0-20240102092130-5ac0b6a4141c:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/pkg/browser@v0.0.0-20240102092130-5ac0b6a4141c",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/pkg/errors@v0.9.1?package-id=c18a5f0ec90d9bda",
+      "type": "library",
+      "name": "github.com/pkg/errors",
+      "version": "v0.9.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause",
+            "url": "file://$GOPATH/pkg/mod/github.com/pkg/errors@v0.9.1/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:pkg:errors:v0.9.1:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/pkg/errors@v0.9.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/rivo/uniseg@v0.4.7?package-id=f01510f0c85f3016",
+      "type": "library",
+      "name": "github.com/rivo/uniseg",
+      "version": "v0.4.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/github.com/rivo/uniseg@v0.4.7/LICENSE.txt"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:rivo:uniseg:v0.4.7:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/rivo/uniseg@v0.4.7",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/samber/lo@v1.49.1?package-id=24c6a9bb2928a73a",
+      "type": "library",
+      "name": "github.com/samber/lo",
+      "version": "v1.49.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/github.com/samber/lo@v1.49.1/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:samber:lo:v1.49.1:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/samber/lo@v1.49.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/tkrajina/go-reflector@v0.5.8?package-id=9729a1b9ba0672ab",
+      "type": "library",
+      "name": "github.com/tkrajina/go-reflector",
+      "version": "v0.5.8",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "url": "file://$GOPATH/pkg/mod/github.com/tkrajina/go-reflector@v0.5.8/LICENSE.txt"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:tkrajina:go-reflector:v0.5.8:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/tkrajina/go-reflector@v0.5.8",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:tkrajina:go_reflector:v0.5.8:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/valyala/bytebufferpool@v1.0.0?package-id=4da6f235c67c6c4e",
+      "type": "library",
+      "name": "github.com/valyala/bytebufferpool",
+      "version": "v1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/github.com/valyala/bytebufferpool@v1.0.0/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:valyala:bytebufferpool:v1.0.0:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/valyala/bytebufferpool@v1.0.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/valyala/fasttemplate@v1.2.2?package-id=f6444505b9b4a4cb",
+      "type": "library",
+      "name": "github.com/valyala/fasttemplate",
+      "version": "v1.2.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/github.com/valyala/fasttemplate@v1.2.2/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:valyala:fasttemplate:v1.2.2:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/valyala/fasttemplate@v1.2.2",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/wailsapp/go-webview2@v1.0.22?package-id=6337c751b4b094b7",
+      "type": "library",
+      "name": "github.com/wailsapp/go-webview2",
+      "version": "v1.0.22",
+      "licenses": [
+        {
+          "license": {
+            "id": "ISC",
+            "url": "file://$GOPATH/pkg/mod/github.com/wailsapp/go-webview2@v1.0.22/webviewloader/LICENSE"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/github.com/wailsapp/go-webview2@v1.0.22/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:wailsapp:go-webview2:v1.0.22:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/wailsapp/go-webview2@v1.0.22",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:wailsapp:go_webview2:v1.0.22:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/wailsapp/mimetype@v1.4.1?package-id=4d2bcb9b256024ea",
+      "type": "library",
+      "name": "github.com/wailsapp/mimetype",
+      "version": "v1.4.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/github.com/wailsapp/mimetype@v1.4.1/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:wailsapp:mimetype:v1.4.1:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/wailsapp/mimetype@v1.4.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/github.com/wailsapp/wails/v2@v2.15.0?package-id=fa111962a997c06c",
+      "type": "library",
+      "name": "github.com/wailsapp/wails/v2",
+      "version": "v2.15.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0",
+            "url": "file://$GOPATH/pkg/mod/github.com/wailsapp/wails/v2@v2.15.0/internal/typescriptify/LICENSE.txt"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/github.com/wailsapp/wails/v2@v2.15.0/LICENSE"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/github.com/wailsapp/wails/v2@v2.15.0/internal/frontend/desktop/windows/winc/LICENSE"
+          }
+        },
+        {
+          "license": {
+            "id": "MIT",
+            "url": "file://$GOPATH/pkg/mod/github.com/wailsapp/wails/v2@v2.15.0/internal/go-common-file-dialog/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:wailsapp:wails\\/v2:v2.15.0:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/github.com/wailsapp/wails/v2@v2.15.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/golang.org/x/crypto@v0.58.0?package-id=dd889e745cbdea40",
+      "type": "library",
+      "name": "golang.org/x/crypto",
+      "version": "v0.58.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "url": "file://$GOPATH/pkg/mod/golang.org/x/crypto@v0.58.0/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:golang:crypto:v0.58.0:*:*:*:*:go:*:*",
+      "purl": "pkg:golang/golang.org/x/crypto@v0.58.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:go:ssh:v0.58.0:*:*:*:*:go:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/golang.org/x/net@v0.62.0?package-id=ed63ef81337ee68a",
+      "type": "library",
+      "name": "golang.org/x/net",
+      "version": "v0.62.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "url": "file://$GOPATH/pkg/mod/golang.org/x/net@v0.62.0/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:golang:networking:v0.62.0:*:*:*:*:go:*:*",
+      "purl": "pkg:golang/golang.org/x/net@v0.62.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:golang:net:v0.62.0:*:*:*:*:go:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/golang.org/x/sys@v0.49.0?package-id=105f7055969c615a",
+      "type": "library",
+      "name": "golang.org/x/sys",
+      "version": "v0.49.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "url": "file://$GOPATH/pkg/mod/golang.org/x/sys@v0.49.0/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:golang:x\\/sys:v0.49.0:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/golang.org/x/sys@v0.49.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:golang/golang.org/x/text@v0.43.0?package-id=cdad192471807fe3",
+      "type": "library",
+      "name": "golang.org/x/text",
+      "version": "v0.43.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-3-Clause",
+            "url": "file://$GOPATH/pkg/mod/golang.org/x/text@v0.43.0/LICENSE"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:golang:text:v0.43.0:*:*:*:*:*:*:*",
+      "purl": "pkg:golang/golang.org/x/text@v0.43.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "go-module-file-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "go"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "go-module"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "go-module-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\cmd\\desktop\\go.mod"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40angular/cdk@22.2.7?package-id=d2306d681f6f6bf7",
+      "type": "library",
+      "name": "@angular/cdk",
+      "version": "22.2.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\@angular\\/cdk:\\@angular\\/cdk:22.2.7:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40angular/cdk@22.2.7",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40angular/common@22.2.1?package-id=8a90f949b9214bc3",
+      "type": "library",
+      "name": "@angular/common",
+      "version": "22.2.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\@angular\\/common:\\@angular\\/common:22.2.1:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40angular/common@22.2.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40angular/compiler@22.2.1?package-id=5589ee2fb5295f0c",
+      "type": "library",
+      "name": "@angular/compiler",
+      "version": "22.2.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\@angular\\/compiler:\\@angular\\/compiler:22.2.1:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40angular/compiler@22.2.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40angular/core@22.2.1?package-id=d912dda5ead23811",
+      "type": "library",
+      "name": "@angular/core",
+      "version": "22.2.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:angular:angular:22.2.1:*:*:*:*:node.js:*:*",
+      "purl": "pkg:npm/%40angular/core@22.2.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:angularjs:angularjs:22.2.1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40angular/forms@22.2.1?package-id=90e2571a1fa6e7c8",
+      "type": "library",
+      "name": "@angular/forms",
+      "version": "22.2.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\@angular\\/forms:\\@angular\\/forms:22.2.1:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40angular/forms@22.2.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40angular/platform-browser@22.2.1?package-id=7440af70a019c5b1",
+      "type": "library",
+      "name": "@angular/platform-browser",
+      "version": "22.2.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\@angular\\/platform-browser:\\@angular\\/platform-browser:22.2.1:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40angular/platform-browser@22.2.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@angular\\/platform-browser:\\@angular\\/platform_browser:22.2.1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@angular\\/platform_browser:\\@angular\\/platform-browser:22.2.1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@angular\\/platform_browser:\\@angular\\/platform_browser:22.2.1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@angular\\/platform:\\@angular\\/platform-browser:22.2.1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@angular\\/platform:\\@angular\\/platform_browser:22.2.1:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40angular/router@22.2.1?package-id=d96d8a492315578d",
+      "type": "library",
+      "name": "@angular/router",
+      "version": "22.2.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\@angular\\/router:\\@angular\\/router:22.2.1:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40angular/router@22.2.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40liquidware/spark-ui@2.0.0?package-id=ba45ca5e3775644b",
+      "type": "library",
+      "name": "@liquidware/spark-ui",
+      "version": "2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "Liquidware Sparks Tool License"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\@liquidware\\/spark-ui:\\@liquidware\\/spark-ui:2.0.0:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40liquidware/spark-ui@2.0.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@liquidware\\/spark-ui:\\@liquidware\\/spark_ui:2.0.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@liquidware\\/spark_ui:\\@liquidware\\/spark-ui:2.0.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@liquidware\\/spark_ui:\\@liquidware\\/spark_ui:2.0.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@liquidware\\/spark:\\@liquidware\\/spark-ui:2.0.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@liquidware\\/spark:\\@liquidware\\/spark_ui:2.0.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40primeicons/angular@8.0.2?package-id=c7fdfbba35166557",
+      "type": "library",
+      "name": "@primeicons/angular",
+      "version": "8.0.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "PrimeUI License (PrimeTek Informatics, commercial)"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\@primeicons\\/angular:\\@primeicons\\/angular:8.0.2:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40primeicons/angular@8.0.2",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40primeicons/core@8.0.2?package-id=e596437f4dfeb21b",
+      "type": "library",
+      "name": "@primeicons/core",
+      "version": "8.0.2",
+      "licenses": [
+        {
+          "license": {
+            "name": "PrimeUI License (PrimeTek Informatics, commercial)"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\@primeicons\\/core:\\@primeicons\\/core:8.0.2:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40primeicons/core@8.0.2",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40primeui/license-manager@1.1.0?package-id=6ddeb7474b501c75",
+      "type": "library",
+      "name": "@primeui/license-manager",
+      "version": "1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "PrimeUI License (PrimeTek Informatics, commercial)"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\@primeui\\/license-manager:\\@primeui\\/license-manager:1.1.0:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40primeui/license-manager@1.1.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@primeui\\/license-manager:\\@primeui\\/license_manager:1.1.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@primeui\\/license_manager:\\@primeui\\/license-manager:1.1.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@primeui\\/license_manager:\\@primeui\\/license_manager:1.1.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@primeui\\/license:\\@primeui\\/license-manager:1.1.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@primeui\\/license:\\@primeui\\/license_manager:1.1.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40primeuix/motion@1.0.0?package-id=f8ef40c7a94efd29",
+      "type": "library",
+      "name": "@primeuix/motion",
+      "version": "1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "PrimeUI License (PrimeTek Informatics, commercial)"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\@primeuix\\/motion:\\@primeuix\\/motion:1.0.0:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40primeuix/motion@1.0.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40primeuix/styled@1.2.0?package-id=fe48847c0e1f0aef",
+      "type": "library",
+      "name": "@primeuix/styled",
+      "version": "1.2.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "PrimeUI License (PrimeTek Informatics, commercial)"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\@primeuix\\/styled:\\@primeuix\\/styled:1.2.0:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40primeuix/styled@1.2.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40primeuix/styles@3.1.1?package-id=6554d5975c92cbbf",
+      "type": "library",
+      "name": "@primeuix/styles",
+      "version": "3.1.1",
+      "licenses": [
+        {
+          "license": {
+            "name": "PrimeUI License (PrimeTek Informatics, commercial)"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\@primeuix\\/styles:\\@primeuix\\/styles:3.1.1:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40primeuix/styles@3.1.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40primeuix/themes@3.0.0?package-id=3a17681e6de9c406",
+      "type": "library",
+      "name": "@primeuix/themes",
+      "version": "3.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "PrimeUI License (PrimeTek Informatics, commercial)"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\@primeuix\\/themes:\\@primeuix\\/themes:3.0.0:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40primeuix/themes@3.0.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40primeuix/utils@0.8.3?package-id=54ec9b8cec24bcf3",
+      "type": "library",
+      "name": "@primeuix/utils",
+      "version": "0.8.3",
+      "licenses": [
+        {
+          "license": {
+            "name": "PrimeUI License (PrimeTek Informatics, commercial)"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\@primeuix\\/utils:\\@primeuix\\/utils:0.8.3:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40primeuix/utils@0.8.3",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/%40standard-schema/spec@1.1.0?package-id=c0bb24b5d3ed65aa",
+      "type": "library",
+      "name": "@standard-schema/spec",
+      "version": "1.1.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:\\@standard-schema\\/spec:\\@standard-schema\\/spec:1.1.0:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/%40standard-schema/spec@1.1.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@standard-schema\\/spec:\\@standard_schema\\/spec:1.1.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@standard_schema\\/spec:\\@standard-schema\\/spec:1.1.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@standard_schema\\/spec:\\@standard_schema\\/spec:1.1.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@standard:\\@standard-schema\\/spec:1.1.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:cpe23",
+          "value": "cpe:2.3:a:\\@standard:\\@standard_schema\\/spec:1.1.0:*:*:*:*:*:*:*"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/entities@9.0.0?package-id=6037541ddd040f75",
+      "type": "library",
+      "name": "entities",
+      "version": "9.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "BSD-2-Clause"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:entities:entities:9.0.0:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/entities@9.0.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/parse5@8.1.1?package-id=5657707ceda0fa77",
+      "type": "library",
+      "name": "parse5",
+      "version": "8.1.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:parse5:parse5:8.1.1:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/parse5@8.1.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/primeicons@8.0.0?package-id=ea16d71971268e05",
+      "type": "library",
+      "name": "primeicons",
+      "version": "8.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "PrimeUI License (PrimeTek Informatics, commercial)"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:primeicons:primeicons:8.0.0:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/primeicons@8.0.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/primeng@22.0.0?package-id=4bafa806ded9f7bb",
+      "type": "library",
+      "name": "primeng",
+      "version": "22.0.0",
+      "licenses": [
+        {
+          "license": {
+            "name": "PrimeUI License (PrimeTek Informatics, commercial)"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:primeng:primeng:22.0.0:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/primeng@22.0.0",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/rxjs@7.8.2?package-id=beeca3a5156a5faf",
+      "type": "library",
+      "name": "rxjs",
+      "version": "7.8.2",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:rxjs:rxjs:7.8.2:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/rxjs@7.8.2",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/tslib@2.8.1?package-id=91de224ec44bf23b",
+      "type": "library",
+      "name": "tslib",
+      "version": "2.8.1",
+      "licenses": [
+        {
+          "license": {
+            "id": "0BSD"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:tslib:tslib:2.8.1:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/tslib@2.8.1",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "pkg:npm/zod@4.6.7?package-id=f97f51be168d7806",
+      "type": "library",
+      "name": "zod",
+      "version": "4.6.7",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ],
+      "cpe": "cpe:2.3:a:zod:zod:4.6.7:*:*:*:*:*:*:*",
+      "purl": "pkg:npm/zod@4.6.7",
+      "properties": [
+        {
+          "name": "syft:package:foundBy",
+          "value": "javascript-lock-cataloger"
+        },
+        {
+          "name": "syft:package:language",
+          "value": "javascript"
+        },
+        {
+          "name": "syft:package:type",
+          "value": "npm"
+        },
+        {
+          "name": "syft:package:metadataType",
+          "value": "javascript-npm-package-lock-entry"
+        },
+        {
+          "name": "syft:location:0:path",
+          "value": "\\package-lock.json"
+        }
+      ]
+    },
+    {
+      "bom-ref": "vendored-font:Inter var",
+      "type": "file",
+      "name": "Inter var",
+      "version": "spark-ui-2.0.0",
+      "purl": "pkg:generic/inter-var@spark-ui-2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "OFL-1.1"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "17fe38ab302c7e5dbfb5c3d87801092d79be958500db6412ed3bc0f126bd53d3"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "d1401419dc30587008d4d7fe1230ca068442635ef9b46538e515725d68e0791a"
+        }
+      ],
+      "properties": [
+        {
+          "name": "arwatcher:note",
+          "value": "Vendored in spark-ui 2.0.0 (fonts/Inter-LICENSE.txt: SIL Open Font License 1.1, The Inter Project Authors)."
+        }
+      ]
+    },
+    {
+      "bom-ref": "vendored-font:Material Symbols Rounded",
+      "type": "file",
+      "name": "Material Symbols Rounded",
+      "version": "spark-ui-2.0.0",
+      "purl": "pkg:generic/material-symbols-rounded@spark-ui-2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "hashes": [
+        {
+          "alg": "SHA-256",
+          "content": "95d520f6fcd5ca0e415df41980b76cfde785b195877af9954c45ea7fbd3f0f14"
+        }
+      ],
+      "properties": [
+        {
+          "name": "arwatcher:note",
+          "value": "Vendored in spark-ui 2.0.0, which ships no licence text for it; Google publishes Material Symbols under Apache-2.0 (ASSUMED until spark-ui documents it)."
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "pkg:npm/%40angular/cdk@22.2.7?package-id=d2306d681f6f6bf7",
+      "dependsOn": [
+        "pkg:npm/parse5@8.1.1?package-id=5657707ceda0fa77",
+        "pkg:npm/tslib@2.8.1?package-id=91de224ec44bf23b"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40angular/common@22.2.1?package-id=8a90f949b9214bc3",
+      "dependsOn": [
+        "pkg:npm/tslib@2.8.1?package-id=91de224ec44bf23b"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40angular/compiler@22.2.1?package-id=5589ee2fb5295f0c",
+      "dependsOn": [
+        "pkg:npm/tslib@2.8.1?package-id=91de224ec44bf23b"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40angular/core@22.2.1?package-id=d912dda5ead23811",
+      "dependsOn": [
+        "pkg:npm/tslib@2.8.1?package-id=91de224ec44bf23b"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40angular/forms@22.2.1?package-id=90e2571a1fa6e7c8",
+      "dependsOn": [
+        "pkg:npm/%40standard-schema/spec@1.1.0?package-id=c0bb24b5d3ed65aa",
+        "pkg:npm/tslib@2.8.1?package-id=91de224ec44bf23b",
+        "pkg:npm/zod@4.6.7?package-id=f97f51be168d7806"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40angular/platform-browser@22.2.1?package-id=7440af70a019c5b1",
+      "dependsOn": [
+        "pkg:npm/tslib@2.8.1?package-id=91de224ec44bf23b"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40angular/router@22.2.1?package-id=d96d8a492315578d",
+      "dependsOn": [
+        "pkg:npm/tslib@2.8.1?package-id=91de224ec44bf23b"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40primeicons/angular@8.0.2?package-id=c7fdfbba35166557",
+      "dependsOn": [
+        "pkg:npm/%40primeicons/core@8.0.2?package-id=e596437f4dfeb21b",
+        "pkg:npm/%40primeuix/utils@0.8.3?package-id=54ec9b8cec24bcf3",
+        "pkg:npm/tslib@2.8.1?package-id=91de224ec44bf23b"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40primeicons/core@8.0.2?package-id=e596437f4dfeb21b",
+      "dependsOn": [
+        "pkg:npm/%40primeuix/utils@0.8.3?package-id=54ec9b8cec24bcf3"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40primeuix/motion@1.0.0?package-id=f8ef40c7a94efd29",
+      "dependsOn": [
+        "pkg:npm/%40primeuix/utils@0.8.3?package-id=54ec9b8cec24bcf3"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40primeuix/styled@1.2.0?package-id=fe48847c0e1f0aef",
+      "dependsOn": [
+        "pkg:npm/%40primeuix/utils@0.8.3?package-id=54ec9b8cec24bcf3"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40primeuix/styles@3.1.1?package-id=6554d5975c92cbbf",
+      "dependsOn": [
+        "pkg:npm/%40primeuix/styled@1.2.0?package-id=fe48847c0e1f0aef"
+      ]
+    },
+    {
+      "ref": "pkg:npm/%40primeuix/themes@3.0.0?package-id=3a17681e6de9c406",
+      "dependsOn": [
+        "pkg:npm/%40primeuix/styled@1.2.0?package-id=fe48847c0e1f0aef"
+      ]
+    },
+    {
+      "ref": "pkg:npm/arwatcher-viewer@0.0.0?package-id=21934b150f55934d",
+      "dependsOn": [
+        "pkg:npm/%40angular/common@22.2.1?package-id=8a90f949b9214bc3",
+        "pkg:npm/%40angular/compiler@22.2.1?package-id=5589ee2fb5295f0c",
+        "pkg:npm/%40angular/core@22.2.1?package-id=d912dda5ead23811",
+        "pkg:npm/%40angular/forms@22.2.1?package-id=90e2571a1fa6e7c8",
+        "pkg:npm/%40angular/platform-browser@22.2.1?package-id=7440af70a019c5b1",
+        "pkg:npm/%40angular/router@22.2.1?package-id=d96d8a492315578d",
+        "pkg:npm/%40liquidware/spark-ui?package-id=9fe715bc2f173339",
+        "pkg:npm/%40liquidware/spark-ui@2.0.0?package-id=ba45ca5e3775644b",
+        "pkg:npm/%40primeuix/themes@3.0.0?package-id=3a17681e6de9c406",
+        "pkg:npm/primeicons@8.0.0?package-id=ea16d71971268e05",
+        "pkg:npm/primeng@22.0.0?package-id=4bafa806ded9f7bb",
+        "pkg:npm/rxjs@7.8.2?package-id=beeca3a5156a5faf",
+        "pkg:npm/tslib@2.8.1?package-id=91de224ec44bf23b"
+      ]
+    },
+    {
+      "ref": "pkg:npm/parse5@8.1.1?package-id=5657707ceda0fa77",
+      "dependsOn": [
+        "pkg:npm/entities@9.0.0?package-id=6037541ddd040f75"
+      ]
+    },
+    {
+      "ref": "pkg:npm/primeng@22.0.0?package-id=4bafa806ded9f7bb",
+      "dependsOn": [
+        "pkg:npm/%40primeicons/angular@8.0.2?package-id=c7fdfbba35166557",
+        "pkg:npm/%40primeui/license-manager@1.1.0?package-id=6ddeb7474b501c75",
+        "pkg:npm/%40primeuix/motion@1.0.0?package-id=f8ef40c7a94efd29",
+        "pkg:npm/%40primeuix/styled@1.2.0?package-id=fe48847c0e1f0aef",
+        "pkg:npm/%40primeuix/styles@3.1.1?package-id=6554d5975c92cbbf",
+        "pkg:npm/%40primeuix/utils@0.8.3?package-id=54ec9b8cec24bcf3",
+        "pkg:npm/tslib@2.8.1?package-id=91de224ec44bf23b"
+      ]
+    },
+    {
+      "ref": "pkg:npm/rxjs@7.8.2?package-id=beeca3a5156a5faf",
+      "dependsOn": [
+        "pkg:npm/tslib@2.8.1?package-id=91de224ec44bf23b"
+      ]
+    }
+  ]
+}

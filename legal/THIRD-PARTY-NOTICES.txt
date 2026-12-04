@@ -1,0 +1,234 @@
+THIRD-PARTY NOTICES
+AR Watcher v0.3.0
+Generated 2026-12-04T12:38:35.304Z from bom.cdx.json (CycloneDX 1.6) via Syft.
+
+This tool is built with the following third-party / open-source components.
+Full machine-readable inventory: bom.cdx.json (this folder).
+
+NOTE on primeng / primeicons / @primeui/* / @primeuix/* (PrimeTek Informatics):
+  These packages ship under the PrimeUI License (Community/Commercial dual license),
+  not a standard open-source license. This project uses them under a purchased
+  Commercial developer license. See LICENSE.md inside the primeng npm package for the
+  full terms.
+
+==============================================================================
+
+@angular/cdk@22.2.7
+  pkg:npm/%40angular/cdk@22.2.7
+  License: MIT
+
+@angular/common@22.2.1
+  pkg:npm/%40angular/common@22.2.1
+  License: MIT
+
+@angular/compiler@22.2.1
+  pkg:npm/%40angular/compiler@22.2.1
+  License: MIT
+
+@angular/core@22.2.1
+  pkg:npm/%40angular/core@22.2.1
+  License: MIT
+
+@angular/forms@22.2.1
+  pkg:npm/%40angular/forms@22.2.1
+  License: MIT
+
+@angular/platform-browser@22.2.1
+  pkg:npm/%40angular/platform-browser@22.2.1
+  License: MIT
+
+@angular/router@22.2.1
+  pkg:npm/%40angular/router@22.2.1
+  License: MIT
+
+@liquidware/spark-ui@2.0.0
+  pkg:npm/%40liquidware/spark-ui@2.0.0
+  License: Liquidware Sparks Tool License
+
+@primeicons/angular@8.0.2
+  pkg:npm/%40primeicons/angular@8.0.2
+  License: PrimeUI License (PrimeTek Informatics, commercial)
+
+@primeicons/core@8.0.2
+  pkg:npm/%40primeicons/core@8.0.2
+  License: PrimeUI License (PrimeTek Informatics, commercial)
+
+@primeui/license-manager@1.1.0
+  pkg:npm/%40primeui/license-manager@1.1.0
+  License: PrimeUI License (PrimeTek Informatics, commercial)
+
+@primeuix/motion@1.0.0
+  pkg:npm/%40primeuix/motion@1.0.0
+  License: PrimeUI License (PrimeTek Informatics, commercial)
+
+@primeuix/styled@1.2.0
+  pkg:npm/%40primeuix/styled@1.2.0
+  License: PrimeUI License (PrimeTek Informatics, commercial)
+
+@primeuix/styles@3.1.1
+  pkg:npm/%40primeuix/styles@3.1.1
+  License: PrimeUI License (PrimeTek Informatics, commercial)
+
+@primeuix/themes@3.0.0
+  pkg:npm/%40primeuix/themes@3.0.0
+  License: PrimeUI License (PrimeTek Informatics, commercial)
+
+@primeuix/utils@0.8.3
+  pkg:npm/%40primeuix/utils@0.8.3
+  License: PrimeUI License (PrimeTek Informatics, commercial)
+
+@standard-schema/spec@1.1.0
+  pkg:npm/%40standard-schema/spec@1.1.0
+  License: MIT
+
+entities@9.0.0
+  pkg:npm/entities@9.0.0
+  License: BSD-2-Clause
+
+git.sr.ht/~jackmordaunt/go-toast/v2@v2.0.3
+  pkg:golang/git.sr.ht/~jackmordaunt/go-toast/v2@v2.0.3
+  License: MIT OR Unlicense
+
+github.com/bep/debounce@v1.2.1
+  pkg:golang/github.com/bep/debounce@v1.2.1
+  License: MIT
+
+github.com/go-ole/go-ole@v1.3.0
+  pkg:golang/github.com/go-ole/go-ole@v1.3.0
+  License: MIT
+
+github.com/godbus/dbus/v5@v5.1.0
+  pkg:golang/github.com/godbus/dbus/v5@v5.1.0
+  License: BSD-2-Clause
+
+github.com/google/uuid@v1.6.0
+  pkg:golang/github.com/google/uuid@v1.6.0
+  License: BSD-3-Clause
+
+github.com/gorilla/websocket@v1.5.3
+  pkg:golang/github.com/gorilla/websocket@v1.5.3
+  License: BSD-2-Clause
+
+github.com/jchv/go-winloader@v0.0.0-20210711035445-715c2860da7e
+  pkg:golang/github.com/jchv/go-winloader@v0.0.0-20210711035445-715c2860da7e
+  License: ISC
+
+github.com/labstack/echo/v4@v4.16.2
+  pkg:golang/github.com/labstack/echo/v4@v4.16.2
+  License: MIT
+
+github.com/labstack/gommon@v0.5.0
+  pkg:golang/github.com/labstack/gommon@v0.5.0
+  License: MIT
+
+github.com/leaanthony/go-ansi-parser@v1.6.1
+  pkg:golang/github.com/leaanthony/go-ansi-parser@v1.6.1
+  License: MIT
+
+github.com/leaanthony/gosod@v1.0.4
+  pkg:golang/github.com/leaanthony/gosod@v1.0.4
+  License: MIT
+
+github.com/leaanthony/slicer@v1.6.0
+  pkg:golang/github.com/leaanthony/slicer@v1.6.0
+  License: MIT
+
+github.com/leaanthony/u@v1.1.1
+  pkg:golang/github.com/leaanthony/u@v1.1.1
+  License: MIT
+
+github.com/mattn/go-colorable@v0.1.15
+  pkg:golang/github.com/mattn/go-colorable@v0.1.15
+  License: MIT
+
+github.com/mattn/go-isatty@v0.0.22
+  pkg:golang/github.com/mattn/go-isatty@v0.0.22
+  License: MIT
+
+github.com/pkg/browser@v0.0.0-20240102092130-5ac0b6a4141c
+  pkg:golang/github.com/pkg/browser@v0.0.0-20240102092130-5ac0b6a4141c
+  License: BSD-2-Clause
+
+github.com/pkg/errors@v0.9.1
+  pkg:golang/github.com/pkg/errors@v0.9.1
+  License: BSD-2-Clause
+
+github.com/rivo/uniseg@v0.4.7
+  pkg:golang/github.com/rivo/uniseg@v0.4.7
+  License: MIT
+
+github.com/samber/lo@v1.49.1
+  pkg:golang/github.com/samber/lo@v1.49.1
+  License: MIT
+
+github.com/tkrajina/go-reflector@v0.5.8
+  pkg:golang/github.com/tkrajina/go-reflector@v0.5.8
+  License: Apache-2.0
+
+github.com/valyala/bytebufferpool@v1.0.0
+  pkg:golang/github.com/valyala/bytebufferpool@v1.0.0
+  License: MIT
+
+github.com/valyala/fasttemplate@v1.2.2
+  pkg:golang/github.com/valyala/fasttemplate@v1.2.2
+  License: MIT
+
+github.com/wailsapp/go-webview2@v1.0.22
+  pkg:golang/github.com/wailsapp/go-webview2@v1.0.22
+  License: ISC OR MIT
+
+github.com/wailsapp/mimetype@v1.4.1
+  pkg:golang/github.com/wailsapp/mimetype@v1.4.1
+  License: MIT
+
+github.com/wailsapp/wails/v2@v2.15.0
+  pkg:golang/github.com/wailsapp/wails/v2@v2.15.0
+  License: Apache-2.0 OR MIT OR MIT OR MIT
+
+golang.org/x/crypto@v0.58.0
+  pkg:golang/golang.org/x/crypto@v0.58.0
+  License: BSD-3-Clause
+
+golang.org/x/net@v0.62.0
+  pkg:golang/golang.org/x/net@v0.62.0
+  License: BSD-3-Clause
+
+golang.org/x/sys@v0.49.0
+  pkg:golang/golang.org/x/sys@v0.49.0
+  License: BSD-3-Clause
+
+golang.org/x/text@v0.43.0
+  pkg:golang/golang.org/x/text@v0.43.0
+  License: BSD-3-Clause
+
+Inter var@spark-ui-2.0.0
+  pkg:generic/inter-var@spark-ui-2.0.0
+  License: OFL-1.1
+
+Material Symbols Rounded@spark-ui-2.0.0
+  pkg:generic/material-symbols-rounded@spark-ui-2.0.0
+  License: Apache-2.0
+
+parse5@8.1.1
+  pkg:npm/parse5@8.1.1
+  License: MIT
+
+primeicons@8.0.0
+  pkg:npm/primeicons@8.0.0
+  License: PrimeUI License (PrimeTek Informatics, commercial)
+
+primeng@22.0.0
+  pkg:npm/primeng@22.0.0
+  License: PrimeUI License (PrimeTek Informatics, commercial)
+
+rxjs@7.8.2
+  pkg:npm/rxjs@7.8.2
+  License: Apache-2.0
+
+tslib@2.8.1
+  pkg:npm/tslib@2.8.1
+  License: 0BSD
+
+zod@4.6.7
+  pkg:npm/zod@4.6.7
+  License: MIT
