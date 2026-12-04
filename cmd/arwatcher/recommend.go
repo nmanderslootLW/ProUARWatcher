@@ -34,8 +34,9 @@ type analysis struct {
 	k         *knowledge.Set
 	excl      multi
 	session0  bool
-	noOpen    bool   // view: print the start link instead of opening the browser
-	listen    string // view: loopback address (the desktop window picks the port)
+	since     time.Time // --since: leave out what came before (zero: everything)
+	noOpen    bool      // view: print the start link instead of opening the browser
+	listen    string    // view: loopback address (the desktop window picks the port)
 }
 
 func parseAnalysis(cmd string, args []string) (*analysis, error) {
@@ -46,6 +47,7 @@ func parseAnalysis(cmd string, args []string) (*analysis, error) {
 	kpath := fs.String("knowledge", "", "rules-knowledge.json (default: rules-knowledge.json, else rules-knowledge.example.json, next to the exe or here)")
 	fs.Var(&a.excl, "exclude", "path prefix to leave out, for example a test tool's folder (repeatable)")
 	fs.BoolVar(&a.session0, "include-session0", false, "keep starts by the system and services")
+	sinceText := fs.String("since", "", "leave out starts and AR events before this local time: 14:30 (today), 2026-12-04 14:30, or RFC 3339")
 	if cmd == "view" {
 		fs.BoolVar(&a.noOpen, "no-open", false, "print the start link instead of opening the browser")
 		fs.StringVar(&a.listen, "listen", "", "loopback address to listen on (default: a free port on 127.0.0.1)")
@@ -61,6 +63,13 @@ func parseAnalysis(cmd string, args []string) (*analysis, error) {
 	}
 	if len(a.inputs) == 0 || a.name == "" {
 		return nil, fmt.Errorf("usage: arwatcher %s <files or folders...> --name <Name> [--out DIR] [--knowledge FILE] [--exclude PREFIX]", cmd)
+	}
+	if *sinceText != "" {
+		t, err := parseSince(*sinceText, time.Now())
+		if err != nil {
+			return nil, err
+		}
+		a.since = t
 	}
 	if !regexp.MustCompile(`^[A-Za-z0-9._-]{1,40}$`).MatchString(a.name) {
 		return nil, errors.New("--name: letters, digits, . _ - only (it becomes part of a file name)")
@@ -92,7 +101,7 @@ func cmdRecommend(args []string) error {
 	}
 	name, out, inputs, k, excl, session0 := &a.name, &a.out, a.inputs, a.k, a.excl, &a.session0
 	now := time.Now()
-	r, err := recommend.Run(inputs, k, recommend.Options{Name: *name, Exclude: excl, IncludeSession: *session0,
+	r, err := recommend.Run(inputs, k, recommend.Options{Name: *name, Exclude: excl, IncludeSession: *session0, Since: a.since,
 		Tool: version.Name, Version: version.Version, Now: now})
 	if err != nil {
 		return err
@@ -120,6 +129,24 @@ func cmdRecommend(args []string) error {
 	fmt.Printf("%s\n%d starts from %d files: %d rules, %d to review, %d allowed by the client itself\nwritten to %s: recommendation.json, report.html, %s\n",
 		version.String(), r.Counted, len(r.Inputs), len(r.Rules), len(r.Review), len(r.Covered), *out, cname)
 	return nil
+}
+
+// parseSince reads --since as local time: "14:30" (today), "2026-12-04 14:30", "2026-12-04T14:30", or RFC 3339.
+func parseSince(v string, now time.Time) (time.Time, error) {
+	v = strings.TrimSpace(v)
+	if t, err := time.Parse(time.RFC3339, v); err == nil {
+		return t, nil
+	}
+	for _, layout := range []string{"2006-01-02 15:04", "2006-01-02T15:04", "2006-01-02 15:04:05", "2006-01-02T15:04:05", "2006-01-02"} {
+		if t, err := time.ParseInLocation(layout, v, time.Local); err == nil {
+			return t, nil
+		}
+	}
+	if t, err := time.ParseInLocation("15:04", v, time.Local); err == nil {
+		y, m, d := now.Date()
+		return time.Date(y, m, d, t.Hour(), t.Minute(), 0, 0, time.Local), nil
+	}
+	return time.Time{}, fmt.Errorf("--since %q: use 14:30 (today), 2026-12-04 14:30 or RFC 3339", v)
 }
 
 func findKnowledge() string {

@@ -5,6 +5,15 @@ single source of truth.
 
 ## [Unreleased]
 
+## 0.3.1 - 2026-12-04
+
+### Added
+- 2026-12-04, 0.3.1: `--since <time>` for `recommend`, `view` and the viewer window: starts and Application
+  Restrictions events before it are left out, so a recording can start again (for example a demo that begins
+  without restrictions) without stopping the collector or deleting its files. Accepts `14:30` (today, local time),
+  `2026-12-04 14:30` or RFC 3339. The report, the *Recording* tab and `recommendation.json` (`since`,
+  `startsSkipped.beforeSince`) show it. The viewer window remembers it with the other arguments.
+
 ## 0.3.0 - 2026-12-04
 
 First release build (`build-release.ps1`): zip with both exes, CycloneDX 1.6 SBOM, third-party notices, Grype

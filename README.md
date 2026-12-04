@@ -14,7 +14,7 @@ ProfileUnity Management Console can import.
    LocalSystem). With `--results` the collection is mirrored to `<share>\<computer>\` every 10 minutes.
 2. Let users work for the learning period.
 3. On the admin machine (no elevation), either
-   - `arwatcher.exe recommend <files or folders> --name <Name> [--exclude <path prefix>]` → `recommendation.json`,
+   - `arwatcher.exe recommend <files or folders> --name <Name> [--exclude <path prefix>] [--since <time>]` → `recommendation.json`,
      `report.html`, `Configuration-ARWatcher-<Name>.json`; or
    - `arwatcher-viewer.exe <files or folders> --name <Name> [--out <folder>]`: the rule viewer in its own window
      (`arwatcher.exe view` with the same arguments opens it in the browser instead). Start from the proposal, switch,
@@ -22,6 +22,8 @@ ProfileUnity Management Console can import.
      arguments the window opens the last recording again; *Refresh* reads it again while the window stays open and marks what came in since. The *Folders* tab shows the
      programs and folder rules as a folder tree. Closing the window puts it in the notification area (tray): click
      the icon to open it, right-click for Refresh and Quit.
+   - `--since 14:30` (or `2026-12-04 14:30`, local time) leaves out everything recorded before it: start again
+     without stopping the collector.
 4. Import the configuration in the Console and try it on a test user first. `report.html` is the read-only copy of
    the exported set, for people without the tool.
 5. `arwatcher.exe uninstall` on the clients when the learning period is over.

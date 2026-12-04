@@ -29,7 +29,7 @@ func cmdView(args []string) error {
 		a.out = abs // the viewer shows where it saved and exported
 	}
 	read := func() (*recommend.Data, error) {
-		return recommend.Read(a.inputs, recommend.Options{Name: a.name, Exclude: a.excl, IncludeSession: a.session0,
+		return recommend.Read(a.inputs, recommend.Options{Name: a.name, Exclude: a.excl, IncludeSession: a.session0, Since: a.since,
 			Tool: version.Name, Version: version.Version, Now: time.Now()})
 	}
 	d, err := read()

@@ -354,6 +354,9 @@
       <p-tabpanel value="recording">
         <dl class="facts">
           <dt>Recorded</dt><dd>{{ day(s.recording.period[0]) }} to {{ day(s.recording.period[1]) }} UTC</dd>
+          @if (s.recording.since) {
+            <dt>Since</dt><dd>{{ day(s.recording.since) }} UTC: {{ s.recording.startsSkipped.beforeSince }} starts before it left out</dd>
+          }
           <dt>User starts counted</dt><dd>{{ s.recording.startsCounted }}</dd>
           <dt>Left out</dt>
           <dd>{{ s.recording.startsSkipped.systemOrService }} by the system or services, {{ s.recording.startsSkipped.arWatcher }} by AR Watcher,

@@ -142,6 +142,7 @@ type Result struct {
 	Unreviewed       []string  `json:"knowledgeNotReviewed,omitempty"`
 	Inputs           []Input   `json:"inputs"`
 	Period           [2]string `json:"period"`
+	Since            string    `json:"since,omitempty"` // --since: starts and AR events before it are left out
 	Counted          int       `json:"startsCounted"`
 	Skipped          Skipped   `json:"startsSkipped"`
 	Rules            []Rule    `json:"rules"`
@@ -159,13 +160,15 @@ type Skipped struct {
 	Self      int `json:"arWatcher"`
 	Excluded  int `json:"excluded"`
 	Duplicate int `json:"duplicate"`
+	Before    int `json:"beforeSince"` // before --since
 }
 
 // Options of a run.
 type Options struct {
 	Name           string
-	Exclude        []string // path prefixes left out (for example a test tool's folder)
-	IncludeSession bool     // keep session 0 / non-user starts
+	Exclude        []string  // path prefixes left out (for example a test tool's folder)
+	IncludeSession bool      // keep session 0 / non-user starts
+	Since          time.Time // when set: leave out starts and AR events before it (a recording that starts again)
 	Tool, Version  string
 	Now            time.Time
 }
@@ -205,12 +208,19 @@ func Read(paths []string, o Options) (*Data, error) {
 	}
 	r := &Result{Tool: o.Tool, Version: o.Version, Classification: "Internal - Liquidware only", Name: o.Name,
 		Generated: o.Now.UTC().Format(time.RFC3339), AREvents: []AREvent{}}
+	if !o.Since.IsZero() {
+		r.Since = o.Since.UTC().Format(time.RFC3339)
+	}
+	before := func(t string) bool { return !o.Since.IsZero() && beforeTime(t, o.Since) }
 	progs := map[string]*prog{}
 	seen := map[string]bool{}
 	for _, f := range files {
 		in, err := readFile(f, func(s start) {
 			key := s.host + "|" + fmt.Sprint(s.PID) + "|" + s.Time
 			switch {
+			case before(s.Time):
+				r.Skipped.Before++
+				return
 			case seen[key]:
 				r.Skipped.Duplicate++
 				return
@@ -227,7 +237,11 @@ func Read(paths []string, o Options) (*Data, error) {
 			seen[key] = true
 			r.Counted++
 			add(progs, s)
-		}, func(e AREvent) { r.AREvents = append(r.AREvents, e) })
+		}, func(e AREvent) {
+			if !before(e.Time) {
+				r.AREvents = append(r.AREvents, e)
+			}
+		})
 		if err != nil {
 			return nil, err
 		}
@@ -241,8 +255,18 @@ func Read(paths []string, o Options) (*Data, error) {
 			r.Period[1] = in.To
 		}
 	}
+	if r.Since != "" && r.Period[0] != "" && r.Period[0] < r.Since {
+		r.Period[0] = r.Since // the period shown is the part that counts
+	}
 	r.Blocked = blockEvents(r.AREvents, progs, o.Exclude)
 	return &Data{base: *r, progs: progs}, nil
+}
+
+// beforeTime: t (as written by the collector, RFC 3339 UTC) is before since. A time that does not parse counts as
+// not before, so nothing is lost silently on a format change.
+func beforeTime(t string, since time.Time) bool {
+	ts, err := time.Parse(time.RFC3339Nano, t)
+	return err == nil && ts.Before(since)
 }
 
 // Propose builds the recommendation from the recording and the knowledge.

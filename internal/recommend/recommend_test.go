@@ -247,3 +247,29 @@ func TestChoices(t *testing.T) {
 		}
 	}
 }
+
+func TestSince(t *testing.T) {
+	dir := fixture(t)
+	all, err := Read([]string{dir}, Options{Name: "Contoso", Now: time.Now()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	same, err := Read([]string{dir}, Options{Name: "Contoso", Now: time.Now(), Since: time.Date(2026, 12, 1, 9, 0, 0, 0, time.UTC)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if same.base.Counted != all.base.Counted || same.base.Skipped.Before != 0 {
+		t.Errorf("since at the first start: counted %d of %d, before %d", same.base.Counted, all.base.Counted, same.base.Skipped.Before)
+	}
+	later := time.Date(2026, 12, 1, 9, 0, 1, 0, time.UTC)
+	none, err := Read([]string{dir}, Options{Name: "Contoso", Now: time.Now(), Since: later})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if none.base.Counted != 0 || none.base.Skipped.Before == 0 || len(none.progs) != 0 {
+		t.Errorf("since after every start: counted %d, before %d, programs %d", none.base.Counted, none.base.Skipped.Before, len(none.progs))
+	}
+	if none.base.Since != "2026-12-01T09:00:01Z" || none.base.Period[0] != none.base.Since {
+		t.Errorf("since %q, period %v", none.base.Since, none.base.Period)
+	}
+}

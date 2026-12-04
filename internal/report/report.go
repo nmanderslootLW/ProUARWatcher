@@ -61,7 +61,7 @@ details summary{cursor:pointer;color:var(--accent)}ul.p{margin:4px 0 0;padding-l
 </style></head><body><main>
 <h1>AR Watcher {{if eq .Source "viewer"}}rule set{{else}}recommendation{{end}}: {{.Name}}</h1>
 <div class="sub">{{.Tool}} {{.Version}} · <span class="tag int">Internal - Liquidware only</span> · generated {{short .Generated}} UTC ·
-recorded {{short (index .Period 0)}} to {{short (index .Period 1)}} UTC</div>
+recorded {{short (index .Period 0)}} to {{short (index .Period 1)}} UTC{{if .Since}} (since {{short .Since}} UTC){{end}}</div>
 <div class="cards">
 <div class="card"><b>{{len .Rules}}</b>{{if eq .Source "viewer"}}rules{{else}}proposed rules{{end}}</div>
 <div class="card"><b>{{len .Review}}</b>programs to review</div>
@@ -130,7 +130,7 @@ is marked <b>chosen</b>; the others are what could be used instead.</p>
 <div class="wrap"><table><tr><th>File</th><th>Computer</th><th>Collector</th><th>From</th><th>To</th><th>Starts</th></tr>
 {{range .Inputs}}<tr><td class="v">{{.File}}</td><td>{{.Host}}</td><td>{{.Version}}</td><td>{{short .From}}</td><td>{{short .To}}</td><td>{{.Starts}}</td></tr>{{end}}</table></div>
 <p class="small">Left out: {{.Skipped.System}} starts by the system or services (session 0), {{.Skipped.Self}} by AR Watcher itself,
-{{.Skipped.Excluded}} excluded by path, {{.Skipped.Duplicate}} duplicates. Knowledge {{.KnowledgeVersion}}.
+{{.Skipped.Excluded}} excluded by path, {{.Skipped.Duplicate}} duplicates{{if .Since}}, {{.Skipped.Before}} before {{short .Since}} UTC (--since){{end}}. Knowledge {{.KnowledgeVersion}}.
 {{if .Unreviewed}}Knowledge not yet reviewed: {{len .Unreviewed}} entries.{{end}}</p>
 </main></body></html>
 `))

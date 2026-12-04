@@ -116,8 +116,9 @@ export interface State {
   recording: {
     inputs: Input[];
     period: [string, string];
+    since?: string;
     startsCounted: number;
-    startsSkipped: { systemOrService: number; arWatcher: number; excluded: number; duplicate: number };
+    startsSkipped: { systemOrService: number; arWatcher: number; excluded: number; duplicate: number; beforeSince: number };
     arEvents: { time: string; host: string; id: number; data: string[] }[];
     blockedByAR: Blocked[];
   };
