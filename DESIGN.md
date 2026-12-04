@@ -365,8 +365,9 @@ has them VERIFIED on 6.9.5.9783 (cleared for use). Worth passing to its maintain
    own tool, and/or add the `arcreator.csv` output? Since 2026-12-03 also: does AR Watcher take on tuning after AR is
    on (section 17), leaving ARCreator for clients without a collector?
 5. **Git**: may a local repository be created in `C:\ProUARWatcher` (no remote)?
-6. **Internal knowledge**: 2026-12-04, Nico reviews the unreviewed entries on a local checklist page
-   (`lab/knowledge-review.html`, gitignored: it shows internal knowledge). Was: a draft `rules-knowledge.json` has been prepared from SessionLab (gitignored); Nico to
+6. ~~Internal knowledge~~: answered 2026-12-04, Nico reviewed all entries on a local checklist page
+   (`lab/knowledge-review.html`, gitignored): all may be used, none cleared by product management, so every rule
+   resting on them keeps its Internal mark. Was: a draft `rules-knowledge.json` has been prepared from SessionLab (gitignored); Nico to
    review which entries may be used.
 
 ## 15. Plan after the start
