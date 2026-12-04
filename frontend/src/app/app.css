@@ -136,9 +136,40 @@
   color: var(--p-text-muted-color);
 }
 .since {
-  margin: 0 1rem 0.5rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 1rem 0.75rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid var(--p-content-border-color);
   font-size: var(--text-sm);
   color: var(--p-text-muted-color);
+}
+/* something came in: the line becomes an info banner */
+.since.has-news {
+  background: var(--p-tag-info-background);
+  border-color: var(--p-tag-info-color);
+  color: var(--p-tag-info-color);
+  font-weight: 600;
+}
+.chip {
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--p-tag-info-color);
+  color: var(--p-content-background);
+}
+.chip.block {
+  background: var(--p-tag-danger-color);
+}
+.tab-new {
+  margin-left: 0.25rem;
+  color: var(--p-tag-info-color);
+  font-weight: 700;
+}
+:host ::ng-deep tr.row-new > td {
+  background: var(--p-tag-info-background);
 }
 .more {
   font-size: var(--text-sm);

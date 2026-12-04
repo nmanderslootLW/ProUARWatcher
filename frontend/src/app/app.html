@@ -35,19 +35,30 @@
     </div>
   </section>
   @if (before(); as b) {
-    <p class="since">
-      <span class="pi pi-refresh"></span> Since Refresh at {{ b.at }}: {{ newsText() }}
-      @if (news().programs.size) { · <a class="link" (click)="showNew()" (keydown.enter)="showNew()" tabindex="0">show them</a> }
-    </p>
+    @let n = news();
+    <div class="since" [class.has-news]="n.programs.size || n.blocks.size" role="status">
+      <span class="pi pi-refresh"></span>
+      <span>Since Refresh at {{ b.at }}:</span>
+      @if (n.programs.size || n.blocks.size) {
+        @if (n.newPrograms) { <span class="chip">{{ n.newPrograms }} new program{{ n.newPrograms === 1 ? '' : 's' }}</span> }
+        @if (n.moreStarts) { <span class="chip">+{{ n.moreStarts }} start{{ n.moreStarts === 1 ? '' : 's' }}</span> }
+        @if (n.newBlocks) { <span class="chip block">{{ n.newBlocks }} newly blocked</span> }
+        @if (n.moreBlocks) { <span class="chip block">+{{ n.moreBlocks }} block event{{ n.moreBlocks === 1 ? '' : 's' }}</span> }
+        @if (n.programs.size) { <p-button label="Show programs" icon="pi pi-filter" size="small" severity="info" (onClick)="showNew()" /> }
+        @if (n.blocks.size) { <p-button label="Show blocks" icon="pi pi-lock" size="small" severity="secondary" (onClick)="tab = 'blocked'" /> }
+      } @else {
+        <span>nothing new</span>
+      }
+    </div>
   }
 
   <p-tabs [(value)]="tab" class="tabs">
     <p-tablist>
       <p-tab value="rules">Rules ({{ rules().length }})</p-tab>
       <p-tab value="choices">Choices ({{ s.choices.length }})</p-tab>
-      <p-tab value="programs">Programs ({{ s.evaluation.programs.length }})</p-tab>
-      <p-tab value="folders">Folders</p-tab>
-      <p-tab value="blocked">Blocked by AR ({{ blocked().length }})</p-tab>
+      <p-tab value="programs">Programs ({{ s.evaluation.programs.length }}@if (news().newPrograms) { <span class="tab-new">· {{ news().newPrograms }} new</span> } @else if (news().programs.size) { <span class="tab-new">· more starts</span> })</p-tab>
+      <p-tab value="folders">Folders@if (news().programs.size || news().blocks.size) { <span class="tab-new">· new</span> }</p-tab>
+      <p-tab value="blocked">Blocked by AR ({{ blocked().length }}@if (news().newBlocks) { <span class="tab-new">· {{ news().newBlocks }} new</span> } @else if (news().blocks.size) { <span class="tab-new">· more blocks</span> })</p-tab>
       <p-tab value="recording">Recording</p-tab>
     </p-tablist>
     <p-tabpanels>
@@ -134,7 +145,7 @@
             </tr>
           </ng-template>
           <ng-template #body let-o>
-            <tr>
+            <tr [class.row-new]="newOf(o.image)">
               <td class="mono">{{ o.image }}
                 @if (newOf(o.image); as n) {
                   @if (n.isNew) { <p-tag value="new" severity="info" /> } @else { <span class="more">+{{ n.more }} starts</span> }
@@ -215,7 +226,7 @@
                   <tr><th>Program</th><th>Signer</th><th>Starts</th><th>With these rules</th><th class="narrow">Rule</th></tr>
                 </ng-template>
                 <ng-template #body let-i>
-                  <tr>
+                  <tr [class.row-new]="newOf(i.image) || newBlockOf(i.image)">
                     <td class="mono">{{ relative(i.image) }}
                       @if (newOf(i.image)?.isNew || newBlockOf(i.image)?.isNew) { <p-tag value="new" severity="info" /> }
                       @if (i.o?.userWritable) { <p-tag value="user-writable" severity="warn" /> }
@@ -309,7 +320,7 @@
             </tr>
           </ng-template>
           <ng-template #body let-b>
-            <tr>
+            <tr [class.row-new]="newBlockOf(b.image)">
               <td class="mono">{{ b.image }}
                 @if (newBlockOf(b.image); as n) {
                   @if (n.isNew) { <p-tag value="new" severity="info" /> } @else { <span class="more">+{{ n.more }} blocked</span> }

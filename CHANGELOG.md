@@ -6,6 +6,9 @@ single source of truth.
 ## [Unreleased]
 
 ### Added
+- 2026-12-04, 0.3.0: what came in after *Refresh* stands out: the "Since Refresh" line becomes a coloured banner with
+  counts and *Show programs* / *Show blocks* buttons, a notification names what came in, the Programs, Folders and
+  Blocked by AR tabs say "new", and new or changed rows are highlighted.
 - 2026-12-04, 0.3.0: the viewer window has a notification-area (tray) icon: closing the window hides it there (a
   notification says so the first time), a click opens it again, the menu has Open, Refresh and Quit. The
   `arwatcher.exe` it starts runs in a job object and ends with the window, also when the window is stopped with

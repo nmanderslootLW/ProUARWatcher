@@ -181,7 +181,7 @@ export class App implements OnInit {
   }
 
   /** keepLocal: after an edit, keep the rows being edited (focus, typing) and only take the ids of new rules. */
-  private take(s: State, keepLocal = false): void {
+  private take(s: State, keepLocal = false, reload = false): void {
     this.state.set(s);
     const local = this.rules();
     if (keepLocal && local.length === s.rules.length) {
@@ -191,7 +191,12 @@ export class App implements OnInit {
     }
     this.error.set('');
     this.busy.set(false);
-    if (s.message) {
+    if (reload) {
+      // what came in leads; the server's line (how far the recording goes) is the detail
+      const n = this.news();
+      const any = n.programs.size > 0 || n.blocks.size > 0;
+      this.toast.add({ severity: any ? 'info' : 'secondary', summary: 'Refresh: ' + this.newsText(), detail: s.message ?? '', life: any ? 10000 : 5000 });
+    } else if (s.message) {
       this.toast.add({ severity: 'success', summary: s.message, detail: (s.files ?? (s.saved ? [s.saved] : [])).join('\n'), life: 6000 });
     }
   }
@@ -566,7 +571,7 @@ export class App implements OnInit {
     }
     this.busy.set(true);
     // reload keeps the rules in the list (focus, edits): only the recording and the evaluation are new
-    this.api.post(what).subscribe({ next: (s) => this.take(s, what === 'reload'), error: (e) => this.fail(e) });
+    this.api.post(what).subscribe({ next: (s) => this.take(s, what === 'reload', what === 'reload'), error: (e) => this.fail(e) });
   }
 
   day(t?: string): string {
