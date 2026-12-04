@@ -51,7 +51,9 @@ var (
 	serverCmd  *exec.Cmd
 	serverDone chan struct{}
 	stopping   bool
+	quitting   bool // set by Quit: closing the window then really ends the viewer
 	apiToken   string
+	childJob   windows.Handle // job object: arwatcher.exe ends with this process, also when it is killed
 	backendURL string
 )
 
@@ -149,23 +151,66 @@ func main() {
 	areaW, areaH := workAreaDIP()
 	w, h := fitWindow(1440, 920, areaW, areaH)
 	var appCtx context.Context
+	quit := func() { // the one way out: tray Quit, or arwatcher.exe ending by itself
+		mu.Lock()
+		quitting = true
+		mu.Unlock()
+		if appCtx != nil {
+			wailsruntime.Quit(appCtx)
+		}
+	}
 	go func() { // arwatcher.exe ended by itself: close the window too
 		<-done
 		mu.Lock()
 		s := stopping
 		mu.Unlock()
-		if !s && appCtx != nil {
-			wailsruntime.Quit(appCtx)
+		if !s {
+			quit()
 		}
 	}()
+	show := func() {
+		wailsruntime.WindowShow(appCtx)
+		wailsruntime.WindowUnminimise(appCtx)
+	}
+	hinted := false
 	err = wails.Run(&options.App{
 		Title:       title,
 		Width:       w,
 		Height:      h,
 		AssetServer: &assetserver.Options{Handler: proxy},
-		OnStartup:   func(ctx context.Context) { appCtx = ctx },
-		OnDomReady:  func(ctx context.Context) { setWindowIcon() },
-		OnShutdown:  func(ctx context.Context) { stopServer() },
+		OnStartup: func(ctx context.Context) {
+			appCtx = ctx
+			tip := title
+			if n := argValue(args, "--name"); n != "" {
+				tip += " · " + n
+			}
+			startTray(tip, show, func() {
+				show()
+				// the page's own Refresh button: same rules kept, same "Since Refresh" comparison
+				wailsruntime.WindowExecJS(appCtx, `document.querySelector('#arw-refresh button')?.click()`)
+			}, quit)
+		},
+		OnDomReady: func(ctx context.Context) { setWindowIcon() },
+		// Closing the window hides it: the viewer stays in the notification area, ready for Refresh. Quit is in the
+		// tray menu.
+		OnBeforeClose: func(ctx context.Context) bool {
+			mu.Lock()
+			q := quitting
+			mu.Unlock()
+			if q {
+				return false
+			}
+			wailsruntime.WindowHide(ctx)
+			if !hinted {
+				hinted = true
+				trayNotify(title+" is still open", "Click the icon in the notification area to open it again; Quit is in its menu.")
+			}
+			return true
+		},
+		OnShutdown: func(ctx context.Context) {
+			stopTray()
+			stopServer()
+		},
 	})
 	if err != nil {
 		fatal("Could not open the window (is the Microsoft Edge WebView2 Runtime installed?)", err)
@@ -245,6 +290,7 @@ func startServer(port int, args []string) (<-chan struct{}, error) {
 		return nil, err
 	}
 	serverCmd = cmd
+	killWithMe(cmd.Process.Pid)
 	done := make(chan struct{})
 	serverDone = done
 	go func() {
@@ -253,6 +299,49 @@ func startServer(port int, args []string) (<-chan struct{}, error) {
 		close(done)
 	}()
 	return done, nil
+}
+
+// killWithMe puts the child in a job object that ends it when this process ends, however it ends (Quit, a crash,
+// Stop-Process): a viewer in the tray can be stopped from a script without leaving arwatcher.exe behind.
+func killWithMe(pid int) {
+	job, err := windows.CreateJobObject(nil, nil)
+	if err != nil {
+		return
+	}
+	info := windows.JOBOBJECT_EXTENDED_LIMIT_INFORMATION{}
+	info.BasicLimitInformation.LimitFlags = windows.JOB_OBJECT_LIMIT_KILL_ON_JOB_CLOSE
+	if _, err := windows.SetInformationJobObject(job, windows.JobObjectExtendedLimitInformation,
+		uintptr(unsafe.Pointer(&info)), uint32(unsafe.Sizeof(info))); err != nil {
+		windows.CloseHandle(job)
+		return
+	}
+	p, err := windows.OpenProcess(windows.PROCESS_SET_QUOTA|windows.PROCESS_TERMINATE, false, uint32(pid))
+	if err != nil {
+		windows.CloseHandle(job)
+		return
+	}
+	defer windows.CloseHandle(p)
+	if err := windows.AssignProcessToJobObject(job, p); err != nil {
+		windows.CloseHandle(job)
+		return
+	}
+	childJob = job // kept open for the life of this process
+}
+
+// argValue: the value of a flag given as "--flag value" or "--flag=value" (also with one dash).
+func argValue(args []string, flag string) string {
+	short := strings.TrimPrefix(flag, "-")
+	for i, a := range args {
+		for _, f := range []string{flag, short} {
+			if a == f && i+1 < len(args) {
+				return args[i+1]
+			}
+			if strings.HasPrefix(a, f+"=") {
+				return strings.TrimPrefix(a, f+"=")
+			}
+		}
+	}
+	return ""
 }
 
 // stopServer asks the viewer to end (POST /api/shutdown), a hard stop after 5 s.

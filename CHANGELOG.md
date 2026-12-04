@@ -6,6 +6,10 @@ single source of truth.
 ## [Unreleased]
 
 ### Added
+- 2026-12-04, 0.3.0: the viewer window has a notification-area (tray) icon: closing the window hides it there (a
+  notification says so the first time), a click opens it again, the menu has Open, Refresh and Quit. The
+  `arwatcher.exe` it starts runs in a job object and ends with the window, also when the window is stopped with
+  `Stop-Process`.
 - 2026-12-04, 0.3.0: icon and file properties for `arwatcher.exe` and `arwatcher-viewer.exe` (`assets/arwatcher.ico`:
   the Application Restrictions module icon with binoculars and the Spark logo small, simplified at 16 and 24 px;
   made by `assets/icon/make_icon.py`); the viewer window and its taskbar button show it too.
