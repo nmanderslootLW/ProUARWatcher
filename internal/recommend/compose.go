@@ -40,6 +40,7 @@ func (d *Data) Compose(rules []Rule, on []bool, kept map[string]bool, k *knowled
 		}
 	}
 	r.Source = "viewer"
+	r.Choices = chosenKinds(d.Propose(k).Choices, rules, on)
 	r.Notes = Notes(ev.Mode, k)
 	return r
 }

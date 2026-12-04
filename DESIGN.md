@@ -470,6 +470,13 @@ To avoid a third rule generator, AR Watcher could also write `arcreator.csv` (se
 
 Decided 2026-12-04 (Nico): AR Watcher does this; ARCreator stays for clients without a collector.
 
+Choices (2026-12-04, Nico): for programs the proposal allows in steps 4 and 5 (Signed, Starts With), group them by
+trusted signer, or by folder when unsigned, and offer every way to allow the group: Signed (when the knowledge
+accepts the signature), Starts With on the folders (not for user-writable places) and Hash per file version seen.
+A group with only one possible way is not listed. Switching a group turns the chosen way's rules on and the other
+ways' rules off; they stay in the list, greyed out, so the admin sees what was set aside. The report lists per group
+the way chosen and the alternatives, for the customer.
+
 Built 2026-12-04 (0.3.0): the *Blocked by AR* tab, steps 2-4 below. An event is linked to a program by a data string
 equal to the program's path; without a recorded start the path and a SHA-256 are taken from the data by their form.
 Not yet: loading the active set from a Console configuration export (step 1 uses a saved rule set), and the check of

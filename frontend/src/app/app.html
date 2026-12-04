@@ -36,6 +36,7 @@
   <p-tabs [(value)]="tab" class="tabs">
     <p-tablist>
       <p-tab value="rules">Rules ({{ rules().length }})</p-tab>
+      <p-tab value="choices">Choices ({{ s.choices.length }})</p-tab>
       <p-tab value="programs">Programs ({{ s.evaluation.programs.length }})</p-tab>
       <p-tab value="blocked">Blocked by AR ({{ blocked().length }})</p-tab>
       <p-tab value="recording">Recording</p-tab>
@@ -92,6 +93,7 @@
                 {{ r.reason }}
                 @if (r.internal) { <p-tag value="Internal" severity="warn" /> }
                 @if (r.origin !== 'proposal') { <p-tag [value]="r.origin" severity="secondary" /> }
+                @if (r.group) { <a class="link muted" (click)="tab = 'choices'" (keydown.enter)="tab = 'choices'" tabindex="0">choice: {{ r.group }}</a> }
               </td>
               <td class="row-actions">
                 <p-button icon="pi pi-arrow-up" [text]="true" size="small" (onClick)="move(i, -1)" ariaLabel="Up" [disabled]="i === 0" />
@@ -148,6 +150,51 @@
           </ng-template>
           <ng-template #emptymessage><tr><td colspan="7" class="muted">No programs match.</td></tr></ng-template>
         </p-table>
+      </p-tabpanel>
+
+      <p-tabpanel value="choices">
+        <p class="hint">
+          Programs that can be allowed in more than one way, per signer (or per folder for unsigned programs). Choose
+          the way per group: its rules go on, the rules of the other ways go off and stay greyed out in the Rules tab, so
+          you can switch back. The proposal is marked.
+        </p>
+        @for (c of s.choices; track c.group) {
+          <section class="choice">
+            <header>
+              <b>{{ c.group }}</b>
+              <span class="muted">{{ c.programs.length }} program(s) · {{ c.starts }} starts</span>
+            </header>
+            <p-selectbutton [options]="choiceButtons(c)" optionLabel="label" optionValue="value" optionDisabled="disabled"
+              [ngModel]="chosen().get(c.group) || null" (ngModelChange)="choose(c, $event)" [allowEmpty]="false" size="small"
+              [ariaLabel]="'Way to allow ' + c.group">
+              <ng-template #item let-b>
+                <span [pTooltip]="b.tip" tooltipPosition="top">{{ b.label }}@if (b.value === c.proposed) { <span class="muted"> · proposal</span> }</span>
+              </ng-template>
+            </p-selectbutton>
+            <div class="options">
+              @for (o of c.options; track o.kind) {
+                <div class="option" [class.chosen]="chosen().get(c.group) === o.kind" [class.unavailable]="!!o.unavailable">
+                  <div class="opt-head">{{ o.label }}</div>
+                  @if (o.unavailable) {
+                    <div class="muted">Not possible: {{ o.unavailable }}</div>
+                  } @else {
+                    <div class="muted">{{ o.note }}</div>
+                    <ul class="opt-rules">
+                      @for (r of optionRules(o); track r.value) {
+                        <li class="mono" [class.off]="!r.on">{{ matchName(r.match) }} {{ short(r.value) }}</li>
+                      }
+                    </ul>
+                  }
+                </div>
+              }
+            </div>
+            <details><summary class="muted">Programs</summary>
+              <ul class="opt-rules">@for (p of c.programs; track p) { <li class="mono">{{ p }}</li> }</ul>
+            </details>
+          </section>
+        } @empty {
+          <p class="muted">Every program has only one way to be allowed in this recording.</p>
+        }
       </p-tabpanel>
 
       <p-tabpanel value="blocked">

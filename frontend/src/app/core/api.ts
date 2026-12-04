@@ -14,6 +14,26 @@ export interface Rule {
   step?: string;
   knowledge?: string[];
   internal: boolean;
+  group?: string; // the choice group this rule belongs to
+  choice?: string; // signed | folders | hashes
+}
+
+/** One way to allow the programs of a group (Go recommend.Option). */
+export interface ChoiceOption {
+  kind: 'signed' | 'folders' | 'hashes';
+  label: string;
+  rules: { action: number; match: number; value: string; reason: string; step: string; knowledge?: string[]; internal: boolean }[];
+  note: string;
+  unavailable?: string;
+}
+
+/** A group of programs (one signer, or one folder) with the ways to allow them (Go recommend.Choice). */
+export interface Choice {
+  group: string;
+  programs: string[];
+  starts: number;
+  proposed: string;
+  options: ChoiceOption[];
 }
 
 export interface Covers {
@@ -105,6 +125,7 @@ export interface State {
   rules: Rule[];
   evaluation: Evaluation;
   kept: string[];
+  choices: Choice[];
   notes: { text: string; label?: string; knowledge?: string; internal?: boolean }[];
   matchNames: Record<string, string>;
   saved?: string;

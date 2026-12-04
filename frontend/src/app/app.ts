@@ -13,7 +13,7 @@ import { TagModule } from 'primeng/tag';
 import { ToastModule } from 'primeng/toast';
 import { ToggleSwitchModule } from 'primeng/toggleswitch';
 import { TooltipModule } from 'primeng/tooltip';
-import { Api, Outcome, Rule, State } from './core/api';
+import { Api, Choice, ChoiceOption, Outcome, Rule, State } from './core/api';
 import { ThemeService } from './core/theme.service';
 
 type Filter = 'all' | 'allowed' | 'denied' | 'blocked' | 'writable' | 'client';
@@ -174,6 +174,59 @@ export class App implements OnInit {
     if (v === null || v === undefined) return;
     if (v < 0) this.addRule(1, 1, o.image, 'denied by hand');
     else this.addRule(0, o.suggest[v].match, o.suggest[v].value, o.suggest[v].reason);
+  }
+
+  private key(match: number, value: string): string {
+    return match + '|' + value.toLowerCase();
+  }
+
+  /** Per choice group the option whose rules are all on in the current list ('' when none or mixed). */
+  readonly chosen = computed(() => {
+    const on = new Set(this.rules().filter((r) => r.on && r.action === 0).map((r) => this.key(r.match, r.value)));
+    const m = new Map<string, string>();
+    for (const c of this.state()?.choices ?? []) {
+      const o = c.options.find((x) => !x.unavailable && x.rules.length && x.rules.every((r) => on.has(this.key(r.match, r.value))));
+      m.set(c.group, o?.kind ?? '');
+    }
+    return m;
+  });
+
+  choiceButtons(c: Choice): { label: string; value: string; disabled: boolean; tip: string }[] {
+    return c.options.map((o) => ({ label: o.label, value: o.kind, disabled: !!o.unavailable, tip: o.unavailable || o.note }));
+  }
+
+  /** Per option of a group: its rules with on/off as they are now in the list (for the greyed view). */
+  optionRules(o: ChoiceOption): { value: string; match: number; on: boolean }[] {
+    const on = new Set(this.rules().filter((r) => r.on).map((r) => this.key(r.match, r.value)));
+    return o.rules.map((r) => ({ value: r.value, match: r.match, on: on.has(this.key(r.match, r.value)) }));
+  }
+
+  /**
+   * Switch a group to one option: its rules go on, the rules of the other options of the group go off. Rules of an
+   * option not yet in the list are added (off when not chosen), next to the group's other rules, so every way to
+   * allow the group stays visible, greyed out when not chosen.
+   */
+  choose(c: Choice, kind: string | null): void {
+    if (!kind) return;
+    const l = [...this.rules()];
+    for (const o of c.options) {
+      if (o.unavailable) continue;
+      for (const r of o.rules) {
+        let i = l.findIndex((x) => x.action === r.action && this.key(x.match, x.value) === this.key(r.match, r.value));
+        if (i < 0) {
+          const last = l.map((x) => x.group).lastIndexOf(c.group);
+          const at = last >= 0 ? last + 1 : l.map((x) => x.action).lastIndexOf(0) + 1;
+          l.splice(at, 0, { id: '', on: false, action: r.action, match: r.match, value: r.value, reason: r.reason, origin: 'choice',
+            step: r.step, knowledge: r.knowledge, internal: r.internal, group: c.group, choice: o.kind });
+          i = at;
+        }
+        l[i] = { ...l[i], on: o.kind === kind, group: l[i].group || c.group, choice: l[i].choice || o.kind };
+      }
+    }
+    this.rules.set(l);
+    this.changed();
+    const o = c.options.find((x) => x.kind === kind);
+    this.toast.add({ severity: 'success', summary: `${c.group}: ${o?.label}`, detail: 'The rules of the other options are switched off.', life: 3000 });
   }
 
   /** Blocked by AR: each blocked program with what the current set does to it (when its start was recorded). */

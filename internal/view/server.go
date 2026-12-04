@@ -37,6 +37,8 @@ type Rule struct {
 	Step      string   `json:"step,omitempty"`
 	Knowledge []string `json:"knowledge,omitempty"`
 	Internal  bool     `json:"internal"`
+	Group     string   `json:"group,omitempty"`  // the Choice group this rule was added for
+	Choice    string   `json:"choice,omitempty"` // the option kind of that group (signed, folders, hashes)
 }
 
 // Config of a viewer start.
@@ -52,13 +54,14 @@ type Config struct {
 
 // Server is one viewer start.
 type Server struct {
-	cfg   Config
-	sess  *session
-	mu    sync.Mutex
-	rules []Rule
-	kept  map[string]bool // programs (lower case path) kept blocked: blocked by AR and meant to stay so
-	seq   int
-	stop  chan struct{}
+	cfg     Config
+	sess    *session
+	mu      sync.Mutex
+	rules   []Rule
+	choices []recommend.Choice // the proposal's choices per group; fixed for the recording
+	kept    map[string]bool    // programs (lower case path) kept blocked: blocked by AR and meant to stay so
+	seq     int
+	stop    chan struct{}
 }
 
 // New prepares the server with the proposal as the starting rule set.
@@ -74,10 +77,29 @@ func New(cfg Config) (*Server, error) {
 
 func (s *Server) fromProposal() []Rule {
 	var out []Rule
-	for _, r := range s.cfg.Data.Propose(s.cfg.Knowledge).Rules {
+	p := s.cfg.Data.Propose(s.cfg.Knowledge)
+	s.choices = p.Choices
+	// A proposal rule that is the proposed option of a choice carries that group, so switching the option replaces it.
+	group := map[string][2]string{}
+	for _, c := range p.Choices {
+		for _, o := range c.Options {
+			if o.Kind != c.Proposed {
+				continue
+			}
+			for _, r := range o.Rules {
+				key := fmt.Sprint(r.Match, "|", strings.ToLower(r.Value))
+				if _, ok := group[key]; !ok {
+					group[key] = [2]string{c.Group, o.Kind}
+				}
+			}
+		}
+	}
+	for _, r := range p.Rules {
 		s.seq++
+		g := group[fmt.Sprint(r.Match, "|", strings.ToLower(r.Value))]
 		out = append(out, Rule{ID: fmt.Sprintf("r%d", s.seq), On: true, Action: r.Action, Match: r.Match, Value: r.Value,
-			Reason: r.Reason, Origin: "proposal", Step: r.Step, Knowledge: r.Knowledge, Internal: r.Internal})
+			Reason: r.Reason, Origin: "proposal", Step: r.Step, Knowledge: r.Knowledge, Internal: r.Internal,
+			Group: g[0], Choice: g[1]})
 	}
 	return out
 }
@@ -169,6 +191,7 @@ type stateOut struct {
 	Evaluation recommend.Evaluation `json:"evaluation"`
 	Notes      []recommend.Note     `json:"notes"`
 	Kept       []string             `json:"kept"`
+	Choices    []recommend.Choice   `json:"choices"`
 	MatchNames map[int]string       `json:"matchNames"`
 	Saved      string               `json:"saved,omitempty"`
 	Files      []string             `json:"files,omitempty"`
@@ -189,7 +212,7 @@ func (s *Server) snapshot() stateOut {
 	return stateOut{Tool: s.cfg.Tool, Version: s.cfg.Version, Name: s.cfg.Name, Out: s.cfg.Out,
 		Header: s.cfg.Data.Header(k), Rules: append([]Rule{}, s.rules...),
 		Knowledge:  knowledgeOut{Version: k.Version, Files: k.Files, Counts: k.Counts(), Unreviewed: len(k.Unreviewed())},
-		Evaluation: ev, Notes: recommend.Notes(ev.Mode, k), Kept: s.keptList(), MatchNames: recommend.MatchName}
+		Evaluation: ev, Notes: recommend.Notes(ev.Mode, k), Kept: s.keptList(), Choices: s.choices, MatchNames: recommend.MatchName}
 }
 
 func (s *Server) recRules() ([]recommend.Rule, []bool) {

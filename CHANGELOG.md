@@ -6,6 +6,13 @@ single source of truth.
 ## [Unreleased]
 
 ### Added
+- 2026-12-04, 0.3.0: choices per signer or folder (Nico: "you can allow 12 paths of Adobe or its hashes, so the
+  customer can choose"). For the programs the proposal allows by signature or by folder, the ways to allow them side
+  by side: Signed on the signer (1 rule), Starts With on the folders (n), Hash per file (one per version seen), each
+  with what it means and, when it does not fit, why. In the viewer's *Choices* tab one click switches a group: the
+  chosen way's rules go on, the other ways' rules go off and stay greyed out in the Rules tab and struck through in
+  the choice card, so switching back is one click. `recommendation.json` (`choices`) and the report show per group the
+  way chosen, the proposal and the alternatives. Rules carry their group (`group`, `choice`) in the saved set.
 - 2026-12-04, 0.3.0: tuning once AR is on (DESIGN.md section 17). The viewer has a tab *Blocked by AR*: every program
   ProfileUnity Application Restrictions blocked during the recording (events 5002/5003), linked to its recorded start
   by its path in the event data (no position in the event data is assumed), with what the current rule set does to

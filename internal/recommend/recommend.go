@@ -149,6 +149,7 @@ type Result struct {
 	Covered          []Covered `json:"coveredByClient"`
 	AREvents         []AREvent `json:"arEvents"`
 	Blocked          []Blocked `json:"blockedByAR"`
+	Choices          []Choice  `json:"choices"`
 	Notes            []Note    `json:"notes"`
 }
 
@@ -248,6 +249,10 @@ func Read(paths []string, o Options) (*Data, error) {
 func (d *Data) Propose(k *knowledge.Set) *Result {
 	r := d.Header(k)
 	propose(r, d.progs, k)
+	r.Choices = d.Choices(r, k)
+	for i := range r.Choices {
+		r.Choices[i].Chosen = r.Choices[i].Proposed
+	}
 	return r
 }
 
@@ -255,7 +260,7 @@ func (d *Data) Propose(k *knowledge.Set) *Result {
 func (d *Data) Header(k *knowledge.Set) *Result {
 	r := d.base
 	r.KnowledgeVersion, r.KnowledgeFiles, r.Unreviewed = k.Version, k.Files, k.Unreviewed()
-	r.Rules, r.Review, r.Covered, r.Notes = []Rule{}, []Review{}, []Covered{}, []Note{}
+	r.Rules, r.Review, r.Covered, r.Notes, r.Choices = []Rule{}, []Review{}, []Covered{}, []Note{}, []Choice{}
 	return &r
 }
 

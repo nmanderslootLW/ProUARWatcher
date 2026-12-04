@@ -192,3 +192,58 @@ func TestBlocked(t *testing.T) {
 		t.Errorf("kept program not in review as kept: %+v", res.Review)
 	}
 }
+
+func TestChoices(t *testing.T) {
+	d, err := Read([]string{fixture(t)}, Options{Name: "Contoso", Now: time.Now()})
+	if err != nil {
+		t.Fatal(err)
+	}
+	k := knowledgeFile(t)
+	r := d.Propose(k)
+	by := map[string]Choice{}
+	for _, c := range r.Choices {
+		by[c.Group] = c
+	}
+	c, ok := by["Contoso Ltd"]
+	if !ok || c.Proposed != OptSigned || c.Chosen != OptSigned || len(c.Programs) != 2 {
+		t.Fatalf("Contoso choice: %+v (all: %+v)", c, r.Choices)
+	}
+	kinds := map[string]Option{}
+	for _, o := range c.Options {
+		kinds[o.Kind] = o
+	}
+	if o := kinds[OptSigned]; o.Unavailable != "" || len(o.Rules) != 1 || o.Rules[0].Value != "Contoso Ltd" {
+		t.Errorf("signed: %+v", o)
+	}
+	if o := kinds[OptFolders]; o.Unavailable != "" || len(o.Rules) != 1 || o.Rules[0].Value != `C:\Program Files\Contoso\` {
+		t.Errorf("folders: %+v", o)
+	}
+	if o := kinds[OptHashes]; o.Unavailable != "" || len(o.Rules) != 2 {
+		t.Errorf("hashes: %+v", o)
+	}
+	nw, ok := by[`C:\Program Files\Northwind\`]
+	if !ok || nw.Proposed != OptFolders || nw.Options[0].Unavailable == "" {
+		t.Errorf("Northwind choice (unsigned, by folder): %+v", nw)
+	}
+
+	// The composed set says which option was chosen: here the hashes for Contoso, nothing for Northwind.
+	var rules []Rule
+	for _, o := range c.Options {
+		if o.Kind == OptHashes {
+			rules = o.Rules
+		}
+	}
+	on := make([]bool, len(rules))
+	for i := range on {
+		on[i] = true
+	}
+	res := d.Compose(rules, on, nil, k)
+	for _, ch := range res.Choices {
+		if ch.Group == "Contoso Ltd" && ch.Chosen != OptHashes {
+			t.Errorf("chosen: %q", ch.Chosen)
+		}
+		if ch.Group == `C:\Program Files\Northwind\` && ch.Chosen != "" {
+			t.Errorf("Northwind chosen: %q", ch.Chosen)
+		}
+	}
+}

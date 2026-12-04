@@ -89,6 +89,17 @@ yet cleared by product management.{{end}}</div>
 {{else}}<span class="small">not seen in the recording</span>{{end}}</td></tr>
 {{end}}</table></div>
 
+{{if .Choices}}<h2>Choices</h2>
+<p class="small">Programs that can be allowed in more than one way, per signer (or folder). The way in the rules above
+is marked <b>chosen</b>; the others are what could be used instead.</p>
+<div class="wrap"><table><tr><th>Group</th><th>Programs</th><th>Ways to allow them</th></tr>
+{{range .Choices}}{{$c := .}}<tr><td>{{.Group}}</td><td><details><summary>{{len .Programs}} programs, {{.Starts}} starts</summary>
+<ul class="p">{{range .Programs}}<li>{{.}}</li>{{end}}</ul></details></td><td>
+{{range .Options}}<div>{{if eq .Kind $c.Chosen}}<b>{{.Label}}: chosen</b>{{else}}{{.Label}}{{end}}{{if eq .Kind $c.Proposed}} <span class="tag">proposal</span>{{end}}
+<span class="small">{{if .Unavailable}}not possible: {{.Unavailable}}{{else}}{{.Note}}{{end}}</span></div>{{end}}
+{{if not .Chosen}}<div class="small">None of these ways is complete in the rules above.</div>{{end}}</td></tr>
+{{end}}</table></div>{{end}}
+
 <h2>Review</h2>
 <p class="small">{{if eq .Source "viewer"}}Programs the set does not allow.{{else}}Programs no rule is proposed for.{{end}} Add the suggested rule only for programs that are meant to run.</p>
 <div class="wrap"><table><tr><th>Program</th><th>Place</th><th>Signer</th><th>Why no rule</th><th>Rule you could add</th><th>Starts</th><th>Users</th></tr>
