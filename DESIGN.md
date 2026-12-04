@@ -259,6 +259,7 @@ Effect kinds the code understands (unknown kinds: refused at load, so a typo nev
 | `builtInRule` | action, match, value | rules the client adds itself; shown in the report |
 | `neverAllowClass` | class | step 4 |
 | `note` | text, appliesTo | extra text in the report |
+| `record` | none | a finding kept with its label and source (for example a lab result that shapes the design); no effect on rules or text |
 
 Optional top-level `include` (list of knowledge files loaded first, e.g. the example file) and per-entry `reviewed`
 (bool; an internal entry with `reviewed: false` is loaded but the report lists it under "knowledge not yet reviewed").
@@ -469,7 +470,8 @@ To avoid a third rule generator, AR Watcher could also write `arcreator.csv` (se
 
 Decided 2026-12-04 (Nico): AR Watcher does this; ARCreator stays for clients without a collector.
 
-**Lab questions (SessionLab, before building).**
+**Lab questions (SessionLab, before building).** Both answered 2026-12-04 by the block test in `lab/runbook.html`;
+the answers are internal and live in `rules-knowledge.json` (`record` entries).
 
 1. When AR blocks a program, does the Kernel-Process provider still report a process start for it (so the collector
    has hash, signer and ACL), or is the process never created? UNKNOWN. If not, the viewer has to read hash and signer

@@ -47,7 +47,8 @@ type file struct {
 }
 
 var kinds = map[string]bool{"denyRule": true, "allowRule": true, "matchRanking": true, "signedMatch": true,
-	"pathResolution": true, "builtInRule": true, "neverAllowClass": true, "note": true}
+	"pathResolution": true, "builtInRule": true, "neverAllowClass": true, "note": true,
+	"record": true} // record: a finding kept for the design, no effect on rules or text
 
 var labels = map[string]bool{"VERIFIED": true, "DOCS": true, "ASSUMED": true, "UNKNOWN": true}
 
