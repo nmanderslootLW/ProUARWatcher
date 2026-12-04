@@ -146,7 +146,7 @@ export class Api {
   putKept(kept: string[]): Observable<State> {
     return this.http.put<State>('/api/kept', { kept });
   }
-  post(what: 'reset' | 'save' | 'load' | 'export'): Observable<State> {
+  post(what: 'reset' | 'save' | 'load' | 'export' | 'reload'): Observable<State> {
     return this.http.post<State>('/api/' + what, {});
   }
 }

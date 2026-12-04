@@ -300,9 +300,10 @@ export class App implements OnInit {
     setTimeout(() => document.getElementById('rule-' + i)?.scrollIntoView({ block: 'center' }));
   }
 
-  run(what: 'reset' | 'save' | 'load' | 'export'): void {
+  run(what: 'reset' | 'save' | 'load' | 'export' | 'reload'): void {
     this.busy.set(true);
-    this.api.post(what).subscribe({ next: (s) => this.take(s), error: (e) => this.fail(e) });
+    // reload keeps the rules in the list (focus, edits): only the recording and the evaluation are new
+    this.api.post(what).subscribe({ next: (s) => this.take(s, what === 'reload'), error: (e) => this.fail(e) });
   }
 
   day(t?: string): string {

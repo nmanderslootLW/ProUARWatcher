@@ -6,6 +6,9 @@ single source of truth.
 ## [Unreleased]
 
 ### Added
+- 2026-12-04, 0.3.0: *Refresh* in the viewer reads the recording again (for example the results share, mirrored every
+  10 minutes) while the window stays open; the rules, the choices and the kept programs stay as they are, every count,
+  program and block event is from the newest data.
 - 2026-12-04, 0.3.0: choices per signer or folder (Nico: "you can allow 12 paths of Adobe or its hashes, so the
   customer can choose"). For the programs the proposal allows by signature or by folder, the ways to allow them side
   by side: Signed on the signer (1 rule), Starts With on the folders (n), Hash per file (one per version seen), each

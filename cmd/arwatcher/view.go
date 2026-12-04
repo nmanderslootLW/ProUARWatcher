@@ -28,13 +28,16 @@ func cmdView(args []string) error {
 	if abs, err := filepath.Abs(a.out); err == nil {
 		a.out = abs // the viewer shows where it saved and exported
 	}
-	d, err := recommend.Read(a.inputs, recommend.Options{Name: a.name, Exclude: a.excl, IncludeSession: a.session0,
-		Tool: version.Name, Version: version.Version, Now: time.Now()})
+	read := func() (*recommend.Data, error) {
+		return recommend.Read(a.inputs, recommend.Options{Name: a.name, Exclude: a.excl, IncludeSession: a.session0,
+			Tool: version.Name, Version: version.Version, Now: time.Now()})
+	}
+	d, err := read()
 	if err != nil {
 		return err
 	}
 	s, err := view.New(view.Config{Name: a.name, Out: a.out, Tool: version.Name, Version: version.Version,
-		Inputs: a.inputs, Data: d, Knowledge: a.k, Token: token, Web: web.Dist()})
+		Inputs: a.inputs, Data: d, Reload: read, Knowledge: a.k, Token: token, Web: web.Dist()})
 	if err != nil {
 		return err
 	}

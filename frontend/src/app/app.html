@@ -24,6 +24,8 @@
     <div class="metric fair"><span class="label">Blocked (no rule)</span><b>{{ s.evaluation.counts.blocked }}</b><span class="muted">programs · {{ s.evaluation.counts.blockedStarts }} starts</span></div>
     <div class="metric poor"><span class="label">Denied</span><b>{{ s.evaluation.counts.denied }}</b><span class="muted">programs · {{ s.evaluation.counts.deniedStarts }} starts</span></div>
     <div class="actions">
+      <p-button label="Refresh" icon="pi pi-refresh" severity="secondary" (onClick)="run('reload')" [disabled]="busy()" [loading]="busy()"
+        pTooltip="Reads the recording again (the share is updated every 10 minutes); your rules and choices stay" tooltipPosition="bottom" />
       <p-button label="Export" icon="pi pi-download" (onClick)="run('export')" [disabled]="busy()"
         pTooltip="Writes the Console configuration, recommendation.json and report.html (a read-only copy of this set, for people without the tool) with the rules that are on" tooltipPosition="bottom" />
       <p-button label="Save set" icon="pi pi-save" severity="secondary" (onClick)="run('save')" [disabled]="busy()" />

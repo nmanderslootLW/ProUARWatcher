@@ -46,6 +46,7 @@ type Config struct {
 	Name, Out, Tool, Version string
 	Inputs                   []string
 	Data                     *recommend.Data
+	Reload                   func() (*recommend.Data, error) // reads the inputs again (Refresh); nil = not offered
 	Knowledge                *knowledge.Set
 	Token                    string // from the desktop window; empty = generate
 	Web                      fs.FS  // the frontend build
@@ -136,6 +137,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /api/state", s.state)
 	mux.HandleFunc("PUT /api/rules", s.putRules)
 	mux.HandleFunc("PUT /api/kept", s.putKept)
+	mux.HandleFunc("POST /api/reload", s.reload)
 	mux.HandleFunc("POST /api/reset", s.reset)
 	mux.HandleFunc("POST /api/save", s.save)
 	mux.HandleFunc("POST /api/load", s.load)
@@ -320,6 +322,35 @@ func validate(rules []Rule) error {
 		}
 	}
 	return nil
+}
+
+// reload reads the recording again (for example the results share, mirrored every 10 minutes) and keeps the rule set
+// and the kept programs as they are: every count, program and block event is then from the newest data.
+func (s *Server) reload(w http.ResponseWriter, r *http.Request) {
+	if s.cfg.Reload == nil {
+		writeErr(w, http.StatusBadRequest, "reading the recording again is not available")
+		return
+	}
+	d, err := s.cfg.Reload() // outside the lock: a share can take a while
+	if err != nil {
+		writeErr(w, http.StatusInternalServerError, "reading the recording again: "+err.Error())
+		return
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.cfg.Data = d
+	s.choices = d.Propose(s.cfg.Knowledge).Choices
+	st := s.snapshot()
+	st.Message = fmt.Sprintf("Recording read again: %d user starts up to %s UTC. Your rules are kept.", st.Header.Counted,
+		shortTime(st.Header.Period[1]))
+	writeJSON(w, st)
+}
+
+func shortTime(t string) string {
+	if len(t) >= 16 {
+		return t[:10] + " " + t[11:16]
+	}
+	return t
 }
 
 func (s *Server) reset(w http.ResponseWriter, r *http.Request) {

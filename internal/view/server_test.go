@@ -153,3 +153,33 @@ func TestKeptBlocked(t *testing.T) {
 		t.Fatalf("load kept: %v", st.Kept)
 	}
 }
+
+func TestReload(t *testing.T) {
+	s, _ := testServer(t)
+	h := s.Handler()
+	if w := do(t, h, "POST", "/api/reload", "", true, true); w.Code != 400 {
+		t.Fatalf("reload without a reader: %d", w.Code)
+	}
+	// A newer recording: one more start, and an AR block event.
+	dir := t.TempDir()
+	lines := `{"t":"header","schema":1,"tool":"AR Watcher","version":"0.1.4","host":"CONTOSO-CL01","source":"etw"}
+{"t":"start","time":"2026-12-01T09:00:00Z","sid":"S-1-5-21-1-2-3-1001","user":"CONTOSO\\ann","session":1,"pid":10,"image":"C:\\Program Files\\Contoso\\Ledger\\ledger.exe","sha256":"aa","sig":{"kind":"embedded","signerCN":"Contoso Ltd","status":"Valid","trusted":true},"class":"programfiles","userWritable":false,"enriched":true}
+{"t":"start","time":"2026-12-02T10:00:00Z","sid":"S-1-5-21-1-2-3-1001","user":"CONTOSO\\ann","session":1,"pid":12,"image":"C:\\Users\\ann\\Downloads\\tool.exe","sha256":"cc","sig":{"kind":"none","status":"NotSigned","trusted":false},"class":"profile","userWritable":true,"enriched":true}
+{"t":"arEvent","time":"2026-12-02T10:00:00Z","id":5002,"data":["C:\\Users\\ann\\Downloads\\tool.exe"]}
+`
+	os.WriteFile(filepath.Join(dir, "arw-CONTOSO-CL01-20261202T100000.000Z.jsonl"), []byte(lines), 0o600)
+	s.cfg.Reload = func() (*recommend.Data, error) {
+		return recommend.Read([]string{dir}, recommend.Options{Name: "Contoso", Now: time.Unix(0, 0)})
+	}
+	body := `{"rules":[{"on":true,"action":0,"match":5,"value":"Contoso Ltd","origin":"manual"}]}`
+	do(t, h, "PUT", "/api/rules", body, true, true)
+	var st stateOut
+	w := do(t, h, "POST", "/api/reload", "", true, true)
+	json.Unmarshal(w.Body.Bytes(), &st)
+	if w.Code != 200 || len(st.Rules) != 1 || st.Rules[0].Value != "Contoso Ltd" {
+		t.Fatalf("reload kept the rules? %d %s", w.Code, w.Body.String())
+	}
+	if st.Header.Counted != 2 || len(st.Header.Blocked) != 1 || st.Evaluation.Counts.Blocked != 1 {
+		t.Fatalf("reload data: counted %d, blocked by AR %d, blocked %d", st.Header.Counted, len(st.Header.Blocked), st.Evaluation.Counts.Blocked)
+	}
+}
