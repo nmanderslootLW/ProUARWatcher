@@ -135,6 +135,16 @@
   text-decoration: line-through;
   color: var(--p-text-muted-color);
 }
+.since {
+  margin: 0 1rem 0.5rem;
+  font-size: var(--text-sm);
+  color: var(--p-text-muted-color);
+}
+.more {
+  font-size: var(--text-sm);
+  color: var(--p-primary-color);
+  white-space: nowrap;
+}
 .notes-box {
   margin: 0 0 0.75rem;
   font-size: var(--text-sm);

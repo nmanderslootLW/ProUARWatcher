@@ -6,6 +6,9 @@ single source of truth.
 ## [Unreleased]
 
 ### Added
+- 2026-12-04, 0.3.0: after *Refresh* the viewer shows what came in since: a line "Since Refresh at HH:MM" with the
+  number of new programs, extra starts and block events, a *new* tag or "+N starts" / "+N blocked" on the rows, and a
+  Programs filter *New since Refresh*.
 - 2026-12-04, 0.3.0: *Refresh* in the viewer reads the recording again (for example the results share, mirrored every
   10 minutes) while the window stays open; the rules, the choices and the kept programs stay as they are, every count,
   program and block event is from the newest data.

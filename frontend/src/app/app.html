@@ -34,6 +34,12 @@
         pTooltip="Back to the proposal; unsaved changes are lost" tooltipPosition="bottom" />
     </div>
   </section>
+  @if (before(); as b) {
+    <p class="since">
+      <span class="pi pi-refresh"></span> Since Refresh at {{ b.at }}: {{ newsText() }}
+      @if (news().programs.size) { · <a class="link" (click)="showNew()" (keydown.enter)="showNew()" tabindex="0">show them</a> }
+    </p>
+  }
 
   <p-tabs [(value)]="tab" class="tabs">
     <p-tablist>
@@ -128,7 +134,11 @@
           </ng-template>
           <ng-template #body let-o>
             <tr>
-              <td class="mono">{{ o.image }}</td>
+              <td class="mono">{{ o.image }}
+                @if (newOf(o.image); as n) {
+                  @if (n.isNew) { <p-tag value="new" severity="info" /> } @else { <span class="more">+{{ n.more }} starts</span> }
+                }
+              </td>
               <td>{{ o.class }} @if (o.userWritable) { <p-tag value="user-writable" severity="warn" /> }</td>
               <td>
                 {{ o.signer }}
@@ -215,6 +225,9 @@
           <ng-template #body let-b>
             <tr>
               <td class="mono">{{ b.image }}
+                @if (newBlockOf(b.image); as n) {
+                  @if (n.isNew) { <p-tag value="new" severity="info" /> } @else { <span class="more">+{{ n.more }} blocked</span> }
+                }
                 @if (!b.linked) { <div class="muted">start not recorded; from the event only</div> }
               </td>
               <td>{{ b.events }}× <span class="muted">({{ b.ids.join(', ') }})</span></td>

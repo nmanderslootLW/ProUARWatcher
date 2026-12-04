@@ -16,7 +16,14 @@ import { TooltipModule } from 'primeng/tooltip';
 import { Api, Choice, ChoiceOption, Outcome, Rule, State } from './core/api';
 import { ThemeService } from './core/theme.service';
 
-type Filter = 'all' | 'allowed' | 'denied' | 'blocked' | 'writable' | 'client';
+type Filter = 'all' | 'allowed' | 'denied' | 'blocked' | 'writable' | 'client' | 'new';
+
+/** What the viewer showed just before Refresh: starts per program and block events per program (lower case path). */
+interface Before {
+  at: string;
+  starts: Map<string, number>;
+  blocks: Map<string, number>;
+}
 
 @Component({
   selector: 'arw-root',
@@ -55,7 +62,68 @@ export class App implements OnInit {
     { label: 'All', value: 'all' }, { label: 'Allowed', value: 'allowed' }, { label: 'Blocked', value: 'blocked' },
     { label: 'Denied', value: 'denied' }, { label: 'User-writable', value: 'writable' },
     { label: 'By the client', value: 'client' },
+    { label: 'New since Refresh', value: 'new' },
   ];
+
+  /** Set when Refresh is pressed; the comparison below shows what came in since. */
+  readonly before = signal<Before | null>(null);
+
+  /** Per program (lower case path): new since Refresh, or how many more starts or blocks. */
+  readonly news = computed(() => {
+    const b = this.before();
+    const s = this.state();
+    const out = { programs: new Map<string, { isNew: boolean; more: number }>(), blocks: new Map<string, { isNew: boolean; more: number }>(),
+      newPrograms: 0, moreStarts: 0, newBlocks: 0, moreBlocks: 0 };
+    if (!b || !s) return out;
+    for (const o of s.evaluation.programs) {
+      const k = o.image.toLowerCase();
+      const was = b.starts.get(k);
+      if (was === undefined) {
+        out.programs.set(k, { isNew: true, more: o.starts });
+        out.newPrograms++;
+        out.moreStarts += o.starts;
+      } else if (o.starts > was) {
+        out.programs.set(k, { isNew: false, more: o.starts - was });
+        out.moreStarts += o.starts - was;
+      }
+    }
+    for (const x of s.recording.blockedByAR ?? []) {
+      const k = x.image.toLowerCase();
+      const was = b.blocks.get(k);
+      if (was === undefined) {
+        out.blocks.set(k, { isNew: true, more: x.events });
+        out.newBlocks++;
+        out.moreBlocks += x.events;
+      } else if (x.events > was) {
+        out.blocks.set(k, { isNew: false, more: x.events - was });
+        out.moreBlocks += x.events - was;
+      }
+    }
+    return out;
+  });
+
+  newOf(image: string): { isNew: boolean; more: number } | undefined {
+    return this.news().programs.get(image.toLowerCase());
+  }
+
+  newBlockOf(image: string): { isNew: boolean; more: number } | undefined {
+    return this.news().blocks.get(image.toLowerCase());
+  }
+
+  newsText(): string {
+    const n = this.news();
+    const parts: string[] = [];
+    if (n.newPrograms) parts.push(`${n.newPrograms} new program(s)`);
+    if (n.moreStarts) parts.push(`${n.moreStarts} more start(s)`);
+    if (n.newBlocks) parts.push(`${n.newBlocks} newly blocked program(s)`);
+    if (n.moreBlocks) parts.push(`${n.moreBlocks} more block event(s)`);
+    return parts.length ? parts.join(', ') : 'nothing new';
+  }
+
+  showNew(): void {
+    this.filter = 'new';
+    this.tab = 'programs';
+  }
 
   readonly ev = computed(() => this.state()?.evaluation);
   readonly onCount = computed(() => (this.state()?.rules ?? []).filter((r) => r.on).length);
@@ -280,7 +348,9 @@ export class App implements OnInit {
     if (!ev) return [];
     const q = this.search.trim().toLowerCase();
     return ev.programs.filter((o) => {
-      if (this.filter === 'writable' ? !o.userWritable : this.filter === 'client' ? !o.byBuiltIn : this.filter !== 'all' && o.result !== this.filter) return false;
+      if (this.filter === 'new') {
+        if (!this.news().programs.has(o.image.toLowerCase())) return false;
+      } else if (this.filter === 'writable' ? !o.userWritable : this.filter === 'client' ? !o.byBuiltIn : this.filter !== 'all' && o.result !== this.filter) return false;
       return !q || o.image.toLowerCase().includes(q) || (o.signer ?? '').toLowerCase().includes(q) || o.users.some((u) => u.toLowerCase().includes(q));
     });
   });
@@ -301,6 +371,14 @@ export class App implements OnInit {
   }
 
   run(what: 'reset' | 'save' | 'load' | 'export' | 'reload'): void {
+    const s = this.state();
+    if (what === 'reload' && s) {
+      this.before.set({
+        at: new Date().toTimeString().slice(0, 5),
+        starts: new Map(s.evaluation.programs.map((o) => [o.image.toLowerCase(), o.starts])),
+        blocks: new Map((s.recording.blockedByAR ?? []).map((x) => [x.image.toLowerCase(), x.events])),
+      });
+    }
     this.busy.set(true);
     // reload keeps the rules in the list (focus, edits): only the recording and the evaluation are new
     this.api.post(what).subscribe({ next: (s) => this.take(s, what === 'reload'), error: (e) => this.fail(e) });
