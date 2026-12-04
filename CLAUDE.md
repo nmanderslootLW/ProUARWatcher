@@ -24,7 +24,9 @@ Read first: `ar-watcher-prompt.md` (the brief), then `DESIGN.md` (decisions, for
 - Never store passwords, tokens or command lines (SHA-256 of the command line only).
 - No severity assessment of anything found.
 - **Never invent a Console field name**: take them from SessionLab's generated configurations (DESIGN.md section 7); stop and ask when one is missing.
-- Git: local only; ask Nico before adding any remote; never public.
+- Git: mirrored (`push --mirror`) by `C:\tools\Backup-GitToNas.ps1` to the NAS and to the private GitHub repo
+  `nmanderslootLW/ProUARWatcher` (remote `external`, own deploy key via SSH alias `github-arwatcher`), as SessionLab
+  is; never public; ask Nico before adding any other remote. Mirror means: never force-push or rewrite history.
 - Claims about ProfileUnity behaviour carry a label: VERIFIED / DOCS / ASSUMED / UNKNOWN.
 
 ## Status
