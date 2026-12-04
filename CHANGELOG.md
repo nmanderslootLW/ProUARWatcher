@@ -11,6 +11,9 @@ single source of truth.
   (`source` in `recommendation.json`: `proposal` or `viewer`). The viewer now also shows the notes (collapsed, above the
   rules) and a filter for programs the client allows by its own built-in rules, so nothing is only in the report. The
   program list's pager hides when there is one page.
+- 2026-12-04, 0.3.0: `arwatcher-viewer.exe` finds its remembered arguments through the Windows known folder for
+  local app data instead of `%LOCALAPPDATA%`: a start without arguments from a shell without that variable asked for
+  the recording again. The message now names the file it looked for and why it could not use it.
 
 ### Added
 - 2026-12-03, 0.3.0: rule viewer, `view <files or folders...> --name NAME [--out DIR] [--knowledge FILE]

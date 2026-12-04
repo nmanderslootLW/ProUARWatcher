@@ -55,8 +55,13 @@ var (
 	backendURL string
 )
 
+// baseDir: %LOCALAPPDATA%\ARWatcher, asked from Windows (known folder) rather than the environment, so a start from a
+// shell with another or no LOCALAPPDATA still finds the remembered arguments.
 func baseDir() string {
-	b := os.Getenv("LOCALAPPDATA")
+	b, err := windows.KnownFolderPath(windows.FOLDERID_LocalAppData, 0)
+	if err != nil || b == "" {
+		b = os.Getenv("LOCALAPPDATA")
+	}
 	if b == "" {
 		b = os.TempDir()
 	}
@@ -79,12 +84,18 @@ func viewArgs() ([]string, error) {
 		return os.Args[1:], nil
 	}
 	var a []string
-	if b, err := os.ReadFile(p); err == nil && json.Unmarshal(b, &a) == nil && len(a) > 0 {
+	b, err := os.ReadFile(p)
+	if err == nil {
+		if err = json.Unmarshal(b, &a); err == nil && len(a) == 0 {
+			err = fmt.Errorf("no arguments in it")
+		}
+	}
+	if err == nil {
 		return a, nil
 	}
-	return nil, fmt.Errorf("start it with the recording to open, for example\n\n" +
-		`arwatcher-viewer.exe \\server\share\ARWatcher\results --name Lab01 --out C:\ARWatcher\out` +
-		"\n\nThe next start without arguments opens the same recording again.")
+	return nil, fmt.Errorf("start it with the recording to open, for example\n\n"+
+		`arwatcher-viewer.exe \\server\share\ARWatcher\results --name Lab01 --out C:\ARWatcher\out`+
+		"\n\nThe next start without arguments opens the same recording again.\n\n(No last recording: %s: %v)", p, err)
 }
 
 func rememberArgs(a []string) {
