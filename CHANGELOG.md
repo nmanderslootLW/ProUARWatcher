@@ -5,7 +5,16 @@ single source of truth.
 
 ## [Unreleased]
 
+## 0.3.0 - 2026-12-04
+
+First release build (`build-release.ps1`): zip with both exes, CycloneDX 1.6 SBOM, third-party notices, Grype
+evidence in `audit-evidence/v0.3.0/`. Entries below marked 0.1.x and 0.2.0 were lab builds before it.
+
 ### Added
+- 2026-12-04, 0.3.0: `build-release.ps1` (Sparks checklist v5): npm ci, Spark Standards adherence check, Grype
+  database update with an age check, Syft SBOM of both Go modules and the frontend, Grype gate on Critical/High,
+  icon and file properties, smoke test, lab code signing when the certificate is present, zip with SHA256SUMS and
+  INTERNAL.txt; never includes `rules-knowledge.json`.
 - 2026-12-04, 0.3.0: what came in after *Refresh* stands out: the "Since Refresh" line becomes a coloured banner with
   counts and *Show programs* / *Show blocks* buttons, a notification names what came in, the Programs, Folders and
   Blocked by AR tabs say "new", and new or changed rows are highlighted.

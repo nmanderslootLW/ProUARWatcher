@@ -33,5 +33,8 @@ ProfileUnity Management Console can import.
 The frontend needs `frontend\node_modules` and the PrimeUI licence key in `frontend\src\app\core\primeui-license.ts`
 (gitignored; template in `primeui-license.example.ts`).
 
-Licence: Liquidware Sparks Tool License (`legal/Spark_License.pdf`). SBOM, Grype evidence and third-party notices
-are added with the release build.
+Release: `build-release.ps1` (needs Syft, Grype and goversioninfo) builds `dist\ARWatcher-v<VERSION>.zip` with
+the SBOM (`legal/bom.cdx.json`), third-party notices and Grype evidence (`audit-evidence/v<VERSION>/`); it stops on a
+Critical or High finding, a stale Grype database or uncommitted changes.
+
+Licence: Liquidware Sparks Tool License (`legal/Spark_License.pdf`).
